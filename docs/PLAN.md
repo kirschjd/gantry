@@ -49,15 +49,17 @@ batched.
 Tags: `[claude]` Claude alone, `[remote]` needs John by phone, `[home]` needs John
 at home. Defined in `~/.claude/CLAUDE.md`.
 
-- [ ] `[claude]` Write the JSON schemas and a **measurement sheet**: a checklist of
+- [x] `[claude]` Write the JSON schemas and a **measurement sheet**: a checklist of
   every dimension and label John needs to capture, grouped so it takes a single
-  basement trip.
+  basement trip. (`params/schema/`, `docs/procedures/phase1_measure.md`, and the
+  Measure tab on the Phase 1 page)
 - [ ] `[home]` `blocks: as-built record, first assembly render` John's session: carriage as printed, beam (real flange dimensions, height,
   usable travel, supports, obstacles at the ends), motor labels, belt and pulley
   hardware, power supplies on hand, and a quick Wi-Fi signal check along the
   beam. Photos are fine; Claude transcribes them.
-- [ ] `[claude]` Inventory every top-level variable in the existing SCAD files and
+- [x] `[claude]` Inventory every top-level variable in the existing SCAD files and
   classify each as an independent input, a derived value, or a local helper.
+  (`tools/scad_inventory.py`, `review/phase1/`)
 - [ ] `[remote]` `blocks: migration` John reviews the table before migrating.
 - [ ] `[claude]` Migrate SCAD dimensions to JSON. Python generates `build/params.scad`, and
   the SCAD files `include` it. Migrate one file at a time.

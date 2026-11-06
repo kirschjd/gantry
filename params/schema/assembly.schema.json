@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "assembly.schema.json",
+  "title": "Assembly: where each part goes, as designed and as built",
+  "description": "Each item has a parent and a pose so the tree can convert to MJCF later.",
+  "type": "object",
+  "required": ["items"],
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["design", "as_built"],
+        "additionalProperties": false,
+        "properties": {
+          "part": {
+            "description": "Key in parts_library, for a bought or existing part.",
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "scad": {
+            "description": "SCAD file and part selector, for a printed part.",
+            "type": "string"
+          },
+          "print": {
+            "description": "Folder under prints/ for the physical part in use.",
+            "type": "string"
+          },
+          "design": {
+            "type": "object",
+            "required": ["parent", "position", "rotation"],
+            "additionalProperties": false,
+            "properties": {
+              "parent": {
+                "description": "Item key, or world.",
+                "type": "string"
+              },
+              "position": {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rotation": {
+                "description": "Euler XYZ in degrees.",
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "params": {
+                "type": "object",
+                "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+                "additionalProperties": { "$ref": "common.schema.json#/$defs/value" }
+              }
+            }
+          },
+          "as_built": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["date", "change", "reason", "disposition"],
+              "additionalProperties": false,
+              "properties": {
+                "date": { "$ref": "common.schema.json#/$defs/date" },
+                "change": { "type": "string" },
+                "reason": { "type": "string" },
+                "disposition": { "enum": ["absorb", "permanent"] },
+                "overrides": {
+                  "description": "Values renders and checks use in place of the design.",
+                  "type": "object",
+                  "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+                  "additionalProperties": { "$ref": "common.schema.json#/$defs/value" }
+                },
+                "closed_by": {
+                  "description": "Commit that folded an absorb deviation into the design.",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -120,6 +120,8 @@ or `design` (an agreed choice).
 - Units are mm and degrees everywhere in JSON and SCAD.
 - Generated files go in `build/` (git-ignored); never hand-edit them.
 - Commit after each reviewable step, saying what changed and why.
+- Fixed review cameras are in `tools/render_views.sh`. Validate params with
+  `.venv/bin/python tools/check_params.py`.
 
 ## Printing a part
 

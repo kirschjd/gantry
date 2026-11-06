@@ -1,0 +1,122 @@
+file,name,class,scope,home,source,note
+gantry_params,inch,helper,stay,,,Unit conversion. Duplicated in s8_beam.
+gantry_params,half_bf,derived,now,,,"From flange_width. Duplicate of the s8_beam value, kept in sync by hand."
+gantry_params,half_tw,derived,now,,,"From web_thick. Duplicate of the s8_beam value, kept in sync by hand."
+gantry_params,tip_thick,input,now,parts.s8_beam.tip_thick,measured,Duplicated in s8_beam.
+gantry_params,flange_slope,input,now,parts.s8_beam.flange_slope,nominal,Duplicated in s8_beam.
+gantry_params,rim_d,input,now,parts.wheel.rim_d,nominal,Tagged vendor. On the measuring sheet.
+gantry_params,rim_w,input,now,parts.wheel.rim_w,measured,One reading on one wheel.
+gantry_params,tread_d_big,input,now,parts.wheel.tread_d_big,nominal,Tagged vendor. On the measuring sheet.
+gantry_params,tread_d_sml,input,now,parts.wheel.tread_d_sml,measured,One reading on one wheel. Sets axle height.
+gantry_params,tread_len,input,now,parts.wheel.tread_len,measured,One reading on one wheel.
+gantry_params,hub_boss_w,input,now,parts.wheel.hub_boss_w,measured,One reading on one wheel.
+gantry_params,stud_d,input,now,parts.wheel.stud_d,nominal,Assumed M12. On the measuring sheet.
+gantry_params,stud_len,input,now,parts.wheel.stud_len,measured,One reading on one wheel.
+gantry_params,tread_d_big_limit,derived,now,,,Check value. Becomes a check in tools/.
+gantry_params,rim_clr,input,now,assembly.carriage.rim_clr,design,
+gantry_params,plate_clr,input,now,assembly.carriage.plate_clr,design,Zero means no washer behind the plate. Confirm on the sheet.
+gantry_params,plate_t,input,later,assembly.aluminum_plate.t,design,Aluminum plate only. Not used by the printed walls.
+gantry_params,bar_w,input,now,assembly.carriage.wall_height,design,Named for the aluminum bar but also sets the printed wall height.
+gantry_params,wheelbase,input,now,assembly.carriage.wheelbase,design,
+gantry_params,belt_w,input,later,parts.belt.width,design,"Assumes 9 mm. The belt on hand is probably 6 mm."
+gantry_params,belt_thick,input,later,parts.belt.thickness,nominal,
+gantry_params,belt_pair,input,later,parts.belt.meshed_thickness,nominal,
+gantry_params,belt_x,input,later,assembly.drive.belt_x,design,Omega drive geometry.
+gantry_params,belt_h,input,later,assembly.drive.belt_h,design,Omega drive geometry.
+gantry_params,idler_spacing,input,later,assembly.drive.idler_spacing,design,Omega drive geometry.
+gantry_params,deflection,input,later,assembly.drive.deflection,design,Omega drive geometry.
+gantry_params,pulley_pitch_d,input,later,parts.pulley.pitch_d,nominal,Assumes 20T GT2.
+gantry_params,idler_barrel_d,input,later,parts.idler.barrel_d,nominal,
+gantry_params,idler_flange_d,input,later,parts.idler.flange_d,nominal,
+gantry_params,idler_h,input,later,parts.idler.height,nominal,Sized for a 9 mm belt.
+gantry_params,nema_body,input,later,parts.motor.body,nominal,
+gantry_params,nema_holes,input,later,parts.motor.hole_square,nominal,
+gantry_params,nema_pilot,input,later,parts.motor.pilot_clearance,design,
+gantry_params,nema_len,input,later,parts.motor.length,nominal,Replace with the label on your motor.
+gantry_params,pulley_x,derived,later,,,Omega drive geometry.
+gantry_params,idler_x,derived,later,,,Omega drive geometry.
+gantry_params,x_rim,derived,now,,,
+gantry_params,x_inner,derived,now,,,
+gantry_params,axle_y,derived,now,,,The key chain result: axle height above the flange bottom.
+gantry_params,plate_x,derived,now,,,
+gantry_params,plate_top,input,now,assembly.carriage.wall_top,design,"Sits under the 'derived, do not edit' heading, but it is really a design choice."
+gantry_params,plate_bot,derived,now,,,
+gantry_params,low_row_y,input,now,assembly.carriage.low_row_y,design,Under the same misleading heading.
+gantry_params,up_row_y,input,now,assembly.carriage.up_row_y,design,Under the same misleading heading.
+gantry_params,low_row_z,input,now,assembly.carriage.low_row_z,design,Under the same misleading heading.
+gantry_params,up_row_z,input,now,assembly.carriage.up_row_z,design,Under the same misleading heading.
+s8_beam,inch,helper,stay,,,Duplicate of gantry_params.
+s8_beam,beam_depth,input,now,parts.s8_beam.depth,measured,AISC value cross-checked by field measurement.
+s8_beam,flange_width,input,now,parts.s8_beam.flange_width,measured,AISC value cross-checked by field measurement.
+s8_beam,web_thick,input,now,parts.s8_beam.web_thick,nominal,Book value. On the measuring sheet.
+s8_beam,tip_thick,input,now,parts.s8_beam.tip_thick,measured,Duplicate of gantry_params.
+s8_beam,flange_slope,input,now,parts.s8_beam.flange_slope,nominal,Duplicate of gantry_params.
+s8_beam,root_fillet,input,now,parts.s8_beam.root_fillet,nominal,Approximate.
+s8_beam,toe_radius,input,now,parts.s8_beam.toe_radius,nominal,Approximate.
+s8_beam,fillet_segs,helper,stay,,,Mesh smoothness.
+s8_beam,half_bf,derived,now,,,
+s8_beam,half_tw,derived,now,,,
+s8_beam,thick_at_web,derived,now,,,
+s8_beam,pocket_depth,derived,now,,,
+s8_beam,pocket_height,derived,now,,,
+wheel,$fa,helper,stay,,,Mesh smoothness.
+wheel,$fs,helper,stay,,,Mesh smoothness.
+wheel,demo_wheel,helper,stay,,,Demo switch.
+side_plate,plate_len,input,later,assembly.aluminum_plate.length,design,Never built. Same value as plate_len_p.
+side_plate,corner_r,input,later,assembly.aluminum_plate.corner_r,design,Never built.
+side_plate,axle_hole,input,later,assembly.aluminum_plate.axle_hole,design,Never built.
+side_plate,acc_hole,input,later,assembly.aluminum_plate.acc_hole,design,Never built. Still M5.
+side_plate,mid_y,derived,later,,,Same formula as in petg_carriage.
+side_plate,demo_plate,helper,stay,,,Demo switch.
+petg_carriage,$fa,helper,stay,,,Mesh smoothness.
+petg_carriage,$fs,helper,stay,,,Mesh smoothness.
+petg_carriage,part,helper,stay,,,Export selector.
+petg_carriage,petg_plate_t,input,now,assembly.carriage.wall_t,design,
+petg_carriage,hole_comp,input,now,assembly.carriage.hole_comp,design,Printed-hole shrink allowance. A workshop fact as much as a Gantry one.
+petg_carriage,axle_hole_p,derived,now,,,12 + 0.5 + hole_comp. Inner numbers become inputs.
+petg_carriage,m6_hole_p,derived,now,,,6.4 + hole_comp. Inner numbers become inputs.
+petg_carriage,plate_len_p,input,now,assembly.carriage.wall_length,design,
+petg_carriage,corner_r_p,input,now,assembly.carriage.wall_corner_r,design,
+petg_carriage,hex_af,input,now,assembly.carriage.hex_af,design,Off. Hex pocket waits on a measured size.
+petg_carriage,hex_depth,input,now,assembly.carriage.hex_depth,design,
+petg_carriage,mid_y,derived,now,,,Same formula as in side_plate.
+petg_carriage,deck_t,input,now,assembly.deck.t,design,
+petg_carriage,deck_hz,input,now,assembly.deck.half_length,design,
+petg_carriage,wall_t,input,now,assembly.deck.wall_t,design,
+petg_carriage,beam_clear,input,now,assembly.deck.beam_clear,design,
+petg_carriage,nut_af,input,now,parts.nut_m6.af_slot,design,10.0 nut plus 0.4 fit. Same name means M5 in belt_anchor.
+petg_carriage,nut_h,input,now,parts.nut_m6.h_slot,design,5.0 nut plus 0.5 fit. Same name means M5 in belt_anchor.
+petg_carriage,hang_pitch,input,now,assembly.deck.hang_pitch,design,
+petg_carriage,hang_x,input,now,assembly.deck.hang_x,design,
+petg_carriage,hang_z,input,now,assembly.deck.hang_z,design,
+petg_carriage,wall_top,derived,now,,,
+petg_carriage,deck_x1,derived,now,,,
+motor_mount,$fa,helper,stay,,,Mesh smoothness.
+motor_mount,$fs,helper,stay,,,Mesh smoothness.
+motor_mount,plat_x0,input,later,assembly.motor_mount.plat_x0,design,Never printed. May be redesigned.
+motor_mount,plat_y0,input,later,assembly.motor_mount.plat_y0,design,Never printed. May be redesigned.
+motor_mount,plat_t,input,later,assembly.motor_mount.plat_t,design,Never printed. May be redesigned.
+motor_mount,plat_hz,input,later,assembly.motor_mount.plat_hz,design,Never printed. May be redesigned.
+motor_mount,ear_t,input,later,assembly.motor_mount.ear_t,design,Never printed. May be redesigned.
+motor_mount,ear_hz,input,later,assembly.motor_mount.ear_hz,design,Never printed. May be redesigned.
+motor_mount,ear_y0,input,later,assembly.motor_mount.ear_y0,design,Never printed. May be redesigned.
+motor_mount,ear_y1,derived,later,,,
+motor_mount,ear_x1,derived,later,,,
+motor_mount,demo_mount,helper,stay,,,Demo switch.
+belt_anchor,gd,input,later,assembly.belt_anchor.grip_depth,design,Never printed. May be redesigned.
+belt_anchor,jo,input,later,assembly.belt_anchor.body_outboard,design,Never printed. May be redesigned.
+belt_anchor,lj,input,later,assembly.belt_anchor.lower_jaw,design,Never printed. May be redesigned.
+belt_anchor,uj,input,later,assembly.belt_anchor.upper_jaw,design,Never printed. May be redesigned.
+belt_anchor,clr,input,later,assembly.belt_anchor.clearance,design,Never printed. May be redesigned.
+belt_anchor,tip_clr,input,later,assembly.belt_anchor.tip_clearance,design,Never printed. May be redesigned.
+belt_anchor,body_len,input,later,assembly.belt_anchor.body_len,design,Never printed. May be redesigned.
+belt_anchor,chan_len,input,later,assembly.belt_anchor.channel_len,design,Never printed. May be redesigned.
+belt_anchor,screw_hole,input,later,assembly.belt_anchor.screw_hole,design,Still M5.
+belt_anchor,nut_af,input,later,parts.nut_m5.af_slot,design,Same name means M6 in petg_carriage.
+belt_anchor,nut_h,input,later,parts.nut_m5.h_slot,design,Same name means M6 in petg_carriage.
+belt_anchor,pin_hole,input,later,assembly.belt_anchor.pin_hole,design,
+belt_anchor,top_out,derived,later,,,
+belt_anchor,boss_top,derived,later,,,
+belt_anchor,boss_in,derived,later,,,
+belt_anchor,boss_bot,derived,later,,,
+belt_anchor,demo,helper,stay,,,Demo switch.

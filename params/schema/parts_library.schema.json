@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "parts_library.schema.json",
+  "title": "Parts library: what each bought or existing part is",
+  "type": "object",
+  "required": ["parts"],
+  "additionalProperties": false,
+  "properties": {
+    "parts": {
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "dimensions"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "on_hand": { "type": "integer", "minimum": 0 },
+          "datasheet": { "type": "string" },
+          "note": { "type": "string" },
+          "dimensions": {
+            "type": "object",
+            "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+            "additionalProperties": { "$ref": "common.schema.json#/$defs/value" }
+          }
+        }
+      }
+    }
+  }
+}
