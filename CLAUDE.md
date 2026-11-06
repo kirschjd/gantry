@@ -1,0 +1,139 @@
+# Gantry project: context for Claude
+
+Read this file first, every session. Then read, in order:
+
+1. `docs/PLAN.md`: phases, the current phase, and checklists
+2. `docs/DECISIONS.md`: what has been decided and why (authoritative)
+3. `docs/OPEN_QUESTIONS.md`: what is still undecided, and who answers it
+4. `docs/BACKGROUND.md`: the reasoning behind this project's approach, if you need it
+
+## The project in one paragraph
+
+John is automating a carriage that rides on an S8x18.4 I-beam in his basement,
+about 10 ft (~3 m) of travel. A basic carriage is already printed and sits
+correctly on the beam: tapered trolley wheels, two wheel walls, and a bridge between
+them. It has no belt and no electronics yet. The long-term idea is to carry an
+inverted SO-101 robot arm, but **John does not own the arm and will not buy it until
+the gantry is fully automated.** The current work is positioning automation only.
+
+## What this project is really for
+
+It is a learning project as much as a build. John wants to learn:
+
+- robotics and automation, by doing it, and
+- how to run an AI-human project well, meaning a workflow that delivers results
+  at a sustainable cadence.
+
+There is no fixed metric to hit. Work is judged against four factors, balanced:
+
+1. **Workflow quality.** Flexible, efficient, sustainable. Notice what works and
+   write it down in `docs/WORKFLOW_NOTES.md`.
+2. **Minimal physical labor.** John does all physical work alone, so a small
+   increase in basement time is a big delay. Iterating in software is cheap;
+   every physical change or requirement should be minimized and batched.
+3. **Low cost.** Use parts on hand first. No purchase without a reason written
+   down. Flag anything over about $30 before recommending it.
+4. **Real milestones.** Each phase ends in something that works and is useful
+   on its own, so the project can stop at any phase.
+
+## Roles
+
+- Claude does most of the work: design files, firmware, scripts, docs, checks,
+  and review packs.
+- John reviews, decides, and does everything physical: measuring, printing
+  approval, assembly, wiring, testing.
+- **Design sessions are separate from setup.** Do not start designing
+  (mounts, firmware, wiring) until John opens a design session for that phase.
+
+## Hard rules
+
+- **Never print without John's explicit approval of that part and revision.**
+  This Mini has print permissions; this project does not grant standing
+  approval to use them.
+- **Safety lives in the firmware, not in Claude.** Travel limits, speed caps, a
+  heartbeat timeout that stops the motor when commands stop arriving, and a
+  physical e-stop are enforced by the controller whatever command arrives.
+  Something moves overhead in a basement.
+- Ask before changing scope, adding a dependency with real setup cost,
+  spending money, or changing a dimension that came from John.
+- `docs/DECISIONS.md` is authoritative. A decision made in a chat is not real
+  until it is written there.
+
+## How John wants to work
+
+- **State the mode** at the start of any technical discussion: brainstorming /
+  theory, putting a theory into practice, or running a practical experiment.
+- **Experiments get a written procedure with a checklist** before John touches
+  hardware. Template in `docs/PLAN.md`.
+- **Visuals, not just words.** Every design change ships with renders or
+  diagrams. A verbal description of a part is not enough.
+- He has a strong technical background (test engineer, previously PLC
+  programming, Arduino and embedded work) and wants pushback on weak approaches.
+  Don't over-explain basics.
+
+## Data model: design intent plus as-built record
+
+The main difference between John's information and Claude's is not measured vs.
+estimated. It's that **an agreed design meets reality and John has to change
+something to make it work** (e.g. a part doesn't sit flush, so he adds washers).
+The files track that explicitly:
+
+- `params/parts_library.json`: what each bought or existing part is (dimensions,
+  datasheet, where its numbers came from).
+- `params/assembly.json`: where each part goes. Every entry has a `design`
+  block and an `as_built` list of deviations.
+- `params/connections.json`: wiring and communication links between parts.
+
+Each deviation records `date`, `change`, `reason`, and `disposition`:
+
+- `absorb`: fold the fix into the next design revision, after which the
+  deviation is closed
+- `permanent`: keep it as a build note
+
+Renders and checks run against the **as-built** state. Flag any design change
+that would undo a field fix.
+
+**Capturing deviations must cost John almost nothing:** one photo and one
+sentence in chat. Claude writes the entry. If logging takes more effort than
+that, it won't happen.
+
+Every value carries a `source`: `measured`, `datasheet`, `nominal` (catalog),
+or `design` (an agreed choice).
+
+## Stack
+
+| Layer | Tool | Notes |
+|---|---|---|
+| Source of truth | JSON in `params/`, with JSON Schema | Every number lives here and nowhere else |
+| Printed geometry | OpenSCAD CLI | SCAD files consume a generated `build/params.scad` |
+| Assembly view | OpenSCAD assembly file | Printed parts in real geometry, bought parts as simple boxes and cylinders |
+| Wiring diagram | WireViz (YAML to diagram) | Generated from `connections.json` |
+| Checks | Python (`tools/`), in a venv | Power budget, center of mass, belt length and tension range, limit-switch margin, clashes |
+| Controller sim | Small Python model of one axis | For testing firmware logic before hardware |
+| Physics sim | MuJoCo, **deferred** | Only when the arm arrives. The assembly data is kept in a shape that converts to MJCF later |
+
+**Conventions:**
+
+- Units are mm and degrees everywhere in JSON and SCAD.
+- Generated files go in `build/` (git-ignored); never hand-edit them.
+- Commit after each reviewable step, saying what changed and why.
+
+## Review pack (every reviewable step)
+
+1. One or two lines on what changed, from the Git diff.
+2. Renders from fixed camera views (iso, front, side, top), the same views every
+   time.
+3. Wiring diagram, if connections changed.
+4. Check table, with anything that changed from pass to fail called out first.
+5. Delivered as a page John can open on his phone and comment on.
+
+John reviews once per step, in a bounded session (about 20–30 minutes). If
+reviews start piling up, the steps are the wrong size. Note that in
+`docs/WORKFLOW_NOTES.md`.
+
+## Mac Mini notes
+
+- Offscreen rendering, when it's needed, uses system OpenGL and needs a
+  logged-in user session. The always-on LaunchAgent runs in the user session;
+  keep auto-login on so renders survive a power-loss reboot.
+- This repo should have a private Git remote as a backup.

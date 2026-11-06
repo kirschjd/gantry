@@ -1,0 +1,137 @@
+# Plan
+
+Each phase ends in something that works and is useful on its own, so the project
+can stop at any phase. Each phase ends with a review pack and John's sign-off
+before the next begins.
+
+**Current phase: 0, setup.**
+
+| Phase | Result | If the project stops here |
+|---|---|---|
+| 0 | Repo, tools, and docs working on the Mini | A clean project home |
+| 1 | Existing carriage and parts on hand digitized into JSON | An accurate record of the build |
+| 2 | MVP: motor, belt, power, remote manual jog | A remote-controlled carriage |
+| 3 | Homing: limit switch plus step counting | Repeatable positions |
+| 4 | Absolute position check: distance sensor or camera | Verified positioning, missed steps caught |
+| 5 | Claude control through a small command set | AI-driven positioning; decision point for buying the arm |
+| Later | SO-101 arm, MuJoCo sim, omega drive if needed | |
+
+---
+
+## Phase 0: Setup (no design work)
+
+- [ ] Repo in place on the Mini, `git init`, first commit.
+- [ ] Private Git remote added as a backup.
+- [ ] Python venv; install `jsonschema`, `numpy`, `trimesh`, `wireviz`.
+- [ ] Confirm the `openscad` CLI runs.
+- [ ] Import John's existing OpenSCAD files into `scad/`, unchanged. **If they only
+  live in the claude.ai Project, John has to copy them over; the Mini can't
+  see them.**
+- [ ] Export the current parts as reference STLs (in `review/golden/`) as the
+  baseline.
+- [ ] Render test: one OpenSCAD part rendered to PNG from the command line.
+  Look at the image to confirm it isn't blank.
+- [ ] Reboot test: after a reboot with auto-login, rerun the render test
+  unattended.
+- [ ] First entry in `docs/WORKFLOW_NOTES.md`.
+
+Exit: the tools run, the SCAD files are in the repo, and the render test survives
+a reboot.
+
+---
+
+## Phase 1: Digitize what exists
+
+Goal: the JSON files describe the carriage **as built** and every part on hand.
+This is the first phase where John does physical work: one measuring session,
+batched.
+
+- [ ] Claude writes the JSON schemas and a **measurement sheet**: a checklist of
+  every dimension and label John needs to capture, grouped so it takes a single
+  basement trip.
+- [ ] John's session: carriage as printed, beam (real flange dimensions, height,
+  usable travel, supports, obstacles at the ends), motor labels, belt and pulley
+  hardware, power supplies on hand, and a quick Wi-Fi signal check along the
+  beam. Photos are fine; Claude transcribes them.
+- [ ] Inventory every top-level variable in the existing SCAD files and classify
+  each as an independent input, a derived value, or a local helper. Show John
+  the table before migrating.
+- [ ] Migrate SCAD dimensions to JSON. Python generates `build/params.scad`, and
+  the SCAD files `include` it. Migrate one file at a time.
+- [ ] Equivalence check against the golden STLs: same bounding box and volume
+  within 0.01 mm and 0.1%.
+- [ ] Record the existing carriage as-built in `assembly.json`, including any
+  differences between the SCAD design and what was printed.
+- [ ] Look up the motor specs from the labels.
+- [ ] First assembly render: the existing carriage on the beam.
+
+Exit: John agrees the renders match the real carriage.
+
+---
+
+## Phase 2: MVP (motorized, powered, remote manual jog)
+
+Opens with a **design session**. Decisions needed first: see
+`OPEN_QUESTIONS.md` (motor placement, controller, communications, power).
+
+- [ ] Design session: settle the open questions and record them in
+  `DECISIONS.md`.
+- [ ] Shopping list with costs, approved by John, then one order.
+- [ ] Design the motor mount, idler and tensioner, belt end clamps, and electronics
+  mount against the as-built data.
+- [ ] Wiring diagram generated from `connections.json`.
+- [ ] Checks: belt length, tensioner range, power budget, clashes.
+- [ ] Firmware: jog commands, speed and travel limits, heartbeat timeout, e-stop.
+  Tested against the one-axis Python model before any hardware.
+- [ ] Bench test on the desk first (motor, driver, and controller, no belt), with a
+  written procedure.
+- [ ] Install, with a written procedure. Log any deviations.
+- [ ] Demo: John jogs the carriage remotely along the full beam.
+
+---
+
+## Phase 3: Homing
+
+- [ ] Limit switch placement and trigger point designed, with margin before any
+  hard stop.
+- [ ] Firmware: homing routine, position by step counting, soft limits.
+- [ ] Test procedure: home, move to positions, return; measure repeatability
+  with a tape and marks.
+
+## Phase 4: Absolute position check
+
+- [ ] Choose a time-of-flight distance sensor or a camera; record the reason in
+  `DECISIONS.md`.
+- [ ] Use it as a cross-check on step count, flagging missed steps. Homing stays
+  the primary reference.
+
+## Phase 5: Claude control
+
+- [ ] Small command set: `home`, `move_to`, `status`, `stop`.
+- [ ] The Mini drives the carriage through it. Firmware limits remain the safety
+  layer.
+- [ ] Retro on the whole project in `WORKFLOW_NOTES.md`. Decide on the arm.
+
+---
+
+## Procedure template (for every physical step)
+
+```
+## Procedure: <name>
+Goal:            what this proves
+Mode:            practical experiment
+Parts/tools:     everything needed, so it's one trip
+Safety:          e-stop location, power-off steps
+Steps:           [ ] numbered checklist
+Pass criteria:   what counts as success
+Record:          what to photograph or measure; deviations go to assembly.json
+Time estimate:   so John can schedule it
+```
+
+## Phase retro (after every phase, in WORKFLOW_NOTES.md)
+
+- What worked in the AI-human workflow?
+- Where did John have to step in, and why?
+- Basement trips: planned vs. actual
+- Spend: planned vs. actual
+- One thing to change next phase
