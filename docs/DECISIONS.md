@@ -79,3 +79,12 @@ John chose this because he keeps nothing vital or secret on his GitHub. Claude c
 create new project repos without a manual step. The login can't delete repos.
 Standing rules for all sessions are in `~/.claude/CLAUDE.md`.
 Reopen: if anything sensitive goes on the account.
+
+**2026-11-06: The Mini doesn't need to recover from a restart unattended, for now.**
+FileVault stays on and auto-login stays off. After a restart or power loss, the Mini
+is down until John is home. John considers that acceptable. This replaces the earlier
+assumption that auto-login would be on.
+Reopen: when something on the Mini has to keep running while John is away.
+
+**2026-11-06: The restart check doesn't gate Phase 1.**
+John is often remote, and the check needs him at home. It's a `[home]` task now.

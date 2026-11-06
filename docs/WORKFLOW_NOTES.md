@@ -21,7 +21,15 @@ friction, where Claude needed correcting.
 
 ## Phase log
 
-### Phase 0 (in progress)
+### Phase 0 (retro 2026-11-06, restart check still open)
+
+- What worked: checking the bundle against the real machine, and recording decisions
+  as they were made.
+- Where John stepped in: the GitHub login, and correcting that setup speed isn't the
+  goal, durable workflow is.
+- Basement trips: 0 planned, 0 actual. Spend: $0.
+- Change next phase: gate work on what it actually needs. Phase 0 almost waited on a
+  restart that John couldn't do remotely and that wouldn't have passed anyway.
 
 - **2026-11-06: Compare source to artifact before calling it a baseline.** John
   confirmed these were the printed files, which was true when they were printed. A
@@ -31,3 +39,6 @@ friction, where Claude needed correcting.
 - **2026-11-06: A bundle from another chat needs checking against the machine.** The
   planning bundle was good, but it couldn't see this Mini. It assumed the SCAD files
   might not be here and didn't cover slicing and printing.
+- **2026-11-06: John's availability is a workflow input.** He is often away during
+  work hours, so tasks are tagged by what they need and physical work collects into a
+  home list. This rule is global to the Mini, not specific to Gantry.

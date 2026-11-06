@@ -71,6 +71,9 @@ There is no fixed metric to hit. Work is judged against four factors, balanced:
   programming, Arduino and embedded work) and wants pushback on weak approaches.
   Don't over-explain basics.
 
+John's availability and the `[claude]`, `[remote]`, and `[home]` task tags are defined
+in `~/.claude/CLAUDE.md`. Use those tags in `docs/PLAN.md`.
+
 ## Data model: design intent plus as-built record
 
 The main difference between John's information and Claude's is not measured vs.
@@ -161,8 +164,8 @@ reviews start piling up, the steps are the wrong size. Note that in
 
 ## Mac Mini notes
 
-- Offscreen rendering, when it's needed, uses system OpenGL and needs a
-  logged-in user session. The always-on LaunchAgent runs in the user session;
-  keep auto-login on so renders survive a power-loss reboot.
+- Offscreen rendering needs a logged-in user session. FileVault is on and auto-login
+  is off, so after a restart or power loss the Mini waits at a password prompt until
+  John is home. Don't restart it remotely. See `docs/DECISIONS.md`.
 - This repo backs up to a private GitHub repo, `kirschjd/gantry`. Push after each
   commit. Machine-wide GitHub rules are in `~/.claude/CLAUDE.md`.

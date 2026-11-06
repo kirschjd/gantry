@@ -4,7 +4,7 @@ Each phase ends in something that works and is useful on its own, so the project
 can stop at any phase. Each phase ends with a review pack and John's sign-off
 before the next begins.
 
-**Current phase: 0, setup.**
+**Current phase: 1, digitize what exists.**
 
 | Phase | Result | If the project stops here |
 |---|---|---|
@@ -31,12 +31,12 @@ before the next begins.
   baseline.
 - [x] Render test: one OpenSCAD part rendered to PNG from the command line.
   Look at the image to confirm it isn't blank. (`tools/render_test.sh`)
-- [ ] Reboot test: after a reboot with auto-login, run `tools/reboot_check.sh`
-  unattended (render, `gh` login, backup remote). **Needs John to pick a time.**
+- [ ] `[home]` Restart the Mini, enter the FileVault password, then run
+  `tools/reboot_check.sh` (render, `gh` login, backup remote). Doesn't block Phase 1.
 - [x] First entry in `docs/WORKFLOW_NOTES.md`.
 
-Exit: the tools run, the SCAD files are in the repo, and the render test survives
-a reboot.
+Exit: the tools run, the SCAD files are in the repo, and the render test works. John
+opened Phase 1 on 2026-11-06 with the restart check still open.
 
 ---
 
@@ -46,24 +46,27 @@ Goal: the JSON files describe the carriage **as built** and every part on hand.
 This is the first phase where John does physical work: one measuring session,
 batched.
 
-- [ ] Claude writes the JSON schemas and a **measurement sheet**: a checklist of
+Tags: `[claude]` Claude alone, `[remote]` needs John by phone, `[home]` needs John
+at home. Defined in `~/.claude/CLAUDE.md`.
+
+- [ ] `[claude]` Write the JSON schemas and a **measurement sheet**: a checklist of
   every dimension and label John needs to capture, grouped so it takes a single
   basement trip.
-- [ ] John's session: carriage as printed, beam (real flange dimensions, height,
+- [ ] `[home]` `blocks: as-built record, first assembly render` John's session: carriage as printed, beam (real flange dimensions, height,
   usable travel, supports, obstacles at the ends), motor labels, belt and pulley
   hardware, power supplies on hand, and a quick Wi-Fi signal check along the
   beam. Photos are fine; Claude transcribes them.
-- [ ] Inventory every top-level variable in the existing SCAD files and classify
-  each as an independent input, a derived value, or a local helper. Show John
-  the table before migrating.
-- [ ] Migrate SCAD dimensions to JSON. Python generates `build/params.scad`, and
+- [ ] `[claude]` Inventory every top-level variable in the existing SCAD files and
+  classify each as an independent input, a derived value, or a local helper.
+- [ ] `[remote]` `blocks: migration` John reviews the table before migrating.
+- [ ] `[claude]` Migrate SCAD dimensions to JSON. Python generates `build/params.scad`, and
   the SCAD files `include` it. Migrate one file at a time.
-- [ ] Equivalence check against the golden STLs: same bounding box and volume
+- [ ] `[claude]` Equivalence check against the golden STLs: same bounding box and volume
   within 0.01 mm and 0.1%.
-- [ ] Record the existing carriage as-built in `assembly.json`, including any
+- [ ] `[claude]` Record the existing carriage as-built in `assembly.json`, including any
   differences between the SCAD design and what was printed.
-- [ ] Look up the motor specs from the labels.
-- [ ] First assembly render: the existing carriage on the beam.
+- [ ] `[claude]` Look up the motor specs from the labels.
+- [ ] `[claude]` First assembly render: the existing carriage on the beam.
 
 Exit: John agrees the renders match the real carriage.
 
