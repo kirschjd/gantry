@@ -73,3 +73,9 @@ Reopen: if the printed files make the repo too large to back up comfortably.
 **2026-11-06: Existing motor mount and belt anchor are inputs, not commitments.**
 `motor_mount.scad` and `belt_anchor.scad` were never printed and may be redesigned
 in the Phase 2 design session.
+
+**2026-11-06: GitHub access is account-wide on this Mini, through `gh`.**
+John chose this because he keeps nothing vital or secret on his GitHub. Claude can
+create new project repos without a manual step. The login can't delete repos.
+Standing rules for all sessions are in `~/.claude/CLAUDE.md`.
+Reopen: if anything sensitive goes on the account.

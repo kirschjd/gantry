@@ -21,7 +21,7 @@ before the next begins.
 ## Phase 0: Setup (no design work)
 
 - [x] Repo in place on the Mini, `git init`, first commit.
-- [ ] Private Git remote added as a backup. **Needs John's OK.**
+- [x] Private Git remote added as a backup.
 - [x] Python venv; install `jsonschema`, `numpy`, `trimesh`, `wireviz`. WireViz also
   needs Graphviz, which isn't installed. See `OPEN_QUESTIONS.md`.
 - [x] Confirm the `openscad` CLI runs.
@@ -31,8 +31,8 @@ before the next begins.
   baseline.
 - [x] Render test: one OpenSCAD part rendered to PNG from the command line.
   Look at the image to confirm it isn't blank. (`tools/render_test.sh`)
-- [ ] Reboot test: after a reboot with auto-login, rerun the render test
-  unattended. **Needs John to pick a time.**
+- [ ] Reboot test: after a reboot with auto-login, run `tools/reboot_check.sh`
+  unattended (render, `gh` login, backup remote). **Needs John to pick a time.**
 - [x] First entry in `docs/WORKFLOW_NOTES.md`.
 
 Exit: the tools run, the SCAD files are in the repo, and the render test survives

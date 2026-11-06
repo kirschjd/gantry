@@ -164,4 +164,5 @@ reviews start piling up, the steps are the wrong size. Note that in
 - Offscreen rendering, when it's needed, uses system OpenGL and needs a
   logged-in user session. The always-on LaunchAgent runs in the user session;
   keep auto-login on so renders survive a power-loss reboot.
-- This repo should have a private Git remote as a backup.
+- This repo backs up to a private GitHub repo, `kirschjd/gantry`. Push after each
+  commit. Machine-wide GitHub rules are in `~/.claude/CLAUDE.md`.
