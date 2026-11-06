@@ -13,7 +13,8 @@ SCHEMAS = ROOT / "params/schema"
 NAMES = ["parts_library", "assembly", "connections"]
 
 
-def main():
+def validate_all(extra=None):
+    """Validate each params file. Returns True if any failed."""
     registry = Registry()
     loaded = {}
     for p in SCHEMAS.glob("*.schema.json"):
@@ -23,9 +24,7 @@ def main():
         loaded[p.name] = doc
 
     targets = {n: ROOT / f"params/{n}.json" for n in NAMES}
-    for arg in sys.argv[1:]:
-        name, path = arg.split("=", 1)
-        targets[name] = Path(path)
+    targets.update(extra or {})
 
     failed = False
     for name, path in targets.items():
@@ -39,7 +38,12 @@ def main():
         failed = failed or bool(errors)
         if not errors:
             print(f"PASS  {name}")
-    sys.exit(1 if failed else 0)
+    return failed
+
+
+def main():
+    extra = dict(arg.split("=", 1) for arg in sys.argv[1:])
+    sys.exit(1 if validate_all({k: Path(v) for k, v in extra.items()}) else 0)
 
 
 if __name__ == "__main__":

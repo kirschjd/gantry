@@ -4,15 +4,22 @@
   "title": "Assembly: where each part goes, as designed and as built",
   "description": "Each item has a parent and a pose so the tree can convert to MJCF later.",
   "type": "object",
-  "required": ["items"],
+  "required": [
+    "items"
+  ],
   "additionalProperties": false,
   "properties": {
     "items": {
       "type": "object",
-      "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/id"
+      },
       "additionalProperties": {
         "type": "object",
-        "required": ["design", "as_built"],
+        "required": [
+          "design",
+          "as_built"
+        ],
         "additionalProperties": false,
         "properties": {
           "part": {
@@ -29,7 +36,9 @@
           },
           "design": {
             "type": "object",
-            "required": ["parent", "position", "rotation"],
+            "required": [
+              "parent"
+            ],
             "additionalProperties": false,
             "properties": {
               "parent": {
@@ -38,40 +47,85 @@
               },
               "position": {
                 "type": "array",
-                "items": { "type": "number" },
+                "items": {
+                  "type": "number"
+                },
                 "minItems": 3,
                 "maxItems": 3
               },
               "rotation": {
                 "description": "Euler XYZ in degrees.",
                 "type": "array",
-                "items": { "type": "number" },
+                "items": {
+                  "type": "number"
+                },
                 "minItems": 3,
                 "maxItems": 3
               },
               "params": {
                 "type": "object",
-                "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
-                "additionalProperties": { "$ref": "common.schema.json#/$defs/value" }
+                "propertyNames": {
+                  "$ref": "common.schema.json#/$defs/id"
+                },
+                "additionalProperties": {
+                  "$ref": "common.schema.json#/$defs/value"
+                }
+              },
+              "placed_by": {
+                "description": "SCAD module that computes the pose from derived values, so the numbers have one home.",
+                "type": "string"
               }
-            }
+            },
+            "anyOf": [
+              {
+                "required": [
+                  "position",
+                  "rotation"
+                ]
+              },
+              {
+                "required": [
+                  "placed_by"
+                ]
+              }
+            ]
           },
           "as_built": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["date", "change", "reason", "disposition"],
+              "required": [
+                "date",
+                "change",
+                "reason",
+                "disposition"
+              ],
               "additionalProperties": false,
               "properties": {
-                "date": { "$ref": "common.schema.json#/$defs/date" },
-                "change": { "type": "string" },
-                "reason": { "type": "string" },
-                "disposition": { "enum": ["absorb", "permanent"] },
+                "date": {
+                  "$ref": "common.schema.json#/$defs/date"
+                },
+                "change": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "disposition": {
+                  "enum": [
+                    "absorb",
+                    "permanent"
+                  ]
+                },
                 "overrides": {
                   "description": "Values renders and checks use in place of the design.",
                   "type": "object",
-                  "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
-                  "additionalProperties": { "$ref": "common.schema.json#/$defs/value" }
+                  "propertyNames": {
+                    "$ref": "common.schema.json#/$defs/id"
+                  },
+                  "additionalProperties": {
+                    "$ref": "common.schema.json#/$defs/value"
+                  }
                 },
                 "closed_by": {
                   "description": "Commit that folded an absorb deviation into the design.",
