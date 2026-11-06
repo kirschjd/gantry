@@ -1,0 +1,62 @@
+file,name,class,scope,home,source,note
+gantry_params,inch,helper,stay,,,Unit conversion. Duplicated in s8_beam.
+gantry_params,plate_t,input,later,assembly.aluminum_plate.t,design,Aluminum plate only. Not used by the printed walls.
+gantry_params,belt_w,input,later,parts.belt.width,design,Assumes 9 mm. The belt on hand is probably 6 mm.
+gantry_params,belt_thick,input,later,parts.belt.thickness,nominal,
+gantry_params,belt_pair,input,later,parts.belt.meshed_thickness,nominal,
+gantry_params,belt_x,input,later,assembly.drive.belt_x,design,Omega drive geometry.
+gantry_params,belt_h,input,later,assembly.drive.belt_h,design,Omega drive geometry.
+gantry_params,idler_spacing,input,later,assembly.drive.idler_spacing,design,Omega drive geometry.
+gantry_params,deflection,input,later,assembly.drive.deflection,design,Omega drive geometry.
+gantry_params,pulley_pitch_d,input,later,parts.pulley.pitch_d,nominal,Assumes 20T GT2.
+gantry_params,idler_barrel_d,input,later,parts.idler.barrel_d,nominal,
+gantry_params,idler_flange_d,input,later,parts.idler.flange_d,nominal,
+gantry_params,idler_h,input,later,parts.idler.height,nominal,Sized for a 9 mm belt.
+gantry_params,nema_body,input,later,parts.motor.body,nominal,
+gantry_params,nema_holes,input,later,parts.motor.hole_square,nominal,
+gantry_params,nema_pilot,input,later,parts.motor.pilot_clearance,design,
+gantry_params,nema_len,input,later,parts.motor.length,nominal,Replace with the label on your motor.
+gantry_params,pulley_x,derived,later,,,Omega drive geometry.
+gantry_params,idler_x,derived,later,,,Omega drive geometry.
+s8_beam,fillet_segs,helper,stay,,,Mesh smoothness.
+wheel,$fa,helper,stay,,,Mesh smoothness.
+wheel,$fs,helper,stay,,,Mesh smoothness.
+wheel,demo_wheel,helper,stay,,,Demo switch.
+side_plate,plate_len,input,later,assembly.aluminum_plate.length,design,Never built. Same value as plate_len_p.
+side_plate,corner_r,input,later,assembly.aluminum_plate.corner_r,design,Never built.
+side_plate,axle_hole,input,later,assembly.aluminum_plate.axle_hole,design,Never built.
+side_plate,acc_hole,input,later,assembly.aluminum_plate.acc_hole,design,Never built. Still M5.
+side_plate,mid_y,derived,later,,,Same formula as in petg_carriage.
+side_plate,demo_plate,helper,stay,,,Demo switch.
+petg_carriage,$fa,helper,stay,,,Mesh smoothness.
+petg_carriage,$fs,helper,stay,,,Mesh smoothness.
+petg_carriage,part,helper,stay,,,Export selector.
+motor_mount,$fa,helper,stay,,,Mesh smoothness.
+motor_mount,$fs,helper,stay,,,Mesh smoothness.
+motor_mount,plat_x0,input,later,assembly.motor_mount.plat_x0,design,Never printed. May be redesigned.
+motor_mount,plat_y0,input,later,assembly.motor_mount.plat_y0,design,Never printed. May be redesigned.
+motor_mount,plat_t,input,later,assembly.motor_mount.plat_t,design,Never printed. May be redesigned.
+motor_mount,plat_hz,input,later,assembly.motor_mount.plat_hz,design,Never printed. May be redesigned.
+motor_mount,ear_t,input,later,assembly.motor_mount.ear_t,design,Never printed. May be redesigned.
+motor_mount,ear_hz,input,later,assembly.motor_mount.ear_hz,design,Never printed. May be redesigned.
+motor_mount,ear_y0,input,later,assembly.motor_mount.ear_y0,design,Never printed. May be redesigned.
+motor_mount,ear_y1,derived,later,,,
+motor_mount,ear_x1,derived,later,,,
+motor_mount,demo_mount,helper,stay,,,Demo switch.
+belt_anchor,gd,input,later,assembly.belt_anchor.grip_depth,design,Never printed. May be redesigned.
+belt_anchor,jo,input,later,assembly.belt_anchor.body_outboard,design,Never printed. May be redesigned.
+belt_anchor,lj,input,later,assembly.belt_anchor.lower_jaw,design,Never printed. May be redesigned.
+belt_anchor,uj,input,later,assembly.belt_anchor.upper_jaw,design,Never printed. May be redesigned.
+belt_anchor,clr,input,later,assembly.belt_anchor.clearance,design,Never printed. May be redesigned.
+belt_anchor,tip_clr,input,later,assembly.belt_anchor.tip_clearance,design,Never printed. May be redesigned.
+belt_anchor,body_len,input,later,assembly.belt_anchor.body_len,design,Never printed. May be redesigned.
+belt_anchor,chan_len,input,later,assembly.belt_anchor.channel_len,design,Never printed. May be redesigned.
+belt_anchor,screw_hole,input,later,assembly.belt_anchor.screw_hole,design,Still M5.
+belt_anchor,nut_af,input,later,parts.nut_m5.af_slot,design,Same name means M6 in petg_carriage.
+belt_anchor,nut_h,input,later,parts.nut_m5.h_slot,design,Same name means M6 in petg_carriage.
+belt_anchor,pin_hole,input,later,assembly.belt_anchor.pin_hole,design,
+belt_anchor,top_out,derived,later,,,
+belt_anchor,boss_top,derived,later,,,
+belt_anchor,boss_in,derived,later,,,
+belt_anchor,boss_bot,derived,later,,,
+belt_anchor,demo,helper,stay,,,Demo switch.

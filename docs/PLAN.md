@@ -60,13 +60,14 @@ at home. Defined in `~/.claude/CLAUDE.md`.
 - [x] `[claude]` Inventory every top-level variable in the existing SCAD files and
   classify each as an independent input, a derived value, or a local helper.
   (`tools/scad_inventory.py`, `review/phase1/`)
-- [ ] `[remote]` `blocks: migration` John reviews the table before migrating.
-- [ ] `[claude]` Migrate SCAD dimensions to JSON. Python generates `build/params.scad`, and
+- [x] `[remote]` John reviews the table before migrating.
+- [x] `[claude]` Migrate SCAD dimensions to JSON, for the printed parts only. Python generates `build/params.scad`, and
   the SCAD files `include` it. Migrate one file at a time.
-- [ ] `[claude]` Equivalence check against the golden STLs: same bounding box and volume
-  within 0.01 mm and 0.1%.
-- [ ] `[claude]` Record the existing carriage as-built in `assembly.json`, including any
-  differences between the SCAD design and what was printed.
+- [x] `[claude]` Equivalence check against the golden STLs: same bounding box and volume
+  within 0.01 mm and 0.1%, and every vertex within 0.01 mm. (`tools/check_equivalence.py`)
+- [ ] `[claude]` `blocked by: John's session` Record the existing carriage as-built in
+  `assembly.json`, including any differences between the SCAD design and what was
+  printed. The walls' reamed holes are in. The rest waits for the measurements.
 - [ ] `[claude]` Look up the motor specs from the labels.
 - [ ] `[claude]` First assembly render: the existing carriage on the beam.
 

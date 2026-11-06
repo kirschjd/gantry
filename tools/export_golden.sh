@@ -7,6 +7,7 @@ OPENSCAD=/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="$ROOT/review/golden"
 mkdir -p "$OUT"
+"$ROOT/.venv/bin/python" "$ROOT/tools/generate_params.py" 2>/dev/null
 cd "$ROOT/scad"
 
 "$OPENSCAD" -D 'part="deck"' -o "$OUT/petg_deck.stl" petg_carriage.scad

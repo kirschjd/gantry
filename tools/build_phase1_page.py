@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the Phase 1 review page and the written measuring procedure.
 
-Inputs: review/phase1/scad_inventory.json (run tools/scad_inventory.py first) and
-build/views/ (run tools/render_views.sh first).
+Inputs: review/phase1/scad_inventory_2026-11-06.json, build/equivalence/results.json
+(run tools/check_equivalence.py first), and build/views/ (run tools/render_views.sh first).
 Outputs: build/phase1/page.html and docs/procedures/phase1_measure.md.
 
 The measuring items live here, once, and generate both outputs. Model values come from
@@ -13,7 +13,8 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-INV = json.loads((ROOT / "review/phase1/scad_inventory.json").read_text())
+INV = json.loads((ROOT / "review/phase1/scad_inventory_2026-11-06.json").read_text())
+EQ = json.loads((ROOT / "build/equivalence/results.json").read_text())
 OUT = ROOT / "build/phase1"
 PROC = ROOT / "docs/procedures/phase1_measure.md"
 
@@ -88,16 +89,16 @@ FINDINGS = [
     ("Unprinted parts still use M5",
      "<code>motor_mount</code>, <code>belt_anchor</code>, and <code>side_plate</code> are M5, but your hardware is M6. The redesign can absorb this."),
     ("Hand-synced values",
-     "Five beam values live in both <code>s8_beam</code> and <code>gantry_params</code>, kept in sync by a comment. Migration removes this."),
+     "Five beam values lived in both <code>s8_beam</code> and <code>gantry_params</code>, kept in sync by a comment. The migration removed this."),
     ("Numbers hidden in geometry",
-     "A variable inventory can't see inline numbers. Examples are the 11 mm hub radius in <code>wheel</code>, the 0.3 in <code>hex_comp_ok</code>, and the hard-coded 8 in <code>motor_mount</code> that should be <code>up_row_y</code>. I'd promote the ones in printed parts during migration."),
+     "A variable inventory can't see inline numbers. Examples are the 11 mm hub radius in <code>wheel</code>, the 0.3 in <code>hex_comp_ok</code>, and the hard-coded 8 in <code>motor_mount</code> that should be <code>up_row_y</code>. The ones in printed parts are now named values. The rest wait for the redesign."),
     ("Misleading heading",
      "<code>plate_top</code> and the hole rows sit under &ldquo;derived, do not edit&rdquo;, but they're design choices. They're classified as inputs."),
     ("Motor mount export warning",
      "It exports as a possibly invalid mesh. It has never been printed, so I left it for the redesign."),
 ]
 
-DECISIONS = [
+DECISIONS_DONE = [
     ("Migrate only the printed chain now",
      "Move <code>gantry_params</code>, <code>s8_beam</code>, <code>wheel</code>, and <code>petg_carriage</code>: 59 values. Leave the belt, motor mount, anchor, and aluminum plate in SCAD until the Phase 2 design. Those files may be redesigned, so migrating them now could be wasted work."),
     ("Compute derived values in Python",
@@ -200,7 +201,7 @@ def inventory_html():
                 f'<td>{r["scope"]}</td><td>{r["source"]}</td>'
                 f'<td class="note">{html.escape(r["note"])}</td></tr>')
         migrate = sum(1 for r in rows if r["scope"] == "now")
-        status = f"{migrate} move now" if migrate else "stays for now"
+        status = f"{migrate} moved" if migrate else "stays for now"
         out.append(
             f'<details{" open" if f == "gantry_params" else ""}><summary><code>{f}</code>'
             f'<span class="sum">{len(rows)} variables, {status}</span></summary>'
@@ -369,7 +370,8 @@ def main():
     views = [("iso", "iso"), ("under", "from below"), ("end", "along the beam"), ("side", "side"), ("top", "top")]
     figs = "".join(f'<figure><img src="views/{n}.png" alt="Carriage on the beam, {c} view" loading="lazy" width="1200" height="800"><figcaption>{c}</figcaption></figure>' for n, c in views)
     finds = "".join(f"<li><b>{t}</b><p>{d}</p></li>" for t, d in FINDINGS)
-    asks = "".join(f"<li><b>{t}</b><p>{d}</p></li>" for t, d in DECISIONS)
+    asks = "".join(f"<li><b>{t}</b><p>{d}</p></li>" for t, d in DECISIONS_DONE)
+    checks = "".join(f'<tr><td class="n">{r["part"]}</td><td>{"Pass" if r["pass"] else "FAIL"}</td><td class="num">{html.escape(r["detail"])}</td></tr>' for r in EQ)
     total = sum(len(g[3]) for g in GROUPS)
     page = f"""<title>Gantry Phase 1</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -378,20 +380,24 @@ def main():
 <style>{CSS}</style>
 <div class="wrap">
 <h1>Gantry Phase 1</h1>
-<p class="sub">Digitizing the S8 beam carriage. Review it from your phone now, and use the sheet at home.</p>
+<p class="sub">Digitizing the S8 beam carriage. Use the Measure tab at home.</p>
 <nav class="tabs" aria-label="Sections"><a href="#review">Review</a><a href="#measure">Measure</a></nav>
 
 <div id="review">
-<h2>Three decisions before migration</h2>
-<p>These are my recommendations. Reply in chat with any you'd change. Migration waits on this, and nothing here needs you at home.</p>
+<h2>Migration finished</h2>
+<p>The printed parts' numbers now live in JSON, and their geometry didn't change. Nothing needs your review right now. The next step is the measuring trip on the Measure tab.</p>
+<h2>Geometry check</h2>
+<p>Each part rendered from the new JSON, compared with the reference from before the migration. A pass needs bounding box and every vertex within 0.01 mm, and volume within 0.1%.</p>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Result</th><th>Measured difference</th></tr></thead><tbody>{checks}</tbody></table></div>
+<h2>Decisions you accepted</h2>
 <ol class="ask">{asks}</ol>
 <h2>What the inventory found</h2>
 <ul class="finds">{finds}</ul>
 <h2>Current model</h2>
-<p>This is the source as it stands, from the fixed cameras every later review will use. The printed walls differ only in hole size.</p>
+<p>Rendered from the fixed cameras every later review will use, with your field changes applied. The walls show their reamed 6.4 mm holes.</p>
 <div class="views">{figs}</div>
-<h2>Every variable</h2>
-<p>{len(INV)} variables across 7 files. An input is an independent number that moves to JSON. A derived value is computed from inputs. A helper stays in SCAD. <code>now</code> means it moves in this migration, <code>later</code> means it waits for Phase 2.</p>
+<h2>Every variable, before the migration</h2>
+<p>{len(INV)} variables across 7 files. An input is an independent number that moves to JSON. A derived value is computed from inputs. A helper stays in SCAD. <code>now</code> moved in this migration, and <code>later</code> waits for Phase 2.</p>
 {inventory_html()}
 </div>
 

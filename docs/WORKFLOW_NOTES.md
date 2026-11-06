@@ -42,3 +42,11 @@ friction, where Claude needed correcting.
 - **2026-11-06: John's availability is a workflow input.** He is often away during
   work hours, so tasks are tagged by what they need and physical work collects into a
   home list. This rule is global to the Mini, not specific to Gantry.
+
+### Phase 1 (in progress)
+
+- **2026-11-06: Test the check itself.** Changing the wheelbase by 1 mm still passed the
+  planned equivalence limits. A check that has never failed hasn't shown it works.
+- **2026-11-06: Use `&&` to gate commits.** A migration step committed despite a failed
+  check, because a shell script's stop-on-error setting didn't behave as I assumed. I
+  caught it in the output before pushing and merged the commit into the fix.

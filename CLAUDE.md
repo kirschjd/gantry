@@ -107,7 +107,7 @@ or `design` (an agreed choice).
 
 | Layer | Tool | Notes |
 |---|---|---|
-| Source of truth | JSON in `params/`, with JSON Schema | Every number lives here and nowhere else |
+| Source of truth | JSON in `params/`, with JSON Schema | Every number for a migrated part lives here and nowhere else |
 | Printed geometry | OpenSCAD CLI | SCAD files consume a generated `build/params.scad` |
 | Assembly view | OpenSCAD assembly file | Printed parts in real geometry, bought parts as simple boxes and cylinders |
 | Wiring diagram | WireViz (YAML to diagram) | Generated from `connections.json` |
@@ -120,8 +120,13 @@ or `design` (an agreed choice).
 - Units are mm and degrees everywhere in JSON and SCAD.
 - Generated files go in `build/` (git-ignored); never hand-edit them.
 - Commit after each reviewable step, saying what changed and why.
-- Fixed review cameras are in `tools/render_views.sh`. Validate params with
-  `.venv/bin/python tools/check_params.py`.
+- Fixed review cameras are in `tools/render_views.sh`, which shows the as-built state.
+- `tools/generate_params.py` validates `params/` and writes `build/params.scad`. It's the
+  only place derived values are computed. SCAD files fail loudly if that file is missing.
+- After a change that shouldn't move geometry, run `tools/check_equivalence.py`.
+  `tools/scad_inventory.py` fails if a SCAD file redefines a value that belongs in JSON.
+- Parts not migrated yet (`motor_mount`, `belt_anchor`, `side_plate`, and the belt and
+  motor block in `gantry_params`) keep their numbers in SCAD until the Phase 2 design.
 
 ## Printing a part
 
@@ -132,10 +137,14 @@ which filament to use.
 
 ```sh
 W=~/Projects/3d-printing
+.venv/bin/python tools/generate_params.py
 /Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD -D 'part="deck"' -o "$PWD/build/deck.stl" scad/petg_carriage.scad
 PROCESS=profiles/p2s-0.20-petg-deck.json FILAMENT=profiles/generated/filament-petg-basic.json \
   "$W/scripts/slice.sh" "$PWD/build/deck.stl" "$PWD/build/deck.3mf"
 ```
+
+Print from design values, with no as-built flags. As-built values describe the part
+already in the basement, and a new print should follow the design.
 
 Pass absolute paths and an explicit output, or the files land in the workshop.
 `PROCESS` and `FILAMENT` are relative to the workshop.

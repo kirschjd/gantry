@@ -88,3 +88,27 @@ Reopen: when something on the Mini has to keep running while John is away.
 
 **2026-11-06: The restart check doesn't gate Phase 1.**
 John is often remote, and the check needs him at home. It's a `[home]` task now.
+
+**2026-11-06: Only the printed parts' numbers moved to JSON.**
+That covers `gantry_params`, `s8_beam`, `wheel`, and `petg_carriage`. The belt, motor,
+anchor, and aluminum plate numbers stay in SCAD until the Phase 2 design, because
+those parts may be redesigned.
+Reopen: at the Phase 2 design session, which migrates whatever survives.
+
+**2026-11-06: Python computes derived values.**
+`tools/generate_params.py` is the one place they're computed, and SCAD and the checks
+both use its output. The cost is that SCAD files no longer show the formulas in place.
+
+**2026-11-06: Vendor-tagged wheel values stay nominal until measured.**
+`rim_d`, `tread_d_big`, and `stud_d` are `nominal`, with the geometry unchanged.
+Reopen: when sheet items B1 to B3 come back.
+
+**2026-11-06: Equivalence also requires vertices to match within 0.01 mm.**
+The plan's bounding box and volume limits passed a 1 mm wheelbase change, because
+they can't see a moved hole.
+
+**2026-11-06: The whole existing design can be redesigned, printed parts included.**
+John: only three parts are printed and the design work is minimal, so rebuilding is
+fine if it makes the project cleaner. This widens the earlier note about the motor
+mount and belt anchor. The golden STLs guard refactors. They don't lock the design.
+When to redesign is decided at the Phase 2 design session, with the measurements in hand.

@@ -10,6 +10,7 @@ MIN_BYTES=20000   # a blank frame compresses far below this
 
 mkdir -p "$ROOT/build"
 rm -f "$PNG"
+"$ROOT/.venv/bin/python" "$ROOT/tools/generate_params.py" 2>/dev/null
 cd "$ROOT/scad"
 "$OPENSCAD" -D 'part="assembly"' --imgsize=1200,800 --viewall --autocenter \
   --colorscheme=Tomorrow -o "$PNG" petg_carriage.scad

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Inventory every top-level SCAD variable and check that each one is classified.
+"""Check the variables still in SCAD: each is classified, and none shadows a generated one.
 
-Reads scad/*.scad and review/phase1/scad_inventory_classes.csv. Gets evaluated values
-from OpenSCAD. Writes review/phase1/scad_inventory.json. Exits 1 if a variable has no
-classification, or a classification names a variable that no longer exists.
+Reads scad/*.scad, review/phase1/scad_remaining.csv, and build/params.scad. Writes
+build/scad_inventory.json. Exits 1 on an unclassified or stale variable, or if a SCAD
+file redefines a value that belongs in params/. The numbers John reviewed before the
+migration are frozen in review/phase1/scad_inventory_2026-11-06.json.
 """
 import csv
 import json
@@ -16,8 +17,11 @@ from pathlib import Path
 OPENSCAD = "/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD"
 ROOT = Path(__file__).resolve().parent.parent
 SCAD = ROOT / "scad"
-CLASSES = ROOT / "review/phase1/scad_inventory_classes.csv"
-OUT = ROOT / "review/phase1/scad_inventory.json"
+CLASSES = ROOT / "review/phase1/scad_remaining.csv"
+GENERATED = ROOT / "build/params.scad"
+# Unmigrated parts with their own copy of a generated value. Same value today.
+ALLOWED_SHADOWS = {("side_plate", "mid_y")}
+OUT = ROOT / "build/scad_inventory.json"
 ASSIGN = re.compile(r"^(\$?[A-Za-z_]\w*)\s*=\s*(.*?)\s*;")
 ECHO = re.compile(r'^ECHO: "@@(.+?)=(.*)"$')
 
@@ -51,6 +55,7 @@ def evaluate(path, names):
 
 
 def main():
+    subprocess.run([sys.executable, str(ROOT / "tools/generate_params.py")], check=True, capture_output=True)
     classes = {(r["file"], r["name"]): r for r in csv.DictReader(CLASSES.open())}
     rows, seen = [], set()
     for path in sorted(SCAD.glob("*.scad")):
@@ -68,6 +73,10 @@ def main():
     for f, n in stale:
         print(f"STALE {f}.{n}", file=sys.stderr)
     missing = len(seen) - len(rows)
+    generated = set(top_level_vars(GENERATED))
+    shadows = sorted(k for k in seen if k[1] in generated and k not in ALLOWED_SHADOWS)
+    for f, n in shadows:
+        print(f"SHADOWS PARAMS {f}.{n}", file=sys.stderr)
     unevaluated = [f'{r["file"]}.{r["name"]}' for r in rows if r["value"] == ""]
     OUT.write_text(json.dumps(rows, indent=1) + "\n")
     tally = {}
@@ -79,7 +88,7 @@ def main():
         print(f"  {k[0]:8} {k[1]:6} {tally[k]}")
     if unevaluated:
         print("no value:", ", ".join(unevaluated))
-    sys.exit(1 if missing or stale or unevaluated else 0)
+    sys.exit(1 if missing or stale or unevaluated or shadows else 0)
 
 
 if __name__ == "__main__":
