@@ -14,8 +14,11 @@ When one is answered, move it to DECISIONS.md and delete it here.
 - **Basement Wi-Fi.** Signal strength along the beam (a phone check is fine).
 - **Beam details.** Usable travel (about 10 ft), height, supports, obstacles at
   each end, nearest outlet.
-- **Existing SCAD files.** Where they currently live, and how the printed
-  carriage differs from them, if at all.
+- **Unmeasured wheel values.** John says the params are what he measured, but
+  `gantry_params.scad` still tags `rim_d`, `tread_d_big`, and `stud_d` as vendor or
+  assumed values. Confirm these three during the Phase 1 measuring trip.
+- **Graphviz.** WireViz needs it to draw diagrams. It isn't installed, and this Mini
+  has no Homebrew. Decide how to install it before Phase 2 wiring work.
 
 ## Needs a decision (design session, Phase 2)
 

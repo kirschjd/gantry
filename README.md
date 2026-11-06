@@ -13,4 +13,5 @@ Start with `CLAUDE.md`. Plans and decisions are in `docs/`.
 | `tools/` | Python scripts: generate, render, check |
 | `sim/` | One-axis controller model now; MuJoCo later |
 | `review/` | Review packs and golden reference files |
+| `prints/` | Record of every job sent to the printer |
 | `build/` | Generated output (not committed) |

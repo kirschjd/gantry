@@ -21,4 +21,13 @@ friction, where Claude needed correcting.
 
 ## Phase log
 
-_(empty)_
+### Phase 0 (in progress)
+
+- **2026-11-06: Compare source to artifact before calling it a baseline.** John
+  confirmed these were the printed files, which was true when they were printed. A
+  geometric comparison showed the deck still matches its source, but the walls don't,
+  because the holes changed after printing. The old STLs were what caught it, so keep
+  a record of what was actually printed.
+- **2026-11-06: A bundle from another chat needs checking against the machine.** The
+  planning bundle was good, but it couldn't see this Mini. It assumed the SCAD files
+  might not be here and didn't cover slicing and printing.

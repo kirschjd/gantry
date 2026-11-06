@@ -118,6 +118,34 @@ or `design` (an agreed choice).
 - Generated files go in `build/` (git-ignored); never hand-edit them.
 - Commit after each reviewable step, saying what changed and why.
 
+## Printing a part
+
+Slicing and printing belong to `~/Projects/3d-printing`. Read its `CLAUDE.md` before
+printing, and don't copy its scripts, profiles, or printer details into this repo.
+Printing also follows the hard rule above and the workshop's rules, including asking
+which filament to use.
+
+```sh
+W=~/Projects/3d-printing
+/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD -D 'part="deck"' -o "$PWD/build/deck.stl" scad/petg_carriage.scad
+PROCESS=profiles/p2s-0.20-petg-deck.json FILAMENT=profiles/generated/filament-petg-basic.json \
+  "$W/scripts/slice.sh" "$PWD/build/deck.stl" "$PWD/build/deck.3mf"
+```
+
+Pass absolute paths and an explicit output, or the files land in the workshop.
+`PROCESS` and `FILAMENT` are relative to the workshop.
+
+**Every job sent to the printer gets a record, in the same step:**
+
+1. Commit the source first, so the record can name a commit.
+2. Copy the `.3mf` to `prints/<date>-<part>/`.
+3. Add a row to `prints/README.md`.
+4. Record any later changes to the physical part in `params/assembly.json`.
+
+History: use git for design changes and `prints/` for physical parts. Never add `_v2`
+copies. `review/golden/` is the baseline for checking that refactors don't change
+geometry, not a record of what was printed.
+
 ## Review pack (every reviewable step)
 
 1. One or two lines on what changed, from the Git diff.

@@ -52,3 +52,24 @@ that converts to MJCF later.
 Each placed part has a `design` block and an `as_built` list (date, change,
 reason, disposition of `absorb` or `permanent`). Logging a deviation costs John
 one photo and one sentence; Claude writes the entry.
+
+**2026-11-06: Gantry owns its designs; `~/Projects/3d-printing` owns how to print.**
+This repo holds the SCAD, params, and print history. The workshop holds the
+slicing and printing scripts, profiles, printer details, and gotchas. Gantry calls
+the workshop by absolute path and writes output to its own `build/`. The SCAD files
+were moved here, not copied, so each exists once.
+Reason: John wants other projects to reuse one working pipeline, with as little
+duplication as possible. Cost: this repo needs the workshop present on the Mini.
+Reopen: if the workshop's scripts change often enough to break Gantry.
+
+**2026-11-06: Design history is git; print history is `prints/`.**
+No versioned filenames. Git records how a design changed. Every job sent to the
+printer gets a `prints/` folder with its `.3mf` and a line in `prints/README.md`.
+Other STL and 3MF output is regenerated and not kept.
+Reason: a design revision and a physical part are different things. The printed walls
+already differ from the current source, and only a print record can show that.
+Reopen: if the printed files make the repo too large to back up comfortably.
+
+**2026-11-06: Existing motor mount and belt anchor are inputs, not commitments.**
+`motor_mount.scad` and `belt_anchor.scad` were never printed and may be redesigned
+in the Phase 2 design session.
