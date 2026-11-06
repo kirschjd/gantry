@@ -13,7 +13,7 @@
         "params": {
           "rim_clr": { "value": 2, "source": "design", "note": "Rim inner face to flange tip." },
           "plate_clr": { "value": 0, "source": "design", "note": "Wall seats directly on the hex. Add washer thickness here if used." },
-          "wheelbase": { "value": 110, "source": "design", "note": "Sheet item A5." }
+          "wheelbase": { "value": 110, "source": "design" }
         }
       },
       "as_built": []
