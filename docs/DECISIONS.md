@@ -127,3 +127,8 @@ tool and equipment inventory now. It builds up from what he sends and answers.
 The first list goes in a shared `~/Projects/inventory` repo, because hardware isn't
 specific to Gantry.
 Reopen: if the repo proves heavier than the list deserves.
+
+**2026-11-06: The tracker page is a view of `docs/PLAN.md`.**
+The plan stays authoritative. The page's data is generated from it. John's ticks are
+notes for Claude to log, not the record.
+Reopen: if ticking and syncing turns out to be more trouble than saying "done" in chat.

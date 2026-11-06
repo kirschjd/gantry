@@ -55,3 +55,6 @@ friction, where Claude needed correcting.
   went away. Ask what decision a request for physical effort serves before asking.
 - **2026-11-06: Fix the hardware before designing.** Designing from assumed hardware led
   to the M5 walls. The fastener list now comes before Phase 2 design.
+- **2026-11-06: One task list, with a phone view.** John asked for a to-do page. It reads
+  `docs/PLAN.md` through a build step, so there's no second list to keep in sync. The
+  build fails on an untagged task, so "who's this waiting on" always has an answer.

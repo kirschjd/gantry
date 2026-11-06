@@ -1,0 +1,154 @@
+<title>Gantry Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow column. What's waiting on whom comes first, then the phase ladder. */
+:root{--bg:#f3f5f6;--panel:#ffffff;--ink:#1d262c;--muted:#566570;--line:#d3dade;--steel:#5a6b78;--accent:#b8502a;--good:#2d7a4f;--warn:#a06800;--track:#dfe5e8;
+--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14191d;--panel:#1d242a;--ink:#e6ebee;--muted:#9aa8b2;--line:#323d45;--steel:#7b8d9a;--accent:#e57f55;--good:#62c08b;--warn:#dcae4b;--track:#2c363e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14191d;--panel:#1d242a;--ink:#e6ebee;--muted:#9aa8b2;--line:#323d45;--steel:#7b8d9a;--accent:#e57f55;--good:#62c08b;--warn:#dcae4b;--track:#2c363e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:600 2.1rem/1.1 var(--display);margin:0}
+h2{font:600 1.5rem/1.2 var(--display);margin:30px 0 8px;text-wrap:balance}
+p{margin:0;max-width:65ch}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#status{margin-top:6px;font-size:1.02rem}
+#meta{margin-top:4px;color:var(--muted);font:.8rem var(--mono)}
+#empty{margin-top:24px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.lane{margin-top:18px}
+.lane h3{font:600 1.15rem/1.2 var(--display);margin:0 0 2px;display:flex;gap:8px;align-items:baseline}
+.count{font:.8rem var(--mono);color:var(--muted)}
+.lane .none{color:var(--muted);font-size:.92rem}
+ul{list-style:none;margin:0;padding:0}
+.task{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 8px;padding:9px 0;border-top:1px solid var(--line)}
+.mark{width:18px;height:18px;margin-top:3px;display:block;accent-color:var(--good)}
+.dot{width:14px;height:14px;margin:5px 2px 0;border-radius:50%;border:2px solid var(--steel)}
+.task.done .dot{background:var(--good);border-color:var(--good)}
+.task.blocked .dot{border-style:dashed;border-color:var(--warn)}
+.task.done .t{color:var(--muted)}
+.t{font-weight:500}
+.d{font-size:.86rem;color:var(--muted);margin-top:1px}
+.chips{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:4px}
+.chip{font-size:.74rem;line-height:1.5;padding:0 6px;border-radius:3px;border:1px solid currentColor}
+.chip.who{color:var(--steel)}
+.chip.blocks{color:var(--accent)}
+.chip.wait{color:var(--warn)}
+.chip.ticked{color:var(--good)}
+.phase{border-top:1px solid var(--line)}
+.phase summary{cursor:pointer;padding:10px 0;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:2px 8px;align-items:baseline}
+.pn{font:600 .9rem var(--mono);color:var(--muted)}
+.phase.now .pn{color:var(--accent)}
+.pt{font-weight:600}
+.pc{font:.8rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{grid-column:2/-1;height:5px;background:var(--track);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good)}
+.pr{grid-column:2/-1;font-size:.86rem;color:var(--muted)}
+.phase ul{padding-bottom:10px}
+.link{display:inline-block;margin-top:6px;font-weight:500}
+.dec li{padding:6px 0;border-top:1px solid var(--line)}
+</style>
+<div class="wrap">
+<h1>Gantry Tracker</h1>
+<p id="status" role="status">Loading the plan…</p>
+<p id="meta"></p>
+<div id="empty" hidden></div>
+<div id="app" hidden>
+  <h2>Waiting on</h2>
+  <div id="lanes"></div>
+  <h2>Phases</h2>
+  <div id="phases"></div>
+  <h2>For the next design session</h2>
+  <p class="d">Phase 2 opens by settling these.</p>
+  <ul class="dec" id="decisions"></ul>
+</div>
+</div>
+<script>
+const SHEET='https://claude.ai/artifact/Ad87KAharUfto5mFsKaZQG#measure';
+const WHO={home:'You, at home',remote:'You, by phone',claude:'Claude'};
+let plan=null,ticks={},db=null;
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function atWork(){
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const m=(+p.hour%24)*60+ +p.minute;
+  return !['Sat','Sun'].includes(p.weekday)&&m>=420&&m<930;
+}
+async function tick(id,on,box){
+  ticks[id]=on;render();
+  try{const d=db.doc('ticks/'+id);if(on){await d.set({done:true,at:new Date().toISOString()})}else{await d.delete();delete ticks[id];}}
+  catch(e){delete ticks[id];render();$('status').textContent='That tick didn\'t save. Check your connection and try again.'}
+}
+function taskRow(item,showWho){
+  const li=el('li','task');
+  const ticked=!item.done&&ticks[item.id];
+  const waiting=!item.done&&item.blocked_by;
+  if(item.done)li.classList.add('done');
+  if(waiting)li.classList.add('blocked');
+  if(!item.done&&!item.blocked_by&&(item.who==='home'||item.who==='remote')&&db){
+    const c=el('input','mark');c.type='checkbox';c.id='tick-'+item.id;c.checked=!!ticked;
+    c.setAttribute('aria-label','Mark done: '+item.title);
+    c.addEventListener('change',()=>tick(item.id,c.checked,c));
+    li.append(c);
+  }else li.append(el('span','dot'));
+  const body=el('div');body.style.minWidth='0';
+  body.append(el('div','t',item.title));
+  if(item.detail)body.append(el('div','d',item.detail));
+  const chips=el('div','chips');
+  if(showWho&&item.who&&!item.done)chips.append(el('span','chip who',WHO[item.who]));
+  if(ticked)chips.append(el('span','chip ticked','You ticked this. Claude will log it.'));
+  if(!item.done&&item.blocks)chips.append(el('span','chip blocks','Blocks: '+item.blocks));
+  if(waiting)chips.append(el('span','chip wait','Waiting on: '+item.blocked_by));
+  if(chips.children.length)body.append(chips);
+  if(!item.done&&/session, about/.test(item.title+item.detail)){const a=el('a','link','Open the measuring sheet');a.href=SHEET;a.target='_blank';a.rel='noopener';body.append(a)}
+  li.append(body);return li;
+}
+function lane(title,items,none){
+  const s=el('section','lane');const h=el('h3',null,title);h.append(el('span','count',String(items.length)));s.append(h);
+  if(!items.length){s.append(el('p','none',none));return s}
+  const u=el('ul');items.forEach(i=>u.append(taskRow(i,false)));s.append(u);return s;
+}
+function render(){
+  if(!plan)return;
+  const cur=plan.current_phase;
+  const live=plan.phases.filter(p=>p.n<=cur).flatMap(p=>p.items).filter(i=>!i.done);
+  const first=(x,y)=>(y.blocks?1:0)-(x.blocks?1:0);
+  const home=live.filter(i=>i.who==='home'&&!i.blocked_by).sort(first),remote=live.filter(i=>i.who==='remote'&&!i.blocked_by).sort(first);
+  const ready=live.filter(i=>i.who==='claude'&&!i.blocked_by),stuck=live.filter(i=>i.who==='claude'&&i.blocked_by);
+  const need=[...home,...remote].filter(i=>!ticks[i.id]).length;
+  const work=atWork();
+  $('status').textContent=(ready.length?'Claude can keep going on '+ready.length+'. ':'Claude is waiting on you. ')+need+' open for you.'+(work?' Phone tasks first during work hours.':'');
+  $('meta').textContent='From docs/PLAN.md, '+plan.updated+', commit '+plan.commit;
+  const L=$('lanes');L.replaceChildren();
+  const a=lane('You, by phone',remote,'Nothing needs you by phone right now.'),b=lane('You, at home',home,'Nothing needs you at home right now.');
+  if(work)L.append(a,b);else L.append(b,a);
+  L.append(lane('Claude, ready now',ready,'Nothing Claude can do until your tasks are in.'));
+  if(stuck.length)L.append(lane('Claude, waiting on you',stuck,''));
+  const open=new Set([...document.querySelectorAll('.phase[open]')].map(d=>d.dataset.n));
+  const P=$('phases');const fresh=!P.children.length;P.replaceChildren();
+  plan.phases.forEach(p=>{
+    const done=p.items.filter(i=>i.done).length,total=p.items.length;
+    const d=el('details','phase'+(p.n===cur?' now':''));d.dataset.n=p.n;
+    if(fresh?p.n===cur:open.has(String(p.n)))d.open=true;
+    const s=el('summary');s.append(el('span','pn',p.n+(p.n===cur?' ▸':'')),el('span','pt',p.title),el('span','pc',done+'/'+total));
+    const bar=el('span','bar');const fill=el('i');fill.style.width=(total?done/total*100:0)+'%';bar.append(fill);s.append(bar);
+    s.append(el('span','pr',p.stop?'If it stops here: '+p.stop:p.result));d.append(s);
+    const u=el('ul');p.items.forEach(i=>u.append(taskRow(i,true)));d.append(u);P.append(d);
+  });
+  const D=$('decisions');D.replaceChildren();plan.decisions.forEach(x=>D.append(el('li',null,x)));
+  $('app').hidden=false;$('empty').hidden=true;
+}
+function showEmpty(text){$('status').textContent='The plan isn\'t loaded.';$('empty').textContent=text;$('empty').hidden=false}
+(async()=>{
+  try{db=window.claude&&await window.claude.use('db')}catch(e){db=null}
+  if(!db){showEmpty('This page reads the project plan from its saved data, which needs a signed-in Claude view. Open it from your Claude account. The same tasks are in docs/PLAN.md.');return}
+  const timer=setTimeout(()=>{if(!plan)showEmpty('The plan is taking a while to load. Check your connection. It will appear here when it arrives.')},10000);
+  db.doc('plan/current').onSnapshot(s=>{clearTimeout(timer);
+    if(s.exists){plan=s.data();render()}else showEmpty('No plan has been saved here yet. Claude writes it from docs/PLAN.md.')},
+    ()=>{clearTimeout(timer);showEmpty('The plan couldn\'t be read. Reload the page to try again.')});
+  db.collection('ticks').onSnapshot(q=>{const t={};q.docs.forEach(d=>{t[d.id]=true});ticks=t;render()},()=>{});
+})();
+</script>

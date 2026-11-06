@@ -156,6 +156,22 @@ or `design` (an agreed choice).
 - Parts not migrated yet (`motor_mount`, `belt_anchor`, `side_plate`, and the belt and
   motor block in `gantry_params`) keep their numbers in SCAD until the Phase 2 design.
 
+## Progress tracker
+
+John follows progress on a phone page, Gantry Tracker. `docs/PLAN.md` stays the source of
+truth, and the page reads from its database, so it never needs republishing for a task
+change. In the same step as any change to `docs/PLAN.md` or `docs/OPEN_QUESTIONS.md`:
+
+1. Commit, then run `.venv/bin/python tools/build_tracker.py`. It fails on an untagged task.
+2. Write `build/tracker.json` to the tracker's `plan/current` document with `ArtifactData`
+   (`set`, `file_path`, and the `if_version` from reading the document first).
+
+John can tick his own tasks there. At the start of a session, read the `ticks` collection.
+Check each ticked task with John if it isn't obvious, update `docs/PLAN.md`, then delete
+the tick. A tick is John's note, not the record.
+
+The tracker page's URL is https://claude.ai/artifact/PNBzXEqgMCP225cbcmf6cN.
+
 ## Printing a part
 
 Slicing and printing belong to `~/Projects/3d-printing`. Read its `CLAUDE.md` before

@@ -31,8 +31,8 @@ before the next begins.
   baseline.
 - [x] Render test: one OpenSCAD part rendered to PNG from the command line.
   Look at the image to confirm it isn't blank. (`tools/render_test.sh`)
-- [ ] `[home]` Restart the Mini, enter the FileVault password, then run
-  `tools/reboot_check.sh` (render, `gh` login, backup remote). Doesn't block Phase 1.
+- [ ] `[home]` Run the restart check. Restart the Mini, enter the FileVault password, then
+  run `tools/reboot_check.sh` (render, `gh` login, backup remote). Doesn't block Phase 1.
 - [x] First entry in `docs/WORKFLOW_NOTES.md`.
 
 Exit: the tools run, the SCAD files are in the repo, and the render test works. John
@@ -53,10 +53,12 @@ at home. Defined in `~/.claude/CLAUDE.md`.
   every dimension and label John needs to capture, grouped so it takes a single
   basement trip. (`params/schema/`, `docs/procedures/phase1_measure.md`, and the
   Measure tab on the Phase 1 page)
-- [ ] `[home]` `blocks: as-built record, first assembly render, Phase 2 design` John's
-  session, about 20 minutes: carriage (does it work, what changed), beam and basement
-  (travel, obstacles, slope, power, Wi-Fi), and parts on hand (fastener list, old
-  printer, motor, belts, supplies). Photos are fine; Claude transcribes them.
+- [ ] `[remote]` `blocks: Phase 2 design` Send the fastener parts list. A photo at home,
+  or an order confirmation from anywhere. Claude starts `~/Projects/inventory` with it.
+- [ ] `[home]` `blocks: as-built record, assembly render, Phase 2 design` Do the measuring
+  session, about 20 minutes. Carriage (does it work, what changed), beam and basement
+  (travel, obstacles, slope, power, Wi-Fi), and parts on hand (old printer, motor,
+  belts, supplies). Photos are fine; Claude transcribes them.
 - [x] `[claude]` Inventory every top-level variable in the existing SCAD files and
   classify each as an independent input, a derived value, or a local helper.
   (`tools/scad_inventory.py`, `review/phase1/`)
@@ -65,11 +67,14 @@ at home. Defined in `~/.claude/CLAUDE.md`.
   the SCAD files `include` it. Migrate one file at a time.
 - [x] `[claude]` Equivalence check against the golden STLs: same bounding box and volume
   within 0.01 mm and 0.1%, and every vertex within 0.01 mm. (`tools/check_equivalence.py`)
-- [ ] `[claude]` `blocked by: John's session` Record the existing carriage as-built in
+- [ ] `[claude]` `blocked by: measuring session` Record the existing carriage as-built in
   `assembly.json`, including any differences between the SCAD design and what was
   printed. The walls' reamed holes are in. The rest waits for the measurements.
-- [ ] `[claude]` Look up the motor specs from the labels.
-- [ ] `[claude]` First assembly render: the existing carriage on the beam.
+- [ ] `[claude]` `blocked by: measuring session` Look up the motor specs from the labels.
+- [ ] `[claude]` `blocked by: measuring session` First assembly render: the existing
+  carriage on the beam.
+- [ ] `[remote]` `blocked by: assembly render` Sign off Phase 1. Look at the render and
+  agree it matches the real carriage.
 
 Exit: John looks at the render and agrees it matches the real carriage. No dimension
 by dimension check.
@@ -82,43 +87,44 @@ Opens with a **design session**, after the fastener list and printer parts are i
 the design doesn't assume hardware that will change. Decisions needed first: see
 `OPEN_QUESTIONS.md` (motor placement, controller, communications, power).
 
-- [ ] Design session: settle the open questions and record them in
+- [ ] `[remote]` Design session: settle the open questions and record them in
   `DECISIONS.md`.
-- [ ] Shopping list with costs, approved by John, then one order.
-- [ ] Design the motor mount, idler and tensioner, belt end clamps, and electronics
+- [ ] `[remote]` Shopping list with costs, approved by John, then one order.
+- [ ] `[claude]` Design the motor mount, idler and tensioner, belt end clamps, and electronics
   mount against the as-built data.
-- [ ] Wiring diagram generated from `connections.json`.
-- [ ] Checks: belt length, tensioner range, power budget, clashes.
-- [ ] Firmware: jog commands, speed and travel limits, heartbeat timeout, e-stop.
+- [ ] `[claude]` Install Graphviz, which WireViz needs.
+- [ ] `[claude]` Wiring diagram generated from `connections.json`.
+- [ ] `[claude]` Checks: belt length, tensioner range, power budget, clashes.
+- [ ] `[claude]` Firmware: jog commands, speed and travel limits, heartbeat timeout, e-stop.
   Tested against the one-axis Python model before any hardware.
-- [ ] Bench test on the desk first (motor, driver, and controller, no belt), with a
+- [ ] `[home]` Bench test on the desk first (motor, driver, and controller, no belt), with a
   written procedure.
-- [ ] Install, with a written procedure. Log any deviations.
-- [ ] Demo: John jogs the carriage remotely along the full beam.
+- [ ] `[home]` Install, with a written procedure. Log any deviations.
+- [ ] `[home]` Demo: John jogs the carriage remotely along the full beam.
 
 ---
 
 ## Phase 3: Homing
 
-- [ ] Limit switch placement and trigger point designed, with margin before any
+- [ ] `[claude]` Limit switch placement and trigger point designed, with margin before any
   hard stop.
-- [ ] Firmware: homing routine, position by step counting, soft limits.
-- [ ] Test procedure: home, move to positions, return; measure repeatability
+- [ ] `[claude]` Firmware: homing routine, position by step counting, soft limits.
+- [ ] `[home]` Test procedure: home, move to positions, return; measure repeatability
   with a tape and marks.
 
 ## Phase 4: Absolute position check
 
-- [ ] Choose a time-of-flight distance sensor or a camera; record the reason in
+- [ ] `[remote]` Choose a time-of-flight distance sensor or a camera; record the reason in
   `DECISIONS.md`.
-- [ ] Use it as a cross-check on step count, flagging missed steps. Homing stays
+- [ ] `[claude]` Use it as a cross-check on step count, flagging missed steps. Homing stays
   the primary reference.
 
 ## Phase 5: Claude control
 
-- [ ] Small command set: `home`, `move_to`, `status`, `stop`.
-- [ ] The Mini drives the carriage through it. Firmware limits remain the safety
+- [ ] `[claude]` Small command set: `home`, `move_to`, `status`, `stop`.
+- [ ] `[claude]` The Mini drives the carriage through it. Firmware limits remain the safety
   layer.
-- [ ] Retro on the whole project in `WORKFLOW_NOTES.md`. Decide on the arm.
+- [ ] `[remote]` Retro on the whole project in `WORKFLOW_NOTES.md`. Decide on the arm.
 
 ---
 
