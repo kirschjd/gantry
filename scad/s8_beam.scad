@@ -12,33 +12,16 @@
 //   s8_beam(length = 300);          // beam segment
 //   %pocket_envelope(length = 300); // ghost of usable bracket space
 //
-// Book dimensions (AISC) for S8x18.4, cross-checked by field
-// measurement (depth 8", flange 4", tip thickness 1/4").
+// Dimensions come from params/parts_library.json, through the
+// generated build/params.scad. Run tools/generate_params.py first.
 // ============================================================
 
-inch = 25.4;
-
-// ---- Section parameters -----------------------------------
-beam_depth   = 8.00  * inch;  // 203.2  out-to-out of flanges
-flange_width = 4.00  * inch;  // 101.6  edge to edge
-web_thick    = 0.271 * inch;  //   6.9  book value (verify at beam end)
-tip_thick    = 0.25  * inch;  //   6.35 measured at flange tip
-flange_slope = 1/6;           // ANSI S-shape inner face, ~9.5 deg
-root_fillet  = 0.27  * inch;  //   6.9  web-to-flange fillet (approx)
-toe_radius   = 0.10  * inch;  //   2.5  flange tip corner (approx)
+include <../build/params.scad>
 
 fillet_segs = 6;              // arc smoothness for the root fillets
 
-// ---- Derived ----------------------------------------------
-half_bf = flange_width / 2;
-half_tw = web_thick / 2;
-
 // Inner flange surface height at |x| from centerline (bottom flange):
-function flange_y(x) = tip_thick + (half_bf - x) * flange_slope;
-
-thick_at_web  = flange_y(half_tw);            // ~14.2 mm (0.56")
-pocket_depth  = half_bf - half_tw;            // ~47.4 mm (1.86") per side
-pocket_height = beam_depth - 2 * thick_at_web; // ~174.8 mm clear at web
+function flange_y(x) = fsurf(x);
 
 echo(str("S8x18.4  flange thickness at web: ", thick_at_web, " mm"));
 echo(str("S8x18.4  pocket depth per side:   ", pocket_depth, " mm"));
@@ -95,6 +78,7 @@ module s8_profile() {
 
 // ---- 3D beam segment ---------------------------------------
 module s8_beam(length = 300) {
+    assert(!is_undef(beam_depth), "build/params.scad is missing. Run tools/generate_params.py.");
     color("SlateGray")
         linear_extrude(height = length)
             s8_profile();
