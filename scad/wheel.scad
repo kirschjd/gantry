@@ -21,8 +21,8 @@ module wheel() {
         [tread_d_big/2, tread_len],            // tapered tread
         [rim_d/2, tread_len],                  // rim front face
         [rim_d/2, tread_len + rim_w],          // rim OD
-        [11, tread_len + rim_w],               // back face to boss
-        [11, tread_len + rim_w + hub_boss_w],  // hub boss
+        [hub_boss_r, tread_len + rim_w],               // back face to boss
+        [hub_boss_r, tread_len + rim_w + hub_boss_w],  // hub boss
         [0, tread_len + rim_w + hub_boss_w]
     ]);
     color("DimGray")

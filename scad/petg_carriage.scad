@@ -32,33 +32,14 @@ include <gantry_params.scad>
 use <s8_beam.scad>
 use <wheel.scad>
 
-// Guard: a stale gantry_params.scad silently drops every hole row
-// (OpenSCAD skips a for-loop over an undefined list). Fail loudly.
-assert(!is_undef(low_row_z) && !is_undef(up_row_z) && !is_undef(low_row_y),
-       "gantry_params.scad is out of date (no hole schedule). Replace it with the 2026-10-28 version from gantry_cad.zip.");
-assert(!is_undef(tread_d_big_limit),
-       "gantry_params.scad predates the 2026-10-28 wheel measurements. Replace it from gantry_cad.zip.");
-
 $fa = 4; $fs = 0.4;
 
 part = "assembly";      // "assembly" | "plate" | "deck" | "print_set"
 
 // ---- PETG plate ----------------------------------------------
-petg_plate_t = 10;      // thicker than the 6.35 aluminum to cut flex
-hole_comp    = 0.3;     // printed holes shrink; add this to diameters
-axle_hole_p  = 12 + 0.5 + hole_comp;   // M12 clearance
-m6_hole_p    = 6.4 + hole_comp;   // M6 clearance (plates printed 2026-10-28 had 5.6 mm M5 holes; reamed to 6.4)
-plate_len_p  = 180;
-corner_r_p   = 6;
-
-// Optional hex pocket on the inner face that keys the wheel's
-// hex nut so the stud can't spin while tightening. Leave at 0
-// until you've confirmed the hex is fixed to the stud and have
-// measured its across-flats size.
-hex_af       = 0;       // e.g. 19 for a typical M12 nut; 0 = off
-hex_depth    = 2;
-
-mid_y = (plate_top + plate_bot) / 2;
+// Dimensions come from params/assembly.json. hex_af = 0 turns off the
+// optional hex pocket that keys the wheel's hex nut, so the stud can't
+// spin while tightening. Set it once the size is measured.
 
 module petg_plate_2d() {
     difference() {
@@ -69,9 +50,9 @@ module petg_plate_2d() {
         for (z = [-wheelbase/2, wheelbase/2])
             translate([z, axle_y - mid_y]) circle(d = axle_hole_p);
         for (z = low_row_z)
-            translate([z, low_row_y - mid_y]) circle(d = m6_hole_p);
+            translate([z, low_row_y - mid_y]) circle(d = wall_hole_d);
         for (z = up_row_z)
-            translate([z, up_row_y - mid_y]) circle(d = m6_hole_p);
+            translate([z, up_row_y - mid_y]) circle(d = wall_hole_d);
     }
 }
 
@@ -83,11 +64,10 @@ module petg_side_plate() {
             for (z = [-wheelbase/2, wheelbase/2])
                 translate([z, axle_y - mid_y, -0.01])
                     rotate([0, 0, 30])
-                        cylinder(d = (hex_af + hex_comp_ok()) / cos(30),
+                        cylinder(d = (hex_af + hole_comp) / cos(30),
                                  h = hex_depth + 0.01, $fn = 6);
     }
 }
-function hex_comp_ok() = 0.3;
 
 // Placed in beam coordinates; inner face at x = ±plate_x
 module petg_side_plate_beam(side = 1) {
@@ -99,18 +79,7 @@ module petg_side_plate_beam(side = 1) {
 }
 
 // ---- Deck / cross-member ---------------------------------------
-deck_t      = 6;        // slab thickness
-deck_hz     = 72;       // half-length along the beam (covers z = ±60 row)
-wall_t      = 12;       // end walls that bolt to the plates
-beam_clear  = 3;        // gap between wall tops and beam underside
-nut_af      = 10.0 + 0.4;   // M6 nut across flats
-nut_h       = 5.0 + 0.5;    // M6 nut thickness
-hang_pitch  = 20;       // M6 hang-point grid
-hang_x      = [-40 : hang_pitch : 40];
-hang_z      = [-60 : hang_pitch : 60];
-
-wall_top  = -beam_clear;
-deck_x1   = plate_x - 0.05;        // outer face, biased off the plate
+// Dimensions come from params/assembly.json.
 
 module carriage_deck() {
     difference() {
@@ -127,17 +96,17 @@ module carriage_deck() {
             // M6 bolt through each wall, matching the plate's lower row
             translate([s * (deck_x1 + 1), low_row_y, z])
                 rotate([0, -s * 90, 0])
-                    cylinder(d = m6_hole_p, h = wall_t + 2);
+                    cylinder(d = deck_hole_d, h = wall_t + 2);
             // captive nut slot, open to the wall top
-            translate([s * (deck_x1 - wall_t/2) - nut_h/2,
-                       low_row_y - nut_af/2 - 0.3, z - nut_af/2])
-                cube([nut_h, wall_top - low_row_y + nut_af/2 + 1, nut_af]);
+            translate([s * (deck_x1 - wall_t/2) - m6_nut_h/2,
+                       low_row_y - m6_nut_af/2 - nut_slot_clear, z - m6_nut_af/2])
+                cube([m6_nut_h, wall_top - low_row_y + m6_nut_af/2 + 1, m6_nut_af]);
         }
         // hang-point grid through the slab
         for (x = hang_x, z = hang_z)
             translate([x, plate_bot - 1, z])
                 rotate([-90, 0, 0])
-                    cylinder(d = m6_hole_p, h = deck_t + 2);
+                    cylinder(d = deck_hole_d, h = deck_t + 2);
     }
 }
 
@@ -152,8 +121,8 @@ module deck_print() {
 
 // ---- Echoes -------------------------------------------------------
 echo(str("PETG plate: ", plate_len_p, " x ", bar_w, " x ", petg_plate_t, " mm"));
-echo(str("Stud budget (PETG): plate ", petg_plate_t, " + washer 2.5 + nut 10.8 = ",
-         petg_plate_t + 13.3, " of ", stud_len, " mm"));
+echo(str("Stud budget (PETG): plate ", petg_plate_t, " + washer ", m12_washer_t, " + nut ", m12_nut_h, " = ",
+         petg_plate_t + m12_washer_t + m12_nut_h, " of ", stud_len, " mm"));
 echo(str("Deck: ", 2*deck_x1, " wide x ", 2*deck_hz, " long; bottom ",
          -plate_bot, " mm below beam; wall tops ", beam_clear, " mm below beam"));
 
