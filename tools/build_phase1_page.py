@@ -23,11 +23,7 @@ def v(file, name):
     return next(float(r["value"]) for r in INV if r["file"] == file and r["name"] == name)
 
 
-P, B, C = "gantry_params", "s8_beam", "petg_carriage"
-wall_t = v(C, "petg_plate_t")
-plate_x, plate_bot = v(P, "plate_x"), v(P, "plate_bot")
-outside = 2 * (plate_x + wall_t)
-stud_left = v(P, "stud_len") - wall_t - 13.3  # washer 2.5 + nut 10.8, from petg_carriage.scad
+P = "gantry_params"
 
 
 def fmt(x):
@@ -35,49 +31,35 @@ def fmt(x):
 
 
 # code, kind (num|text|photo), label, model value in mm or None, hint
+# Each item must change a decision. See "Measuring" in CLAUDE.md before adding one.
 GROUPS = [
-    ("A", "Carriage on the beam", "The as-built record. This is where differences from the model show up.", [
+    ("A", "Carriage", "Whether it works and what you changed. It already sits on the beam, so its dimensions don't need checking.", [
         ("A1", "photo", "Photos: both walls, the underside, and one close-up of a wheel", None, "Send these in chat."),
         ("A2", "text", "Does it roll the full length? Any tight spots?", None, "Push it by hand, end to end. Note where it binds."),
-        ("A3", "num", "Gap, rim inner face to flange tip", v(P, "rim_clr"), "Both sides. Note it if they differ."),
-        ("A4", "num", "Wall thickness", wall_t, ""),
-        ("A5", "num", "Axle spacing, center to center", v(P, "wheelbase"), "Along the beam."),
-        ("A6", "num", "Overall width, outside of wall to outside of wall", outside, ""),
-        ("A7", "num", "Gap, deck wall top to beam underside", v(C, "beam_clear"), ""),
-        ("A8", "num", "Deck underside below the flange bottom", -plate_bot, ""),
-        ("A9", "num", "Stud sticking out past the nut", stud_left, ""),
-        ("A10", "text", "Which wall holes did you ream to 6.4 mm?", None, "All 8, or only the 5 in the lower row the deck uses? Printed size is 5.6 mm."),
-        ("A11", "text", "Anything else changed to make it fit?", None, "Washers, shims, filing, extra bolts. One sentence each is fine."),
+        ("A3", "text", "Which wall holes did you ream to 6.4 mm?", None, "All 8, or only the 5 in the lower row the deck uses? Printed size is 5.6 mm."),
+        ("A4", "text", "Anything else changed to make it fit?", None, "Washers, shims, filing, extra bolts. One sentence each is fine."),
+        ("A5", "text", "Does an M12 nut fit the wheel stud?", None, "The stud size is assumed, not measured."),
     ]),
-    ("B", "Wheels", "Three values are still vendor numbers. A second wheel also checks your one-wheel readings.", [
-        ("B1", "num", "Rim outer diameter", v(P, "rim_d"), "Vendor value."),
-        ("B2", "num", "Tread diameter at the rim end", v(P, "tread_d_big"), "Vendor value."),
-        ("B3", "text", "Stud thread size", None, "Modeled as M12, which is assumed. Does an M12 nut fit?"),
-        ("B4", "num", "Tread diameter at the small end, second wheel", v(P, "tread_d_sml"), "This value sets the axle height."),
-        ("B5", "num", "Hub hex across flats", None, "Optional. Only needed for an anti-spin pocket."),
+    ("B", "Beam and basement", "Sets motor placement and power routing. Rough numbers are fine, because homing finds the exact travel later.", [
+        ("B1", "num", "Usable travel for the carriage center", None, "Tape, to the nearest few cm. About 3000 mm expected."),
+        ("B2", "num", "Floor to flange bottom", None, "To the nearest few cm."),
+        ("B3", "text", "Beam slope along its length", None, "Phone level on the flange, degrees and which way it falls. Sets whether the carriage drifts with the motor off."),
+        ("B4", "photo", "Photos: each beam end, including what's around it", None, "Walls, posts, ducts, and room for a motor or clamp."),
+        ("B5", "text", "Anything crossing or touching the flange track?", None, "Hangers, clamps, splices, paint runs, rust, with rough distance from one end."),
+        ("B6", "text", "Nearest outlet to each end", None, "Rough distance is fine."),
+        ("B7", "text", "Wi-Fi at each end and the middle", None, "Bars, or dBm if your phone shows it."),
     ]),
-    ("C", "Beam and basement", "Sets travel, motor placement, and power routing.", [
-        ("C1", "num", "Flange width", v(B, "flange_width"), "Take it near both ends. Note it if they differ."),
-        ("C2", "num", "Flange tip thickness", v(B, "tip_thick"), ""),
-        ("C3", "num", "Web thickness", v(B, "web_thick"), "Book value. Only if a beam end is reachable."),
-        ("C4", "num", "Usable travel for the carriage center", None, "Roll to each end and mark the center. About 3000 mm expected. A belt anchor note in the SCAD assumed 2400."),
-        ("C5", "num", "Floor to flange bottom", None, ""),
-        ("C6", "text", "Beam slope along its length", None, "Phone level on the flange, degrees and which way it falls. Sets whether the carriage drifts with the motor off."),
-        ("C7", "photo", "Photos: each beam end, including what's around it", None, "Walls, posts, ducts, and room for a motor or clamp."),
-        ("C8", "text", "Anything crossing or touching the flange track?", None, "Hangers, clamps, splices, paint runs, rust, with rough distance from one end."),
-        ("C9", "text", "Nearest outlet to each end", None, "Rough distance is fine."),
-        ("C10", "text", "Wi-Fi at each end and the middle", None, "Bars, or dBm if your phone shows it."),
-    ]),
-    ("D", "Parts on hand", "Decides how little you need to buy. Do this wherever the parts are stored.", [
-        ("D1", "photo", "Photo: the old Elegoo printer, or what's left of it", None, "It may already have switches, belts, pulleys, a supply, and cables."),
-        ("D2", "text", "Printer model", None, ""),
-        ("D3", "photo", "Photo: stepper motor label", None, "How many do you have?"),
-        ("D4", "photo", "Photo: belts and pulleys beside a ruler", None, ""),
-        ("D5", "num", "Belt width", v(P, "belt_w"), "The SCAD assumes 9 mm. The plan guessed 6 mm."),
-        ("D6", "text", "Longest belt you have, and how many", None, "Fixed motor needs about 6 m. Omega needs about 3 m."),
-        ("D7", "text", "Pulleys and idlers: teeth and bore", None, ""),
-        ("D8", "photo", "Photo: power supply labels", None, "12 V or 24 V, and amps."),
-        ("D9", "text", "Controller boards, drivers, limit switches, wire", None, "Include any ESP32. A photo in chat is fine."),
+    ("C", "Parts on hand", "Sets what the design can use and how little you need to buy. Do this wherever the parts are stored.", [
+        ("C1", "photo", "Photo: the fastener parts list", None, "Phase 2 design waits on this. An order confirmation works too, and you can send that from anywhere."),
+        ("C2", "photo", "Photo: the old Elegoo printer, or what's left of it", None, "It may already have switches, belts, pulleys, a supply, and cables."),
+        ("C3", "text", "Printer model", None, ""),
+        ("C4", "photo", "Photo: stepper motor label", None, "How many do you have?"),
+        ("C5", "photo", "Photo: belts and pulleys beside a ruler", None, ""),
+        ("C6", "num", "Belt width", v(P, "belt_w"), "Calipers or ruler. The SCAD assumes 9 mm. The plan guessed 6 mm."),
+        ("C7", "text", "Longest belt you have, and how many", None, "Fixed motor needs about 6 m. Omega needs about 3 m."),
+        ("C8", "text", "Pulleys and idlers: teeth and bore", None, ""),
+        ("C9", "photo", "Photo: power supply labels", None, "12 V or 24 V, and amps."),
+        ("C10", "text", "Controller boards, drivers, limit switches, wire", None, "Include any ESP32. A photo in chat is fine."),
     ]),
 ]
 
@@ -85,7 +67,7 @@ FINDINGS = [
     ("Printed walls differ from the source",
      "The walls have 5.6 mm holes reamed to 6.4. The source now models 6.7. Their record goes in as an as-built change. The sheet asks which holes you reamed, because the motor mount uses the upper row."),
     ("Belt width conflict",
-     "The SCAD assumes a 9 mm belt, and the idlers are sized for it. The plan guessed 6 mm on hand. Sheet item D5 settles this."),
+     "The SCAD assumes a 9 mm belt, and the idlers are sized for it. The plan guessed 6 mm on hand. Sheet item C6 settles this."),
     ("Unprinted parts still use M5",
      "<code>motor_mount</code>, <code>belt_anchor</code>, and <code>side_plate</code> are M5, but your hardware is M6. The redesign can absorb this."),
     ("Hand-synced values",
@@ -103,73 +85,21 @@ DECISIONS_DONE = [
      "Move <code>gantry_params</code>, <code>s8_beam</code>, <code>wheel</code>, and <code>petg_carriage</code>: 59 values. Leave the belt, motor mount, anchor, and aluminum plate in SCAD until the Phase 2 design. Those files may be redesigned, so migrating them now could be wasted work."),
     ("Compute derived values in Python",
      "The generator computes values like <code>axle_y</code> and writes them to <code>params.scad</code>. The Python checks then use the same numbers, with no second copy of the formulas. The cost is that SCAD files no longer show the formula in place."),
-    ("Treat vendor-tagged values as nominal",
-     "You said the params are what you measured, but <code>rim_d</code>, <code>tread_d_big</code>, and <code>stud_d</code> are tagged vendor or assumed. I'd record them as nominal until sheet items B1 to B3 confirm them, with no change to the geometry."),
+    ("Keep vendor-tagged values as nominal",
+     "You said the params are what you measured, but <code>rim_d</code>, <code>tread_d_big</code>, and <code>stud_d</code> are tagged vendor or assumed. They stay nominal, with no change to the geometry. Only the stud gets checked, because nothing yet depends on the other two."),
 ]
-
-
-def section_svg():
-    """End view from the real model values. Callouts match the sheet codes."""
-    half_bf = v(P, "half_bf"); tip = v(P, "tip_thick"); slope = v(P, "flange_slope"); half_tw = v(P, "half_tw")
-    x_inner = v(P, "x_inner"); x_rim = v(P, "x_rim"); axle = v(P, "axle_y"); rim_w = v(P, "rim_w")
-    r_s, r_b, r_r = v(P, "tread_d_sml") / 2, v(P, "tread_d_big") / 2, v(P, "rim_d") / 2
-    boss = v(P, "hub_boss_w"); stud_r = v(P, "stud_d") / 2; stud_len = v(P, "stud_len")
-    top = v(P, "plate_top"); wt = v(C, "wall_t"); dt = v(C, "deck_t"); x1 = v(C, "deck_x1"); wtop = v(C, "wall_top")
-    fy = lambda x: tip + (half_bf - x) * slope
-    Y = lambda y: -y
-    def poly(pts, cls):
-        d = " ".join(f"{fmt(x)},{fmt(Y(y))}" for x, y in pts)
-        return f'<polygon class="{cls}" points="{d}"/>'
-    def rect(x0, y0, x1_, y1_, cls):
-        return poly([(x0, y0), (x1_, y0), (x1_, y1_), (x0, y1_)], cls)
-    parts = []
-    for s in (1, -1):
-        parts.append(poly([(s * half_tw, 62), (s * half_tw, fy(half_tw)), (s * half_bf, tip), (s * half_bf, 0), (0, 0), (0, 62)], "steel"))
-        parts.append(poly([(s * x_inner, axle - r_s), (s * x_rim, axle - r_b), (s * x_rim, axle + r_b), (s * x_inner, axle + r_s)], "wheel"))
-        parts.append(rect(s * x_rim, axle - r_r, s * (x_rim + rim_w), axle + r_r, "wheel"))
-        parts.append(rect(s * (x_rim + rim_w), axle - 11, s * plate_x, axle + 11, "wheel"))
-        parts.append(rect(s * plate_x, axle - stud_r, s * (plate_x + stud_len), axle + stud_r, "stud"))
-        parts.append(rect(s * plate_x, plate_bot, s * (plate_x + wall_t), top, "wall"))
-        parts.append(rect(s * (x1 - wt), plate_bot, s * x1, wtop, "deck"))
-    parts.append(rect(-x1, plate_bot, x1, plate_bot + dt, "deck"))
-    def call(code, x, y, tx, ty):
-        return (f'<line class="lead" x1="{fmt(x)}" y1="{fmt(Y(y))}" x2="{fmt(tx)}" y2="{fmt(Y(ty))}"/>'
-                f'<circle class="tag" cx="{fmt(tx)}" cy="{fmt(Y(ty))}" r="6.2"/>'
-                f'<text class="tagt" x="{fmt(tx)}" y="{fmt(Y(ty) + 1.8)}" text-anchor="middle">{code}</text>')
-    def span_h(x0, x_1, y, code):
-        return (f'<line class="dim" x1="{fmt(x0)}" y1="{fmt(Y(y))}" x2="{fmt(x_1)}" y2="{fmt(Y(y))}"/>'
-                f'<line class="dim" x1="{fmt(x0)}" y1="{fmt(Y(y) - 2)}" x2="{fmt(x0)}" y2="{fmt(Y(y) + 2)}"/>'
-                f'<line class="dim" x1="{fmt(x_1)}" y1="{fmt(Y(y) - 2)}" x2="{fmt(x_1)}" y2="{fmt(Y(y) + 2)}"/>'
-                + call(code, 0, y, 0, y))
-    parts += [
-        call("A3", (half_bf + x_rim) / 2, 3.5, 36, -13),
-        call("A7", half_bf + 2, -1.5, 90, -6),
-        call("A4", plate_x + wall_t / 2, top - 3, 88, 50),
-        call("B1", x_rim + rim_w / 2, axle + r_r - 1, 62, 58),
-        call("B2", x_rim - 2, axle + r_b - 1, 40, 56),
-        call("B3", plate_x + stud_len - 3, axle, 104, 40),
-        call("A9", plate_x + stud_len - 12, axle - stud_r, 104, 14),
-        call("C2", -half_bf + 2, 3, -34, -11),
-        call("C3", -half_tw, 45, -28, 50),
-        call("A8", -80, -11.75, -96, -11.75),
-    ]
-    parts.append('<line class="dim" x1="-80" y1="0" x2="-80" y2="23.5"/><line class="dim" x1="-84" y1="0" x2="-52" y2="0"/><line class="dim" x1="-84" y1="23.5" x2="-64" y2="23.5"/>')
-    parts.append(span_h(-outside / 2, outside / 2, plate_bot - 8, "A6"))
-    return ('<svg class="section" viewBox="-112 -70 224 112" role="img" '
-            'aria-label="End view of the carriage on the beam, with sheet codes marking where to measure">'
-            + "".join(parts) + "</svg>")
 
 
 def write_procedure():
     lines = [
         "# Procedure: Phase 1 measuring session", "",
         "Generated by `tools/build_phase1_page.py`. Don't edit by hand.", "",
-        "**Goal:** capture the real carriage, beam, and parts on hand, so the model describes what exists.",
+        "**Goal:** get the facts that change design decisions. Rough is fine unless an item says otherwise.",
         "", "**Mode:** practical experiment", "",
-        "**Parts/tools:** calipers, tape measure, phone (level app, camera, this sheet), ruler for photos, M12 nut.",
+        "**Parts/tools:** tape measure, phone (level app, camera, this sheet), ruler or calipers for the belt, M12 nut.",
         "", "**Safety:** nothing is powered. Use a stable step for the overhead work. Keep fingers clear of the wheels when rolling.",
-        "", "**Time estimate:** about 40 minutes, in one trip. Group D can happen wherever the parts are stored.", "",
-        "**Pass criteria:** every item has a value or a note that it couldn't be reached. Optional items may be blank.",
+        "", "**Time estimate:** about 20 minutes, in one trip. Group C can happen wherever the parts are stored.", "",
+        "**Pass criteria:** every item has a value or a note that it couldn't be reached.",
         "", "**Record:** type values on the page's Measure tab, where Claude can read them. Send photos in chat. Claude writes differences from the model to `params/assembly.json`.", "",
         "## Steps", "",
     ]
@@ -404,14 +334,12 @@ def main():
 <div id="measure" hidden>
 <h2>Measuring session</h2>
 <dl class="proc">
-<dt>Goal</dt><dd>Capture the real carriage, beam, and parts on hand.</dd>
-<dt>Time</dt><dd>About 40 minutes, in one trip.</dd>
-<dt>Bring</dt><dd>Calipers, tape, phone, ruler for photos, M12 nut.</dd>
+<dt>Goal</dt><dd>Get the facts that change design decisions. Rough is fine unless an item says otherwise.</dd>
+<dt>Time</dt><dd>About 20 minutes, in one trip.</dd>
+<dt>Bring</dt><dd>Tape, phone, ruler or calipers for the belt, M12 nut.</dd>
 <dt>Safety</dt><dd>Nothing is powered. Use a stable step for overhead work, and keep fingers clear of the wheels when rolling.</dd>
-<dt>Done when</dt><dd>Every item has a value or a note that you couldn't reach it. B5 is optional.</dd>
+<dt>Done when</dt><dd>Every item has a value or a note that you couldn't reach it.</dd>
 </dl>
-{section_svg()}
-<p class="hint">End view drawn from the model. Tags match the codes below. A5 runs along the beam, so it isn't shown.</p>
 <div class="bar"><span id="progress">0 of {total} done</span><span id="save" role="status"></span><button id="copy" type="button">Copy results</button></div>
 <textarea id="fallback" hidden aria-label="Results to copy"></textarea>
 {items_html()}

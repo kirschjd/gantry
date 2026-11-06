@@ -53,10 +53,10 @@ at home. Defined in `~/.claude/CLAUDE.md`.
   every dimension and label John needs to capture, grouped so it takes a single
   basement trip. (`params/schema/`, `docs/procedures/phase1_measure.md`, and the
   Measure tab on the Phase 1 page)
-- [ ] `[home]` `blocks: as-built record, first assembly render` John's session: carriage as printed, beam (real flange dimensions, height,
-  usable travel, supports, obstacles at the ends), motor labels, belt and pulley
-  hardware, power supplies on hand, and a quick Wi-Fi signal check along the
-  beam. Photos are fine; Claude transcribes them.
+- [ ] `[home]` `blocks: as-built record, first assembly render, Phase 2 design` John's
+  session, about 20 minutes: carriage (does it work, what changed), beam and basement
+  (travel, obstacles, slope, power, Wi-Fi), and parts on hand (fastener list, old
+  printer, motor, belts, supplies). Photos are fine; Claude transcribes them.
 - [x] `[claude]` Inventory every top-level variable in the existing SCAD files and
   classify each as an independent input, a derived value, or a local helper.
   (`tools/scad_inventory.py`, `review/phase1/`)
@@ -71,13 +71,15 @@ at home. Defined in `~/.claude/CLAUDE.md`.
 - [ ] `[claude]` Look up the motor specs from the labels.
 - [ ] `[claude]` First assembly render: the existing carriage on the beam.
 
-Exit: John agrees the renders match the real carriage.
+Exit: John looks at the render and agrees it matches the real carriage. No dimension
+by dimension check.
 
 ---
 
 ## Phase 2: MVP (motorized, powered, remote manual jog)
 
-Opens with a **design session**. Decisions needed first: see
+Opens with a **design session**, after the fastener list and printer parts are in, so
+the design doesn't assume hardware that will change. Decisions needed first: see
 `OPEN_QUESTIONS.md` (motor placement, controller, communications, power).
 
 - [ ] Design session: settle the open questions and record them in

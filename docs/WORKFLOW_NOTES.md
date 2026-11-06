@@ -50,3 +50,8 @@ friction, where Claude needed correcting.
 - **2026-11-06: Use `&&` to gate commits.** A migration step committed despite a failed
   check, because a shell script's stop-on-error setting didn't behave as I assumed. I
   caught it in the output before pushing and merged the commit into the fix.
+- **2026-11-06: Measure for decisions.** The first sheet confirmed a model against a
+  carriage already known to work. John questioned the purpose, and about a third of it
+  went away. Ask what decision a request for physical effort serves before asking.
+- **2026-11-06: Fix the hardware before designing.** Designing from assumed hardware led
+  to the M5 walls. The fastener list now comes before Phase 2 design.

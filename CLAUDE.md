@@ -74,6 +74,34 @@ There is no fixed metric to hit. Work is judged against four factors, balanced:
 John's availability and the `[claude]`, `[remote]`, and `[home]` task tags are defined
 in `~/.claude/CLAUDE.md`. Use those tags in `docs/PLAN.md`.
 
+## Measuring
+
+A measurement has to earn John's time. Ask for one only if a decision changes with the
+answer **and** the design can't absorb the error. Everything else stays `nominal` in the
+JSON, which is honest and is not a gap to fill. The goal is decisions, not a model that
+matches reality exactly.
+
+Design so that measuring isn't needed:
+
+- Bolted joints get clearance. Parts that must be positioned get slots.
+- Tight fits get a small printed test piece, not a calculation.
+- Clamp to the beam where possible, and leave it undrilled.
+- For holes in the building, hold the printed part in place and mark through it.
+- Let the machine measure itself. Homing finds travel, and a move test calibrates steps/mm.
+
+If a design later depends on a number, ask for that number, say why and how precisely,
+and batch it with the next trip. Physical effort is the thing being designed out.
+
+## Equipment and hardware
+
+Design from what John owns. Before specifying hardware, check the inventory. Anything
+not on it is a purchase, so say so and give the reason.
+
+Don't ask John to list everything. The list grows as it's needed: from parts lists and
+photos he sends, and from answers to specific questions. Record each answer, so he's
+never asked twice. Written procedures name the tools they need, which is a natural time
+to confirm one.
+
 ## Data model: design intent plus as-built record
 
 The main difference between John's information and Claude's is not measured vs.

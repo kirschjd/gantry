@@ -8,7 +8,7 @@
         "depth": { "value": 203.2, "source": "measured", "note": "8 in" },
         "flange_width": { "value": 101.6, "source": "measured", "note": "4 in" },
         "tip_thick": { "value": 6.35, "source": "measured", "note": "1/4 in, at the flange tip" },
-        "web_thick": { "value": 6.8834, "source": "nominal", "note": "Book value, 0.271 in. Sheet item C3." },
+        "web_thick": { "value": 6.8834, "source": "nominal", "note": "Book value, 0.271 in." },
         "flange_slope": { "value": 0.16666666666666666, "source": "nominal", "unit": "ratio", "note": "1:6, S-shape inner face" },
         "root_fillet": { "value": 6.858, "source": "nominal", "note": "Approximate, 0.27 in" },
         "toe_radius": { "value": 2.54, "source": "nominal", "note": "Approximate, 0.10 in" }
@@ -19,14 +19,14 @@
       "on_hand": 4,
       "note": "Measured values are single readings on one wheel. The small tread diameter sets the axle height.",
       "dimensions": {
-        "rim_d": { "value": 50, "source": "nominal", "note": "Vendor value. Sheet item B1." },
+        "rim_d": { "value": 50, "source": "nominal", "note": "Vendor value." },
         "rim_w": { "value": 6, "source": "measured", "date": "2026-10-28", "note": "Vendor said 7" },
-        "tread_d_big": { "value": 39, "source": "nominal", "note": "Vendor value. Sheet item B2." },
-        "tread_d_sml": { "value": 34, "source": "measured", "date": "2026-10-28", "note": "Vendor said 32. Sheet item B4." },
+        "tread_d_big": { "value": 39, "source": "nominal", "note": "Vendor value." },
+        "tread_d_sml": { "value": 34, "source": "measured", "date": "2026-10-28", "note": "Vendor said 32." },
         "tread_len": { "value": 28, "source": "measured", "date": "2026-10-28" },
         "hub_boss_w": { "value": 4, "source": "measured", "date": "2026-10-28", "note": "Hex standing proud of the rim back face. Vendor said about 5." },
         "hub_boss_r": { "value": 11, "source": "nominal", "note": "Drawing value for the reference model only" },
-        "stud_d": { "value": 12, "source": "nominal", "note": "Assumed M12. Sheet item B3." },
+        "stud_d": { "value": 12, "source": "nominal", "note": "Assumed M12. Sheet item A5." },
         "stud_len": { "value": 38, "source": "measured", "date": "2026-10-28", "note": "Free length past the hex. Listing said 60." }
       }
     },

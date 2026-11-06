@@ -14,9 +14,10 @@ When one is answered, move it to DECISIONS.md and delete it here.
 - **Basement Wi-Fi.** Signal strength along the beam (a phone check is fine).
 - **Beam details.** Usable travel (about 10 ft), height, supports, obstacles at
   each end, nearest outlet.
-- **Unmeasured wheel values.** `rim_d`, `tread_d_big`, and `stud_d` are recorded as
-  nominal in `params/parts_library.json`. Sheet items B1 to B3 confirm them.
-- **Which wall holes were reamed.** Sheet item A10. The as-built record assumes all
+- **Fasteners on hand.** John recently bought a set and will send the parts list. Phase 2
+  design waits on this.
+- **Wheel stud size.** Assumed M12. Sheet item A5.
+- **Which wall holes were reamed.** Sheet item A3. The as-built record assumes all
   of them.
 - **Graphviz.** WireViz needs it to draw diagrams, and it isn't installed. Homebrew
   is at `/opt/homebrew`, so install it before Phase 2 wiring work.

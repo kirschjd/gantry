@@ -112,3 +112,18 @@ John: only three parts are printed and the design work is minimal, so rebuilding
 fine if it makes the project cleaner. This widens the earlier note about the motor
 mount and belt anchor. The golden STLs guard refactors. They don't lock the design.
 When to redesign is decided at the Phase 2 design session, with the measurements in hand.
+
+**2026-11-06: Measure only what changes a decision.**
+The sheet went from 35 items to 22. Dimensions of the working carriage and the beam
+section stay nominal or as they are, and `rim_d` and `tread_d_big` stay nominal until a
+design depends on them. This replaces the earlier plan to confirm those two on the trip.
+Designs absorb print error through clearance, slots, and test pieces. See `CLAUDE.md`.
+Reopen: a design that depends on one of those numbers asks for it then.
+
+**2026-11-06: Hardware inventory grows as needed, and Phase 2 design waits for the first of it.**
+Designs have been built on specs that later changed, like M5 versus M6. So Phase 2 design
+starts after the fastener list and old printer parts are in. John won't do a full
+tool and equipment inventory now. It builds up from what he sends and answers.
+The first list goes in a shared `~/Projects/inventory` repo, because hardware isn't
+specific to Gantry.
+Reopen: if the repo proves heavier than the list deserves.

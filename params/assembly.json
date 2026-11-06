@@ -11,7 +11,7 @@
         "position": [0, 0, 0],
         "rotation": [0, 0, 0],
         "params": {
-          "rim_clr": { "value": 2, "source": "design", "note": "Rim inner face to flange tip. Sheet item A3." },
+          "rim_clr": { "value": 2, "source": "design", "note": "Rim inner face to flange tip." },
           "plate_clr": { "value": 0, "source": "design", "note": "Wall seats directly on the hex. Add washer thickness here if used." },
           "wheelbase": { "value": 110, "source": "design", "note": "Sheet item A5." }
         }
@@ -40,7 +40,7 @@
           "low_row_z": { "value": [-60, -30, 0, 30, 60], "source": "design" },
           "up_row_z": { "value": [-30, 0, 30], "source": "design" },
           "hole_comp": { "value": 0.3, "source": "design", "note": "Printed holes shrink. Added to clearance diameters." },
-          "hex_af": { "value": 0, "source": "design", "note": "Zero turns the anti-spin hex pocket off. Sheet item B5." },
+          "hex_af": { "value": 0, "source": "design", "note": "Zero turns the anti-spin hex pocket off." },
           "hex_depth": { "value": 2, "source": "design" }
         }
       },
@@ -54,7 +54,7 @@
             "wall_hole_d": {
               "value": 6.4,
               "source": "measured",
-              "note": "From the source comment. Sheet item A10 confirms whether the upper row was reamed too."
+              "note": "From the source comment. Sheet item A3 confirms whether the upper row was reamed too."
             }
           }
         }
@@ -70,7 +70,7 @@
           "t": { "value": 6, "source": "design", "note": "Slab thickness." },
           "half_length": { "value": 72, "source": "design", "note": "Covers the z = +/-60 hole row." },
           "wall_t": { "value": 12, "source": "design" },
-          "beam_clear": { "value": 3, "source": "design", "note": "Wall tops to beam underside. Sheet item A7." },
+          "beam_clear": { "value": 3, "source": "design", "note": "Wall tops to beam underside." },
           "face_bias": { "value": 0.05, "source": "design", "note": "Keeps the deck face just off the wall in the model." },
           "nut_af_fit": { "value": 0.4, "source": "design" },
           "nut_h_fit": { "value": 0.5, "source": "design" },
