@@ -18,7 +18,8 @@ WIREVIZ = ROOT / ".venv/bin/wireviz"
 
 # Display names. The parts themselves are listed in docs/SYSTEM_DESIGN.md.
 LABELS = {
-    "supply": "Supply: 4S battery (XT60) or trailing cable",
+    "supply": "M18 pack on dock adapter (switch, 30 A fuse)",
+    "vdiv": "Divider 100k / 10k, 100 nF",
     "fuse": "Blade fuse 3 A",
     "terminal": "Terminal block",
     "estop": "E-stop 22 mm, 1NC + 1NO",

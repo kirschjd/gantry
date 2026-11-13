@@ -30,7 +30,7 @@ OTHER_MASS = {
     "10 M6 bolts + nuts, 5 #10 + 3 8-32 kit screws": (0.12, "nominal"),
     "42HD4027-02 motor": (0.28, "GUESS, typical 40 mm NEMA17"),
     "pulley, 2 idlers": (0.03, "GUESS"),
-    "4S2P 18650 battery": (0.43, "8 cells x 47 g + BMS, typical"),
+    "M18 XC5.0 pack + dock adapter": (0.78, "Milwaukee listing 1.6 lb + dock 50 g (listing)"),
     "ESP32, TMC2209, buck, fuse, terminals, wire": (0.20, "GUESS"),
     "22 mm e-stop": (0.08, "GUESS"),
 }

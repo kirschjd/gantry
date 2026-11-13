@@ -25,19 +25,20 @@ When one is answered, move it to DECISIONS.md and delete it here.
 
 ## Needs a decision (Phase 2, from the 2026-11-13 design)
 
-Details and numbers are in `docs/SYSTEM_DESIGN.md`.
+Details and numbers are in `docs/SYSTEM_DESIGN.md`. Decided 2026-11-13 and moved to
+`DECISIONS.md`: power (M18 battery), controller (ESP32 + TMC2209), tray headroom, outlet
+at the pole end.
 
-- **Power: battery or trailing cable.** Claude recommends the trailing cable (option B):
-  a 4S2P battery needs a charge trip every 3-4 days, and the cable is a single install.
-- **Controller.** Proposed: ESP32 DevKitC + TMC2209 (buy, about $20-30). The Robin board
-  stays as a fallback and the Uno for bench tests.
+- **Which M18 packs?** The tray fits an XC5.0 (117 x 79 x 76 mm) and anything smaller.
+  HD packs (6 Ah and up, taller) don't fit. Which packs do you have?
+- **Hardware low-voltage disconnect?** The firmware stops motion at 15 V and sleeps at
+  14.5 V, but the buck still draws about 6 mA. After a "battery low" report, the dock must
+  be switched off or the pack swapped within about a day. A low-voltage disconnect board
+  (about $10) would remove that deadline. Add it, or rely on the alert?
+- **Headroom with the M18 tray.** You accepted about 1753 mm. The M18 tray is taller, so
+  the bottom is now 1692 mm above the floor. Still fine to walk around?
 - **Communications.** Proposed: Wi-Fi from the ESP32 to the Mini, HTTP + JSON, with a
   500 ms heartbeat timeout in firmware.
-- **Headroom.** The tray bottom sits at about 1753 mm above the floor (1830 mm flange
-  minus 77 mm). With option B, cable loops hang 100-150 mm below the beam. Is that
-  acceptable where people walk?
-- **Which beam end has the outlet?** Sets where option B's cable enters, and which anchor
-  is near it.
 
 ## Needs John (measurements for Phase 2, one trip with calipers and a meter)
 
@@ -54,7 +55,8 @@ be confirmed before its part is printed.
 - **Motor:** how many 42HD4027-02 there are, shaft length (24 mm assumed), and which wires
   pair as coils (meter).
 - **M3 x 8 screws** for the motor: on hand from the printer?
-- **C9 power supply labels.** Photos coming. Decides whether the printer PSU powers option B.
+- **C9 power supply labels.** Photos coming. With M18 power, the printer PSU is only a
+  possible bench supply, so this no longer blocks anything.
 
 ## Needs a decision (later)
 

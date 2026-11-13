@@ -78,8 +78,8 @@ LAYOUT_SVG = """
 <line x1="72" y1="78" x2="958" y2="78" class="belt"/>
 <text x="515" y="94" class="lab" text-anchor="middle">6 mm GT2 belt, static, about 3050 mm between anchors</text>
 <rect x="470" y="70" width="53" height="22" class="carriage"/>
-<rect x="474" y="92" width="45" height="16" class="tray"/>
-<text x="496" y="124" class="lab" text-anchor="middle">carriage + tray</text>
+<rect x="462" y="92" width="71" height="20" class="tray"/>
+<text x="496" y="128" class="lab" text-anchor="middle">carriage + M18 tray</text>
 <line x1="102" y1="150" x2="940" y2="150" class="dim"/>
 <line x1="102" y1="142" x2="102" y2="158" class="dim"/>
 <line x1="940" y1="142" x2="940" y2="158" class="dim"/>
@@ -88,21 +88,22 @@ LAYOUT_SVG = """
 <text x="24" y="288" class="lab">floor</text>
 <line x1="880" y1="70" x2="880" y2="268" class="dim"/>
 <text x="872" y="200" class="num" text-anchor="end">1830 mm to flange (B2)</text>
-<line x1="540" y1="108" x2="540" y2="268" class="dim2"/>
-<text x="548" y="200" class="num">1753 mm under the tray</text>
-<path d="M 72 86 Q 120 120 170 86 Q 220 120 270 86 Q 320 120 370 86 Q 420 120 470 86" class="festoon"/>
-<text x="270" y="134" class="lab opt" text-anchor="middle">option B: cable loops on a wire</text>
-<rect x="24" y="210" width="30" height="20" class="outlet"/>
-<text x="60" y="224" class="lab">outlet, 40 cm from the beam (B6). Which end: open</text>
+<line x1="540" y1="112" x2="540" y2="268" class="dim2"/>
+<text x="548" y="200" class="num">1692 mm under the tray</text>
+<line x1="40" y1="20" x2="40" y2="268" class="pole"/>
+<text x="46" y="34" class="lab">pole end</text>
+<rect x="48" y="210" width="30" height="20" class="outlet"/>
+<text x="84" y="224" class="lab">outlet, 40 cm from the beam: M18 charger here</text>
 </svg>
 """
 
 BLOCK_MERMAID = """
 flowchart LR
   mini["Mac Mini"] -- "Wi-Fi, HTTP + JSON" --> esp["ESP32 DevKitC"]
-  sup["Supply: 4S battery or 24 V cable"] --> fuse["Fuse 3 A"] --> bus["Terminal block"]
+  pack["M18 pack, 15-20.5 V"] --> dock["Dock: switch, 30 A fuse"] --> fuse["Fuse 3 A"] --> bus["Terminal block"]
   bus --> buck["Buck, 5 V"] --> esp
   bus --> estop["E-stop NC"] --> drv["TMC2209"]
+  bus --> vdiv["Divider 100k/10k"] -- "GPIO34" --> esp
   esp -- "STEP, DIR, EN, UART" --> drv
   drv --> mot["42HD4027-02"] --> pul["20T pulley"] --> belt["6 mm belt, anchored"]
   estop -. "aux NO" .-> esp
@@ -128,14 +129,16 @@ PARTS = [
      ["Slots 2.15, 2.35, 2.55 mm. Notches mark them 1, 2, 3.",
       "The right slot takes a meshed belt pair by hand and won't let it pull apart sideways.",
       "About 10 minutes of printing. Sets the anchor's channel."], []),
-    ("part_tray", "Carriage tray", "New · not printed",
-     ["180 x 120 mm, 50 mm inside. Hangs from the deck's hang grid at x ±40, z ±60.",
-      "4x 8-32 x 1\" up through the posts and deck slab, nuts on top. The deck is unchanged.",
-      "22 mm e-stop in the end wall. Strap slots for the battery and boards.",
-      "Bottom sits 1753 mm above the floor."], []),
+    ("part_tray", "Carriage tray (M18)", "Redesigned for M18 · not printed",
+     ["Hanger box, 240 x 120 mm, 106 mm inside. No posts, so the pack fits.",
+      "Top plate bolts under the deck's hang grid (x ±40, z ±60): 4x 8-32 x 1/2\", heads flush, driven through the floor holes before loading.",
+      "-Z end open: the pack slides onto its dock and its latch faces you. +Z bay holds the boards, with windows in both side walls.",
+      "E-stop in the +Z end wall. Prints on its side, so no large bridges.",
+      "Bottom sits 1692 mm above the floor (was 1753 with the small tray)."],
+     ["dock 80 x 70 x 25 mm (listing)", "XC5.0 117 x 79 x 76 mm (listing)"]),
     ("part_tray_full", "Tray with contents", "Envelopes",
-     ["Green: 4S2P battery (option A; empty with a trailing cable).",
-      "Blue: ESP32. Purple: TMC2209 on a carrier. Yellow: buck. Red: fuse and e-stop. Grey: terminals."], []),
+     ["Red: M18 XC5.0 on its dock (grey). HD packs don't fit.",
+      "Blue: ESP32. Purple: TMC2209 on a carrier. Yellow: buck. Orange: 3 A fuse. Slate: terminals. Green: voltage divider."], []),
 ]
 
 ASM = [("asm_wide", "Carriage on a shortened beam (700 mm), both anchors"),
@@ -153,7 +156,11 @@ def main():
                             capture_output=True, text=True, check=True).stdout.strip()
     f = drive["force_N"]
     b6, b9 = drive["belts"]["6 mm"], drive["belts"]["9 mm"]
-    bat = power["supplies"]["4S2P 18650 battery"]
+    lvc = power["lvc"]
+    pack_rows = "".join(
+        f'<tr><td>{E(k)}</td><td class="r">{v["usable_Wh"]} Wh</td><td class="r">{v["hours"]["idle, motor off"]:.0f} h</td>'
+        f'<td class="r">{v["hours"]["moving"]:.0f} h</td><td class="r">{v["days_at_1h_moving_per_day"]} days</td></tr>'
+        for k, v in power["supplies"].items())
     st = power["states_W"]
 
     asm = "\n".join(f'<figure>{img(n, 1000, c)}<figcaption>{E(c)}</figcaption></figure>' for n, c in ASM)
@@ -191,6 +198,7 @@ section{{display:grid;gap:10px;min-width:0}}
 .panel{{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0}}
 .decide{{display:grid;gap:10px;margin:0;padding:0;list-style:none}}
 .decide li{{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:10px 12px}}
+.plain{{margin:0;padding-left:18px;display:grid;gap:6px}}
 .measure{{margin:0;padding-left:20px;display:grid;gap:6px}}
 .gallery{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}}
 figure{{margin:0;background:var(--render);border:1px solid var(--line);border-radius:6px;overflow:hidden}}
@@ -225,7 +233,7 @@ td.r,th.r{{text-align:right;font-family:var(--mono);font-variant-numeric:tabular
 .diagram .dim{{stroke:var(--muted);stroke-width:1}}
 .diagram .dim2{{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}}
 .diagram .floor{{stroke:var(--ink);stroke-width:2}}
-.diagram .festoon{{fill:none;stroke:var(--warn);stroke-width:1.5;stroke-dasharray:5 4}}
+.diagram .pole{{stroke:var(--steel);stroke-width:6}}
 .diagram text{{fill:var(--ink);font:13px var(--body)}}
 .diagram text.num{{fill:var(--muted);font:12px var(--mono)}}
 .diagram text.opt{{fill:var(--warn)}}
@@ -237,18 +245,19 @@ a:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
 <header>
 <p class="eyebrow">Gantry · Phase 2 design · proposal</p>
 <h1>Gantry Phase 2 Mockups</h1>
-<p class="sum">Omega drive on the 6 mm belt, built to the hardware on hand. Nothing is ordered, sliced or printed.
+<p class="sum">Omega drive on the 6 mm belt, M18 battery power, ESP32 + TMC2209, built to the hardware on hand. Nothing is ordered, sliced or printed. The measuring trip is still open.
 Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS marks values from photos, not measured.</p>
 </header>
 
 <section aria-labelledby="dec">
-<h2 id="dec">Decisions for you</h2>
+<h2 id="dec">Still to decide</h2>
+<p class="sum">Decided 2026-11-13: M18 battery with a firmware low-voltage cutoff, ESP32 + TMC2209, headroom accepted, outlet at the pole end.</p>
 <ul class="decide">{"".join(f"<li>{x}</li>" for x in decisions)}</ul>
 </section>
 
 <section aria-labelledby="asm">
 <h2 id="asm">Carriage on the beam</h2>
-<p class="sum">The built carriage (blue walls, coral deck, wheels) is unchanged. New: motor mount and motor in the pocket, the tray underneath, anchors at the beam ends. Belt in red.</p>
+<p class="sum">The built carriage (blue walls, coral deck, wheels) is unchanged. New: motor mount and motor in the pocket, the M18 tray underneath, anchors at the beam ends. Belt in red.</p>
 <div class="gallery">{asm}</div>
 </section>
 
@@ -268,28 +277,29 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <pre class="mermaid">{E(BLOCK_MERMAID)}</pre>
 <div class="panel scroll"><table class="wide">
 <tr><th>Part</th><th>Choice</th><th>Why</th></tr>
-<tr><td>Controller</td><td class="rec">ESP32 DevKitC (buy)</td><td>Wi-Fi built in; safety rules are our own tested firmware. The Robin board would still need an ESP32 for Wi-Fi.</td></tr>
-<tr><td>Driver</td><td class="rec">TMC2209 (buy)</td><td>Run current set over UART (0.8 A), quiet, 4.75-29 V.</td></tr>
+<tr><td>Controller</td><td class="rec">ESP32 DevKitC (buy) · approved</td><td>Wi-Fi built in; safety rules are our own tested firmware, including the low-voltage cutoff.</td></tr>
+<tr><td>Driver</td><td class="rec">TMC2209 (buy) · approved</td><td>Run current set over UART (0.8 A), quiet, 4.75-29 V: takes the M18 pack directly.</td></tr>
 <tr><td>Motor</td><td>42HD4027-02 (on hand)</td><td>0.4 N·m, 1.5 A (seller listings). The 42HD2037-04 has no data; not used.</td></tr>
-<tr><td>Logic power</td><td>LM2596 buck, 5 V</td><td>Feeds the ESP32; its 3.3 V feeds the driver's VIO.</td></tr>
+<tr><td>Power</td><td>M18 pack on a dock adapter (on hand + buy dock)</td><td>Packs and chargers on hand. Buck to 5 V for logic.</td></tr>
 <tr><td>E-stop</td><td>22 mm, 1NC + 1NO, on the tray</td><td>NC breaks motor power; NO tells the firmware. Logic stays up to report.</td></tr>
 </table></div>
 </section>
 
 <section aria-labelledby="pow">
-<h2 id="pow">Power: battery or cable</h2>
-<div class="panel scroll"><table class="wide">
-<tr><th></th><th>A: 4S2P battery</th><th>B: trailing cable <span class="rec">recommended</span></th></tr>
-<tr><td>Runtime</td><td><span class="num">{bat['hours']['idle, motor off']:.0f} h</span> idle, <span class="num">{bat['hours']['moving']:.0f} h</span> moving; about <span class="num">{bat['days_at_1h_moving_per_day']}</span> days at 1 h of moving a day</td><td>Unlimited</td></tr>
-<tr><td>Recurring labor</td><td>Charge trip every 3-4 days</td><td>None</td></tr>
-<tr><td>One-time labor</td><td>None</td><td>Hang a wire and cable loops, about 1 h</td></tr>
-<tr><td>Voltage</td><td>12-16.8 V</td><td>24 V (printer PSU if C9 confirms, else a brick)</td></tr>
-<tr><td>To buy</td><td>$65-90 extra</td><td>$25-45 extra</td></tr>
-<tr><td>Arm later</td><td>Needs a much bigger pack</td><td>Scales with the supply</td></tr>
+<h2 id="pow">Power: Milwaukee M18</h2>
+<div class="panel"><ul class="plain">
+<li><b>Pack</b> on a bought dock adapter (leads, switch, 30 A fuse), then a 3 A fuse, then the terminal block. Swap: press the latch, slide out, slide in.</li>
+<li><b>Motor</b> straight from the pack (15-20.5 V) into the TMC2209 (rated to 29 V). <b>Logic</b>: buck to 5 V for the ESP32.</li>
+<li><b>Low-voltage cutoff</b>: 100 k / 10 k divider on GPIO34 reads 1.86 V full and 1.36 V at 15 V. Averaged over 1 s with the motor idle. Below <span class="num">{lvc['stop_motion_V']} V</span>: stop motion, report "battery low". Below <span class="num">{lvc['deep_sleep_V']} V</span>: Wi-Fi off, deep sleep.</li>
+<li><b>After a cutoff</b> the buck and divider still draw about 6 mA. Switch the dock off or swap the pack within about a day. A hardware disconnect (about $10) is an open question above.</li>
+</ul></div>
+<div class="panel scroll"><table>
+<tr><th>Pack</th><th class="r">Usable to 15 V</th><th class="r">Idle</th><th class="r">Moving</th><th class="r">1 h moving/day</th></tr>
+{pack_rows}
 </table></div>
 <div class="panel scroll"><table>
-<tr><th>Load</th><th class="r">Power</th><th class="r">at 14.4 V</th><th class="r">at 24 V</th></tr>
-{"".join(f'<tr><td>{E(k)}</td><td class="r">{v:.1f} W</td><td class="r">{power["supplies"]["4S2P 18650 battery"]["current_A"][k]:.2f} A</td><td class="r">{power["supplies"]["24 V trailing cable"]["current_A"][k]:.2f} A</td></tr>' for k, v in st.items())}
+<tr><th>Load</th><th class="r">Power</th><th class="r">at 18 V</th></tr>
+{"".join(f'<tr><td>{E(k)}</td><td class="r">{v:.1f} W</td><td class="r">{power["supplies"]["M18 XC5.0"]["current_A"][k]:.2f} A</td></tr>' for k, v in st.items())}
 </table>
 <p class="sum">Coils at {power['run_A']} A rms moving, {power['hold_A']} A holding; ESP32 with Wi-Fi about 0.6 W (GUESS). No slope (B3), so the motor can be off at rest.</p></div>
 </section>
@@ -324,14 +334,13 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <tr><th>Item</th><th class="r">Approx.</th></tr>
 <tr><td>ESP32 DevKitC</td><td class="r">$8-12</td></tr>
 <tr><td>TMC2209 StepStick + carrier</td><td class="r">$15-23</td></tr>
+<tr><td>M18 dock adapter with leads, switch, fuse</td><td class="r">$15-29</td></tr>
 <tr><td>LM2596 buck</td><td class="r">$6</td></tr>
 <tr><td>22 mm e-stop, 1NC + 1NO</td><td class="r">$10-18</td></tr>
-<tr><td>Fuse holder, fuses, cap, resistor, terminals, wire, straps</td><td class="r">$16-19</td></tr>
-<tr><td><b>Both options</b></td><td class="r"><b>$55-80</b></td></tr>
-<tr><td>Option A adds: 4S2P pack (over $30), charger, XT60</td><td class="r">$65-90</td></tr>
-<tr><td>Option B adds: cable, wire rope kit, XT60, 24 V brick only if needed</td><td class="r">$25-45</td></tr>
+<tr><td>Fuse holder, fuses, cap, resistors (divider, UART), terminals, wire, straps</td><td class="r">$17-20</td></tr>
+<tr><td><b>Total</b></td><td class="r"><b>$71-108</b></td></tr>
 </table>
-<p class="sum">Single-unit listings found 2026-11-13. On hand: belt, pulleys, idlers, motor, kit fasteners, Uno and Nanos, the printer board and PSU, PETG.</p></div>
+<p class="sum">Single-unit listings found 2026-11-13. No item is over $30. On hand: M18 packs and chargers, belt, pulleys, idlers, motor, kit fasteners, Uno and Nanos, the printer board, PETG. Dropped: the 4S pack, its charger, and the trailing-cable parts.</p></div>
 </section>
 
 <section aria-labelledby="meas">
@@ -348,7 +357,7 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <tr><td>Normal driving within the 6 mm working tension</td><td class="pass">PASS</td></tr>
 <tr><td>Belt on hand long enough</td><td class="pass">PASS</td></tr>
 <tr><td>Fastener fits (anchor screws, pin, idler posts) in SCAD asserts</td><td class="pass">PASS</td></tr>
-<tr><td>Battery lasts 2 days idle (option A)</td><td class="pass">PASS</td></tr>
+<tr><td>M18 XC5.0 lasts 2 days idle</td><td class="pass">PASS</td></tr>
 </table></div>
 </section>
 </div>

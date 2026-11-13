@@ -17,10 +17,10 @@ cam() {
     --camera="$3" -o "$OUT/$1.png" phase2_views.scad 2>/dev/null &
 }
 cam asm_wide   assembly 350,0,40,62,0,215,1500
-cam asm_iso    assembly 350,0,20,62,0,215,520
-cam asm_under  assembly 350,0,0,125,0,215,520
-cam asm_end    assembly 350,0,40,90,0,90,450
-cam asm_side   assembly 350,0,10,90,0,180,520
+cam asm_iso    assembly 350,0,-10,62,0,215,640
+cam asm_under  assembly 350,0,-40,125,0,215,640
+cam asm_end    assembly 350,0,-30,90,0,90,700
+cam asm_side   assembly 350,0,-20,90,0,180,640
 cam asm_anchor assembly 40,20,30,60,0,230,320
 # Parts: each fills its frame.
 part() {
@@ -31,8 +31,8 @@ part part_anchor       anchor       60,0,140
 part part_mount        mount        60,0,140
 "$OPENSCAD" -D 'view="mount_hw"' --imgsize=1000,800 --projection=ortho --colorscheme=Tomorrow \
   --camera=25,0,45,70,0,140,330 -o "$OUT/part_mount_hw.png" phase2_views.scad 2>/dev/null &
-part part_tray         tray         55,0,215
-part part_tray_full    tray_full    55,0,215
+part part_tray         tray         125,0,215
+part part_tray_full    tray_full    60,0,300
 part part_channel_test channel_test 50,0,30
 wait
 ls "$OUT"

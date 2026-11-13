@@ -146,11 +146,16 @@ system design is `docs/SYSTEM_DESIGN.md`; the mockups page is linked in `CLAUDE.
   clashes (`tools/check_drive.py`, `check_power.py`, `check_clashes.py`).
 - [x] `[claude]` Mockups page: renders of each printable part and the carriage on the beam,
   layout, block diagram, wiring.
-- [ ] `[remote]` `blocks: shopping list, printing` Review the mockups page and the system
-  design. Decide power (battery or trailing cable) and approve the controller.
+- [x] `[remote]` Review the mockups page and the system design. Decided 2026-11-13: M18
+  battery power with a firmware low-voltage cutoff, ESP32 + TMC2209, headroom accepted,
+  outlet at the pole end.
+- [x] `[claude]` Rework for M18 power: hanger-box tray for an M18 pack on a dock, voltage
+  divider, BOM, wiring diagram, mockups.
+- [ ] `[remote]` `blocks: shopping list` Answer the M18 follow-ups in `OPEN_QUESTIONS.md`:
+  which packs, a hardware low-voltage disconnect or not, headroom at 1692 mm.
 - [ ] `[home]` `blocks: printing the motor mount and anchors` Measuring trip, about 15 min,
   calipers and a meter: pulley, idlers, wheel rim diameter, motor shaft and coil pairs, M3
-  screws, PSU labels (C9). List in `OPEN_QUESTIONS.md`.
+  screws, PSU labels (C9). List in `OPEN_QUESTIONS.md`. Still open.
 - [ ] `[claude]` `blocked by: measuring trip` Replace the GUESS values, rerun the checks and
   renders.
 - [ ] `[remote]` `blocks: printing the anchors` Approve printing the belt-channel test piece.

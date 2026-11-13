@@ -94,18 +94,11 @@ carriage_tray,$fa,helper,stay,,,Mesh smoothness.
 carriage_tray,$fs,helper,stay,,,Mesh smoothness.
 carriage_tray,tray_w,input,later,assembly.tray.tray_w,design,New in Phase 2. Never printed.
 carriage_tray,tray_l,input,later,assembly.tray.tray_l,design,New in Phase 2. Never printed.
-carriage_tray,tray_h,input,later,assembly.tray.tray_h,design,New in Phase 2. Never printed.
 carriage_tray,tray_floor,input,later,assembly.tray.tray_floor,design,New in Phase 2. Never printed.
 carriage_tray,tray_side,input,later,assembly.tray.tray_side,design,New in Phase 2. Never printed.
-carriage_tray,tray_lip,input,later,assembly.tray.tray_lip,design,New in Phase 2. Never printed.
-carriage_tray,post_w,input,later,assembly.tray.post_w,design,New in Phase 2. Never printed.
-carriage_tray,post_solid,input,later,assembly.tray.post_solid,design,New in Phase 2. Never printed.
-carriage_tray,cbore_d,input,later,assembly.tray.cbore_d,design,New in Phase 2. Never printed.
 carriage_tray,estop_d,input,later,assembly.tray.estop_d,design,New in Phase 2. Never printed.
 carriage_tray,slot_w,input,later,assembly.tray.slot_w,design,New in Phase 2. Never printed.
 carriage_tray,slot_l,input,later,assembly.tray.slot_l,design,New in Phase 2. Never printed.
-carriage_tray,post_x,input,later,assembly.tray.post_x,design,Matches deck hang_x extremes.
-carriage_tray,post_z,input,later,assembly.tray.post_z,design,Matches deck hang_z.
 carriage_tray,tray_top,derived,later,,,
 carriage_tray,tray_bot,derived,later,,,
 carriage_tray,demo_tray,helper,stay,,,Demo switch.
@@ -116,3 +109,23 @@ phase2_views,show_len,helper,stay,,,Mockup beam length.
 belt_anchor,boss_over,input,later,assembly.belt_anchor.boss_over,design,"Boss above the belt top, holds the 8-32 pin."
 belt_anchor,clamp_reach,derived,later,,,
 belt_anchor,pin_grip,derived,later,,,
+carriage_tray,tray_in_h,input,later,assembly.tray.in_h,design,Pack on dock is ~101.
+carriage_tray,tray_plate,input,later,assembly.tray.plate,design,
+carriage_tray,bolt_x,derived,later,,,max(hang_x) from params.
+carriage_tray,bolt_z,input,later,assembly.tray.bolt_z,design,Must be on the deck's hang_z grid.
+carriage_tray,head_cb_d,input,later,assembly.tray.head_cb_d,design,8-32 pan head counterbore.
+carriage_tray,head_cb_h,input,later,assembly.tray.head_cb_h,design,
+carriage_tray,access_d,input,later,assembly.tray.access_d,design,Floor holes for the screwdriver.
+carriage_tray,win_z0,input,later,assembly.tray.win_z0,design,
+carriage_tray,win_z1,input,later,assembly.tray.win_z1,design,
+carriage_tray,win_lip_bot,input,later,assembly.tray.win_lip_bot,design,
+carriage_tray,win_lip_top,input,later,assembly.tray.win_lip_top,design,
+carriage_tray,pack_l,input,later,parts.m18_xc50.length,datasheet,"M18 XC5.0, Milwaukee listing 4.6 in."
+carriage_tray,pack_w,input,later,parts.m18_xc50.width,datasheet,"M18 XC5.0, 3.1 in."
+carriage_tray,pack_h,input,later,parts.m18_xc50.height,datasheet,"M18 XC5.0, 3.0 in."
+carriage_tray,dock_l,input,later,parts.m18_dock.length,nominal,"GUESS: listing value, confirm when bought."
+carriage_tray,dock_w,input,later,parts.m18_dock.width,nominal,"GUESS: listing value, confirm when bought."
+carriage_tray,dock_h,input,later,parts.m18_dock.height,nominal,"GUESS: listing value, confirm when bought."
+carriage_tray,dock_z0,input,later,assembly.tray.dock_z0,design,
+carriage_tray,fence_h,input,later,assembly.tray.fence_h,design,
+carriage_tray,floor_top,derived,later,,,

@@ -157,3 +157,30 @@ order is one batch and nothing bought gets stranded by a later choice.
 **2026-11-13: Mockups before any print.**
 Each printable part is reviewed as a render on the mockups page before it can be
 proposed for printing. Printing still needs John's approval of each part and revision.
+
+**2026-11-13: Power is an onboard Milwaukee M18 battery.**
+John already owns M18 packs and chargers, so the pack costs nothing and charging uses
+gear he has. The carriage carries a dock adapter with wire leads (bought: it needs metal
+contacts either way), then a 3 A fuse and the e-stop. The tray is sized for an M18 XC5.0
+(117 x 79 x 76 mm); HD packs don't fit. The pack (15-20.5 V) feeds the TMC2209 directly; a
+buck makes 5 V for the ESP32. Replaces Claude's trailing-cable recommendation and the
+4S2P pack.
+Reopen: if swapping packs proves more trouble than a trailing cable.
+
+**2026-11-13: Firmware low-voltage cutoff.**
+The ESP32 reads pack voltage through a divider (100 k / 10 k on GPIO34) and stops motion
+below about 15 V (3.0 V per cell). Third-party docks don't talk to the pack, so the pack
+can't be counted on to protect itself.
+
+**2026-11-13: Controller is an ESP32 + TMC2209.**
+Approved by John. The Robin board stays a fallback and the Uno and Nanos are for bench
+tests.
+
+**2026-11-13: The tray's headroom is accepted.**
+John accepted about 1753 mm: too low to walk under, but people can walk around the
+gantry. Leave it. The M18 tray is taller, so the bottom is now 1692 mm; flagged to John
+on the mockups page.
+
+**2026-11-13: The outlet is at the pole end of the beam.**
+Nothing on the carriage needs it with battery power; it matters for charging and any
+later fixed equipment.
