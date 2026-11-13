@@ -18,29 +18,22 @@ When one is answered, move it to DECISIONS.md and delete it here.
   design waits on this.
 - **Wheel stud size.** Assumed M12. Sheet item A5.
 - **Field check follow-ups (2026-11-12).** John answered most of the items above on
-  the Measure checklist (A3: nothing was reamed). Answers and the open flags (B1/B2
-  units, pulley teeth and bore, imperial vs. M6 hardware, belt length vs. motor
-  placement, C9 power supply labels) are in `docs/PLAN.md` under "Field check results".
+  the Measure checklist (A3: nothing was reamed). Answers are in `docs/PLAN.md` under
+  "Field check results". Still open from those flags: pulley teeth and bore, idler bore
+  and height, and the C9 power supply labels (photos coming). B1/B2 units are closed
+  (cm, see `DECISIONS.md` 2026-11-13).
 - **Graphviz.** WireViz needs it to draw diagrams, and it isn't installed. Homebrew
   is at `/opt/homebrew`, so install it before Phase 2 wiring work.
 
 ## Needs a decision (design session, Phase 2)
 
-- **Motor placement.** This is the biggest open choice.
-  - *Fixed motor at the beam end* (Claude's lean for the MVP): passive carriage,
-    wall power, no moving electronics, very little change to the printed
-    carriage. Cost: a ~6 m belt loop with more stretch and sag, and moving power
-    still has to be solved when the arm arrives.
-  - *Omega drive* (the original design): static ~3 m belt, motor and electronics
-    on the carriage, and it fits the arm later. Cost: onboard power (battery or
-    a cable that travels with the carriage) and more parts on a moving body.
-  - Possible path: fixed motor for the MVP, omega as a planned second version.
 - **Controller.** Proposed: ESP32 plus TMC2209 driver (about $20–25). The Uno stays
   for bench work because it has no wireless. TMC2209 supports sensorless homing
   as an extra, but the physical switch stays primary.
 - **Communications.** Proposed: Wi-Fi from the ESP32 to the Mini, with a simple
   HTTP + JSON command set. MQTT optional later.
-- **Power.** Depends on motor placement: wall supply vs. onboard battery.
+- **Power.** Omega puts the motor on the carriage (decided 2026-11-13), so the choice
+  is an onboard battery or a trailing cable. Options are in `docs/SYSTEM_DESIGN.md`.
 - **Belt adequacy.** Printer GT2 is probably fine for proving functionality on a
   light carriage (a few mm of error from stretch over 3 m). Revisit if the load
   grows.

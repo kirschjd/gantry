@@ -132,3 +132,28 @@ Reopen: if the repo proves heavier than the list deserves.
 The plan stays authoritative. The page's data is generated from it. John's ticks are
 notes for Claude to log, not the record.
 Reopen: if ticking and syncing turns out to be more trouble than saying "done" in chat.
+
+**2026-11-13: Omega drive for v1.**
+Motor, pulley, and idlers ride on the carriage; the belt is static, anchored at each
+beam end. Closes the motor-placement question. The 15 ft (about 4.6 m) belt on hand
+covers an omega span (about 3 m) but not a fixed-motor loop (about 6 m), and omega
+fits the arm later. Cost: onboard power and more parts on a moving body.
+Reopen: if onboard power proves harder than a fixed motor plus a new belt.
+
+**2026-11-13: B1 and B2 are in cm.**
+Usable travel is 2850 mm. Floor to flange bottom is 1830 mm. John confirmed the units.
+
+**2026-11-13: Design to the hardware on hand.**
+Phase 2 uses the 6 mm x 15 ft GT2 belt, the 20T pulleys and bearing idlers, the
+42HD stepper motors, the imperial fastener kits (#6-32, #8-32, #10-24), and the
+existing carriage. The built carriage keeps its M12 wheel studs and M6 deck bolts.
+New parts use kit sizes. Anything not on hand is a purchase and is listed with a
+reason in `docs/SYSTEM_DESIGN.md`.
+
+**2026-11-13: Order nothing until a full system design exists.**
+Mechanical, controller, power, wiring, and BOM are designed together first, so the
+order is one batch and nothing bought gets stranded by a later choice.
+
+**2026-11-13: Mockups before any print.**
+Each printable part is reviewed as a render on the mockups page before it can be
+proposed for printing. Printing still needs John's approval of each part and revision.

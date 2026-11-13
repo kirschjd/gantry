@@ -57,8 +57,9 @@ at home. Defined in `~/.claude/CLAUDE.md`.
   or an order confirmation from anywhere. Claude starts `~/Projects/inventory` with it.
 - [x] `[home]` Do the measuring session. Done 2026-11-12: checklist answers and 20 photos
   in `docs/field/2026-11-12/` (results below). C9 was not answered.
-- [ ] `[remote]` `blocks: Phase 2 design` Confirm the field-check flags listed below
-  (units, pulleys, M6 vs. imperial hardware).
+- [x] `[remote]` Confirm the field-check flags listed below. Settled at the 2026-11-13
+  design session: B1/B2 are cm, and design to the imperial hardware on hand. Pulley
+  and idler sizes stay open as Phase 2 questions.
 - [ ] `[home]` `blocks: Phase 2 power decision` Photo of the power supply labels (sheet
   item C9). Batch it with the next basement trip.
 - [x] `[claude]` Inventory every top-level variable in the existing SCAD files and
@@ -112,11 +113,12 @@ V1 (photos 09, 10).
 
 **Open questions from the flags (not confirmed by John):**
 
-- B1 and B2 units. cm is assumed (about 2850 mm and 1830 mm).
+- ~~B1 and B2 units.~~ Closed 2026-11-13: cm, so 2850 mm travel and 1830 mm floor to
+  flange bottom.
 - Pulleys look like GT2 20T with bearing idlers. Tooth count and bore are unconfirmed.
-- The fastener kits look imperial; the design uses M6. Buy M6 or adapt the holes?
-- 15 ft (about 4.6 m) of belt would cover an omega drive on about 3 m of travel, but
-  not a fixed-motor loop (about 6 m). Affects the motor placement decision.
+- ~~The fastener kits look imperial; the design uses M6.~~ Closed 2026-11-13: new parts
+  use the kit sizes; the built carriage keeps its M6 deck bolts.
+- ~~15 ft of belt vs. motor placement.~~ Closed 2026-11-13: omega drive for v1.
 - The HV boost board is probably for the electrostatic sleeve, not the gantry.
 - The printed walls reportedly have 5.6 mm holes (source comment), the source models
   6.7 mm, and no holes were drilled. With the reaming entry removed, renders show 6.7 mm.
@@ -135,9 +137,8 @@ the design doesn't assume hardware that will change. Decisions needed first: see
 - [ ] `[remote]` Shopping list with costs, approved by John, then one order.
 - [ ] `[claude]` Design the motor mount, idler and tensioner, belt end clamps, and electronics
   mount against the as-built data.
-- [ ] `[claude]` Belt width: the belt on hand is 6 mm (C6, 2026-11-12), but the model assumes
-  9 mm (`belt_anchor`, `motor_mount`, the carriage belt clamp). Update the belt-width
-  params at the Phase 2 design. SCAD and JSON are unchanged until then.
+- [ ] `[claude]` Belt width: the belt on hand is 6 mm (C6, 2026-11-12), and the model assumed
+  9 mm (`belt_anchor`, `motor_mount`). Change it to 6 mm now that Phase 2 design is open.
 - [ ] `[claude]` Install Graphviz, which WireViz needs.
 - [ ] `[claude]` Wiring diagram generated from `connections.json`.
 - [ ] `[claude]` Checks: belt length, tensioner range, power budget, clashes.
