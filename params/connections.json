@@ -1,0 +1,30 @@
+{
+  "connections": [
+    { "id": "supply_pos", "kind": "power", "from": { "item": "supply", "pin": "+" }, "to": { "item": "fuse", "pin": "in" }, "wire": "18 AWG red", "note": "Supply is the 4S battery (XT60) or the trailing cable; same connector either way." },
+    { "id": "fuse_bus", "kind": "power", "from": { "item": "fuse", "pin": "out" }, "to": { "item": "terminal", "pin": "V+" }, "wire": "18 AWG red", "note": "3 A blade fuse." },
+    { "id": "supply_neg", "kind": "power", "from": { "item": "supply", "pin": "-" }, "to": { "item": "terminal", "pin": "GND" }, "wire": "18 AWG black" },
+    { "id": "bus_estop", "kind": "power", "from": { "item": "terminal", "pin": "V+" }, "to": { "item": "estop", "pin": "NC1" }, "wire": "18 AWG red", "note": "The e-stop's NC contact breaks motor power only. Logic stays up to report the stop." },
+    { "id": "estop_vm", "kind": "power", "from": { "item": "estop", "pin": "NC2" }, "to": { "item": "driver", "pin": "VM" }, "wire": "18 AWG red" },
+    { "id": "gnd_driver", "kind": "power", "from": { "item": "terminal", "pin": "GND" }, "to": { "item": "driver", "pin": "GND" }, "wire": "18 AWG black" },
+    { "id": "vm_cap_pos", "kind": "power", "from": { "item": "driver", "pin": "VM" }, "to": { "item": "vm_cap", "pin": "+" }, "wire": "lead", "note": "100 uF 35 V electrolytic at the driver's VM pins." },
+    { "id": "vm_cap_neg", "kind": "power", "from": { "item": "driver", "pin": "GND" }, "to": { "item": "vm_cap", "pin": "-" }, "wire": "lead" },
+    { "id": "bus_buck", "kind": "power", "from": { "item": "terminal", "pin": "V+" }, "to": { "item": "buck", "pin": "IN+" }, "wire": "22 AWG red" },
+    { "id": "gnd_buck", "kind": "power", "from": { "item": "terminal", "pin": "GND" }, "to": { "item": "buck", "pin": "IN-" }, "wire": "22 AWG black" },
+    { "id": "buck_5v", "kind": "power", "from": { "item": "buck", "pin": "OUT+" }, "to": { "item": "esp32", "pin": "5V" }, "wire": "22 AWG red", "note": "Set the buck to 5.0 V before connecting the ESP32." },
+    { "id": "buck_gnd", "kind": "power", "from": { "item": "buck", "pin": "OUT-" }, "to": { "item": "esp32", "pin": "GND" }, "wire": "22 AWG black" },
+    { "id": "logic_vio", "kind": "power", "from": { "item": "esp32", "pin": "3V3" }, "to": { "item": "driver", "pin": "VIO" }, "wire": "Dupont" },
+    { "id": "logic_gnd", "kind": "power", "from": { "item": "esp32", "pin": "GND" }, "to": { "item": "driver", "pin": "GND_IO" }, "wire": "Dupont" },
+    { "id": "step", "kind": "signal", "from": { "item": "esp32", "pin": "GPIO26" }, "to": { "item": "driver", "pin": "STEP" }, "wire": "Dupont" },
+    { "id": "dir", "kind": "signal", "from": { "item": "esp32", "pin": "GPIO25" }, "to": { "item": "driver", "pin": "DIR" }, "wire": "Dupont" },
+    { "id": "enable", "kind": "signal", "from": { "item": "esp32", "pin": "GPIO27" }, "to": { "item": "driver", "pin": "EN" }, "wire": "Dupont", "note": "Active low. A pull-up on the carrier keeps the motor off while the ESP32 boots." },
+    { "id": "uart_tx", "kind": "signal", "from": { "item": "esp32", "pin": "GPIO17" }, "to": { "item": "driver", "pin": "PDN_UART" }, "wire": "Dupont", "note": "Through 1 k. TX and RX share the driver's single-wire UART." },
+    { "id": "uart_rx", "kind": "signal", "from": { "item": "esp32", "pin": "GPIO16" }, "to": { "item": "driver", "pin": "PDN_UART" }, "wire": "Dupont" },
+    { "id": "estop_sense", "kind": "signal", "from": { "item": "estop", "pin": "NO1" }, "to": { "item": "esp32", "pin": "GPIO33" }, "wire": "22 AWG", "note": "Aux NO contact, so firmware knows the e-stop is pressed. Input with pull-up." },
+    { "id": "estop_sense_gnd", "kind": "signal", "from": { "item": "estop", "pin": "NO2" }, "to": { "item": "esp32", "pin": "GND" }, "wire": "22 AWG" },
+    { "id": "coil_a1", "kind": "motor", "from": { "item": "driver", "pin": "A1" }, "to": { "item": "motor", "pin": "A+" }, "wire": "motor cable" },
+    { "id": "coil_a2", "kind": "motor", "from": { "item": "driver", "pin": "A2" }, "to": { "item": "motor", "pin": "A-" }, "wire": "motor cable" },
+    { "id": "coil_b1", "kind": "motor", "from": { "item": "driver", "pin": "B1" }, "to": { "item": "motor", "pin": "B+" }, "wire": "motor cable" },
+    { "id": "coil_b2", "kind": "motor", "from": { "item": "driver", "pin": "B2" }, "to": { "item": "motor", "pin": "B-" }, "wire": "motor cable", "note": "Confirm the coil pairs with a meter before connecting." },
+    { "id": "wifi", "kind": "network", "from": { "item": "esp32" }, "to": { "item": "mac_mini" }, "note": "Wi-Fi, HTTP + JSON commands. Firmware stops the motor if commands stop arriving." }
+  ]
+}

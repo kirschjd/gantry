@@ -128,20 +128,33 @@ V1 (photos 09, 10).
 
 ## Phase 2: MVP (motorized, powered, remote manual jog)
 
-Opens with a **design session**, after the fastener list and printer parts are in, so
-the design doesn't assume hardware that will change. Decisions needed first: see
-`OPEN_QUESTIONS.md` (motor placement, controller, communications, power).
+Design session opened 2026-11-13: omega drive, B1/B2 in cm, design to hardware on hand,
+no order before a full system design, mockups before any print (`DECISIONS.md`). The
+system design is `docs/SYSTEM_DESIGN.md`; the mockups page is linked in `CLAUDE.md`.
 
-- [ ] `[remote]` Design session: settle the open questions and record them in
-  `DECISIONS.md`.
+- [x] `[remote]` Design session: omega drive and the other 2026-11-13 decisions, recorded
+  in `DECISIONS.md`.
+- [x] `[claude]` Belt width: 6 mm (C6) replaces the 9 mm in `gantry_params.scad`.
+- [x] `[claude]` Mechanical design against the as-built carriage: motor mount, belt anchors
+  (they are the tensioners), belt-channel test piece, and a battery and electronics tray.
+  The built carriage is unchanged.
+- [x] `[claude]` Install Graphviz, which WireViz needs.
+- [x] `[claude]` System design: block diagram, controller and driver, power options, power
+  budget, BOM (`docs/SYSTEM_DESIGN.md`).
+- [x] `[claude]` Wiring diagram generated from `connections.json` (`tools/build_wiring.py`).
+- [x] `[claude]` Checks: drive force and belt tension, belt length and sag, power budget,
+  clashes (`tools/check_drive.py`, `check_power.py`, `check_clashes.py`).
+- [x] `[claude]` Mockups page: renders of each printable part and the carriage on the beam,
+  layout, block diagram, wiring.
+- [ ] `[remote]` `blocks: shopping list, printing` Review the mockups page and the system
+  design. Decide power (battery or trailing cable) and approve the controller.
+- [ ] `[home]` `blocks: printing the motor mount and anchors` Measuring trip, about 15 min,
+  calipers and a meter: pulley, idlers, wheel rim diameter, motor shaft and coil pairs, M3
+  screws, PSU labels (C9). List in `OPEN_QUESTIONS.md`.
+- [ ] `[claude]` `blocked by: measuring trip` Replace the GUESS values, rerun the checks and
+  renders.
+- [ ] `[remote]` `blocks: printing the anchors` Approve printing the belt-channel test piece.
 - [ ] `[remote]` Shopping list with costs, approved by John, then one order.
-- [ ] `[claude]` Design the motor mount, idler and tensioner, belt end clamps, and electronics
-  mount against the as-built data.
-- [ ] `[claude]` Belt width: the belt on hand is 6 mm (C6, 2026-11-12), and the model assumed
-  9 mm (`belt_anchor`, `motor_mount`). Change it to 6 mm now that Phase 2 design is open.
-- [ ] `[claude]` Install Graphviz, which WireViz needs.
-- [ ] `[claude]` Wiring diagram generated from `connections.json`.
-- [ ] `[claude]` Checks: belt length, tensioner range, power budget, clashes.
 - [ ] `[claude]` Firmware: jog commands, speed and travel limits, heartbeat timeout, e-stop.
   Tested against the one-axis Python model before any hardware.
 - [ ] `[home]` Bench test on the desk first (motor, driver, and controller, no belt), with a

@@ -66,9 +66,10 @@ def main():
     dupes = {x for x in ids if ids.count(x) > 1}
     if dupes:
         sys.exit(f"Tasks with the same opening words, so the same id: {sorted(dupes)}")
-    a = QUESTIONS.index("## Needs a decision (design session, Phase 2)")
-    b = QUESTIONS.index("## Needs a decision (later)")
-    decisions = [clean(m) for m in re.findall(r"^- \*\*(.+?)\.\*\*", QUESTIONS[a:b], re.M)]
+    # The Phase 2 decision section, up to the next heading.
+    a = re.search(r"^## Needs a decision \((?:design session, )?Phase 2.*$", QUESTIONS, re.M).start()
+    b = QUESTIONS.index("\n## ", a + 1)
+    decisions = [clean(m).removesuffix(".") for m in re.findall(r"^- \*\*(.+?[.?])\*\*", QUESTIONS[a:b], re.M)]
     commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"],
                             capture_output=True, text=True, check=True).stdout.strip()
     OUT.parent.mkdir(exist_ok=True)
