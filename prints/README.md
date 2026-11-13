@@ -8,7 +8,7 @@ the current source.
 
 | Folder | Part | Status | Source | Filament | Notes |
 |---|---|---|---|---|---|
-| `2026-10-28-walls` | 2x side walls (`petg_side_plate`) | **In use, modified** | Printed version not in git; the mesh is in this folder | PETG, color not recorded | Printed with 5.6 mm M5 holes, then reamed to 6.4 mm. **Does not match the current source**, which has 6.7 mm holes as modeled. |
+| `2026-10-28-walls` | 2x side walls (`petg_side_plate`) | **In use** | Printed version not in git; the mesh is in this folder | PETG, color not recorded | Printed with 5.6 mm M5 holes, per the source comment. Not drilled or reamed (John, field check 2026-11-12). **Does not match the current source**, which has 6.7 mm holes as modeled. |
 | `2026-10-28-deck-m5-cancelled` | Deck (`carriage_deck`) | Cancelled | Not recoverable from git; the mesh is in this folder | PETG, color not recorded | Had M5 holes. Cancelled and reprinted for M6. |
 | `2026-10-29-deck-m6` | Deck (`carriage_deck`) | **In use** | `3d-printing` commit `a54ba7e`, `petg_carriage.scad` | PETG, color not recorded | Same triangles as the current source (compared 2026-11-06). |
 

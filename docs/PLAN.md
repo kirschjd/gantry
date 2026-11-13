@@ -55,10 +55,12 @@ at home. Defined in `~/.claude/CLAUDE.md`.
   Measure tab on the Phase 1 page)
 - [ ] `[remote]` `blocks: Phase 2 design` Send the fastener parts list. A photo at home,
   or an order confirmation from anywhere. Claude starts `~/Projects/inventory` with it.
-- [ ] `[home]` `blocks: as-built record, assembly render, Phase 2 design` Do the measuring
-  session, about 20 minutes. Carriage (does it work, what changed), beam and basement
-  (travel, obstacles, slope, power, Wi-Fi), and parts on hand (old printer, motor,
-  belts, supplies). Photos are fine; Claude transcribes them.
+- [x] `[home]` Do the measuring session. Done 2026-11-12: checklist answers and 20 photos
+  in `docs/field/2026-11-12/` (results below). C9 was not answered.
+- [ ] `[remote]` `blocks: Phase 2 design` Confirm the field-check flags listed below
+  (units, pulleys, M6 vs. imperial hardware).
+- [ ] `[home]` `blocks: Phase 2 power decision` Photo of the power supply labels (sheet
+  item C9). Batch it with the next basement trip.
 - [x] `[claude]` Inventory every top-level variable in the existing SCAD files and
   classify each as an independent input, a derived value, or a local helper.
   (`tools/scad_inventory.py`, `review/phase1/`)
@@ -67,17 +69,58 @@ at home. Defined in `~/.claude/CLAUDE.md`.
   the SCAD files `include` it. Migrate one file at a time.
 - [x] `[claude]` Equivalence check against the golden STLs: same bounding box and volume
   within 0.01 mm and 0.1%, and every vertex within 0.01 mm. (`tools/check_equivalence.py`)
-- [ ] `[claude]` `blocked by: measuring session` Record the existing carriage as-built in
-  `assembly.json`, including any differences between the SCAD design and what was
-  printed. The walls' reamed holes are in. The rest waits for the measurements.
-- [ ] `[claude]` `blocked by: measuring session` Look up the motor specs from the labels.
-- [ ] `[claude]` `blocked by: measuring session` First assembly render: the existing
-  carriage on the beam.
+- [ ] `[claude]` Record the existing carriage as-built in `assembly.json`, including any
+  differences between the SCAD design and what was printed. Nothing was drilled or
+  reamed (A3), and nothing else was changed to make it fit (A4), so the walls carry no
+  field change. The old "walls reamed to 6.4 mm" entry was wrong and is removed.
+- [ ] `[claude]` Look up the motor specs from the labels (42HD2037-04, 42HD4027-02).
+- [ ] `[claude]` First assembly render: the existing carriage on the beam.
 - [ ] `[remote]` `blocked by: assembly render` Sign off Phase 1. Look at the render and
   agree it matches the real carriage.
 
 Exit: John looks at the render and agrees it matches the real carriage. No dimension
 by dimension check.
+
+### Field check results, 2026-11-12
+
+John's answers as entered on the Measure checklist. Source:
+`docs/field/2026-11-12/handoff.md` and `photos/`.
+
+| Item | Answer |
+|---|---|
+| A2 Rolls the full length | "It roll without issue" |
+| A3 Holes reamed | "I was wrong, I didn't have to drill anything" |
+| A4 Anything else changed | No |
+| A5 M12 nut fits the stud | "Yes, with some slop" |
+| B1 Usable travel | 285 (no units given) |
+| B2 Floor to flange bottom | 183 (no units given) |
+| B3 Beam slope | No slope |
+| B5 Obstructions on the track | None |
+| B6 Nearest outlet | 40 cm |
+| B7 Wi-Fi | Strong, right next to the booster |
+| C3 Printer model | "ZNP Robin V1" |
+| C6 Belt width | 6 mm |
+| C7 Belt length on hand | 15 ft |
+| C8 Pulleys and idlers | Photos 01, 04 |
+| C9 Power supply labels | Not answered |
+| C10 Controllers on hand | Arduino Uno and several Nanos; no ESP32 yet (can get) |
+
+From the photos: steppers labeled 42HD2037-04 (photo 07) and 42HD4027-02 (photos 11,
+12); fastener kits labeled #6/#8/#10 and 8-32 (photos 13, 14); an HIA4V1.4 HV boost board
+with a 3300 uF 25 V cap (photos 03, 05, 06); printer board photos show a ZNP Robin TFT35
+V1 (photos 09, 10).
+
+**Open questions from the flags (not confirmed by John):**
+
+- B1 and B2 units. cm is assumed (about 2850 mm and 1830 mm).
+- Pulleys look like GT2 20T with bearing idlers. Tooth count and bore are unconfirmed.
+- The fastener kits look imperial; the design uses M6. Buy M6 or adapt the holes?
+- 15 ft (about 4.6 m) of belt would cover an omega drive on about 3 m of travel, but
+  not a fixed-motor loop (about 6 m). Affects the motor placement decision.
+- The HV boost board is probably for the electrostatic sleeve, not the gantry.
+- The printed walls reportedly have 5.6 mm holes (source comment), the source models
+  6.7 mm, and no holes were drilled. With the reaming entry removed, renders show 6.7 mm.
+  Whether the wall holes need their own as-built entry is unconfirmed.
 
 ---
 
@@ -92,6 +135,9 @@ the design doesn't assume hardware that will change. Decisions needed first: see
 - [ ] `[remote]` Shopping list with costs, approved by John, then one order.
 - [ ] `[claude]` Design the motor mount, idler and tensioner, belt end clamps, and electronics
   mount against the as-built data.
+- [ ] `[claude]` Belt width: the belt on hand is 6 mm (C6, 2026-11-12), but the model assumes
+  9 mm (`belt_anchor`, `motor_mount`, the carriage belt clamp). Update the belt-width
+  params at the Phase 2 design. SCAD and JSON are unchanged until then.
 - [ ] `[claude]` Install Graphviz, which WireViz needs.
 - [ ] `[claude]` Wiring diagram generated from `connections.json`.
 - [ ] `[claude]` Checks: belt length, tensioner range, power budget, clashes.

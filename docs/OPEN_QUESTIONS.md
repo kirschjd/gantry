@@ -17,8 +17,10 @@ When one is answered, move it to DECISIONS.md and delete it here.
 - **Fasteners on hand.** John recently bought a set and will send the parts list. Phase 2
   design waits on this.
 - **Wheel stud size.** Assumed M12. Sheet item A5.
-- **Which wall holes were reamed.** Sheet item A3. The as-built record assumes all
-  of them.
+- **Field check follow-ups (2026-11-12).** John answered most of the items above on
+  the Measure checklist (A3: nothing was reamed). Answers and the open flags (B1/B2
+  units, pulley teeth and bore, imperial vs. M6 hardware, belt length vs. motor
+  placement, C9 power supply labels) are in `docs/PLAN.md` under "Field check results".
 - **Graphviz.** WireViz needs it to draw diagrams, and it isn't installed. Homebrew
   is at `/opt/homebrew`, so install it before Phase 2 wiring work.
 

@@ -44,21 +44,7 @@
           "hex_depth": { "value": 2, "source": "design" }
         }
       },
-      "as_built": [
-        {
-          "date": "2026-10-28",
-          "change": "Reamed the M6 holes from the printed 5.6 mm to 6.4 mm.",
-          "reason": "The walls were printed with M5 holes, but the fasteners are M6.",
-          "disposition": "permanent",
-          "overrides": {
-            "wall_hole_d": {
-              "value": 6.4,
-              "source": "measured",
-              "note": "From the source comment. Sheet item A3 confirms whether the upper row was reamed too."
-            }
-          }
-        }
-      ]
+      "as_built": []
     },
     "deck": {
       "scad": "petg_carriage.scad:deck",

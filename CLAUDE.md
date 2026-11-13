@@ -156,6 +156,24 @@ or `design` (an agreed choice).
 - Parts not migrated yet (`motor_mount`, `belt_anchor`, `side_plate`, and the belt and
   motor block in `gantry_params`) keep their numbers in SCAD until the Phase 2 design.
 
+## Field check, 2026-11-12
+
+John did the Phase 1 measuring session. Answers and 20 photos are in
+`docs/field/2026-11-12/`; the summary table is in `docs/PLAN.md`. Facts to remember:
+
+- The carriage rolls the full beam without issue. Nothing was drilled or reamed, and
+  nothing else was changed to make it fit. (An earlier note said the walls were reamed
+  to 6.4 mm. It was wrong and is removed.)
+- Belt on hand: 6 mm wide, 15 ft long. The model still assumes 9 mm; don't change it
+  until the Phase 2 design.
+- Steppers 42HD2037-04 and 42HD4027-02. Uno and Nanos on hand, no ESP32. Printer board
+  "ZNP Robin V1". Wi-Fi strong at the beam; nearest outlet 40 cm. No beam slope, no
+  obstructions. An M12 nut fits the stud, with some slop.
+
+Open questions, not facts: B1/B2 units (285 and 183, cm assumed), pulley teeth and
+bore, imperial fastener kits vs. M6 design, whether 15 ft of belt rules out a fixed
+motor, and the C9 power supply labels (not answered).
+
 ## Progress tracker
 
 John follows progress on a phone page, Gantry Tracker. `docs/PLAN.md` stays the source of
