@@ -132,7 +132,7 @@ The motor rides on the carriage, so power has to reach a moving body. Two ways:
 | Carriage mass | +0.43 kg | Cable drag only |
 | Headroom | Tray bottom 1753 mm above the floor | Same, plus loops hanging about 100-150 mm below the beam |
 | Arm later (SO-101) | Needs a much bigger pack | Scales with a bigger supply |
-| Cost (to buy) | $65-90 (pack, charger, XT60) | $10-40 (cable, wire kit; PSU free if the printer's fits) |
+| Cost (to buy) | $65-90 (pack, charger, XT60) | $25-45 (cable, wire kit, XT60; PSU free if the printer's fits) |
 | Risk | Li-ion overhead; BMS protects | Snagging a loop; strain relief needed |
 
 **Recommendation: B, the trailing cable.** Charging every few days is recurring physical

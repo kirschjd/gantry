@@ -164,15 +164,25 @@ John did the Phase 1 measuring session. Answers and 20 photos are in
 - The carriage rolls the full beam without issue. Nothing was drilled or reamed, and
   nothing else was changed to make it fit. (An earlier note said the walls were reamed
   to 6.4 mm. It was wrong and is removed.)
-- Belt on hand: 6 mm wide, 15 ft long. The model still assumes 9 mm; don't change it
-  until the Phase 2 design.
+- Belt on hand: 6 mm wide, 15 ft long. The model uses 6 mm since the Phase 2 design
+  (2026-11-13).
 - Steppers 42HD2037-04 and 42HD4027-02. Uno and Nanos on hand, no ESP32. Printer board
   "ZNP Robin V1". Wi-Fi strong at the beam; nearest outlet 40 cm. No beam slope, no
   obstructions. An M12 nut fits the stud, with some slop.
 
-Open questions, not facts: B1/B2 units (285 and 183, cm assumed), pulley teeth and
-bore, imperial fastener kits vs. M6 design, whether 15 ft of belt rules out a fixed
-motor, and the C9 power supply labels (not answered).
+Settled 2026-11-13 (`docs/DECISIONS.md`): B1/B2 are cm, omega drive, design to the
+imperial kits on hand. Still open: pulley teeth and bore, idler bore and height, and the
+C9 power supply labels (photos coming).
+
+## Phase 2 design
+
+`docs/SYSTEM_DESIGN.md` is the system design. Mockups page:
+https://claude.ai/artifact/W6pvStxDEaWzoXwf8h4PD7. To rebuild it, run
+`tools/render_phase2.sh`, `tools/check_drive.py`, `tools/check_power.py`,
+`tools/build_wiring.py`, then `tools/build_phase2_page.py`, and publish
+`build/phase2_page.html` to that URL. `tools/check_clashes.py` checks the new parts
+against the carriage (about 3 minutes). GUESS values in `scad/gantry_params.scad` must be
+measured before their part is printed.
 
 ## Progress tracker
 
