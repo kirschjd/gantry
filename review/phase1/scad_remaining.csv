@@ -1,21 +1,21 @@
 file,name,class,scope,home,source,note
 gantry_params,inch,helper,stay,,,Unit conversion. Duplicated in s8_beam.
 gantry_params,plate_t,input,later,assembly.aluminum_plate.t,design,Aluminum plate only. Not used by the printed walls.
-gantry_params,belt_w,input,later,parts.belt.width,design,Assumes 9 mm. The belt on hand is probably 6 mm.
+gantry_params,belt_w,input,later,parts.belt.width,measured,"6 mm, sheet C6 (2026-11-12)."
 gantry_params,belt_thick,input,later,parts.belt.thickness,nominal,
-gantry_params,belt_pair,input,later,parts.belt.meshed_thickness,nominal,
+gantry_params,belt_pair,derived,later,parts.belt.meshed_thickness,,"Meshed pair plus 0.3. Was 2.9, which didn't lock. Test piece first."
 gantry_params,belt_x,input,later,assembly.drive.belt_x,design,Omega drive geometry.
 gantry_params,belt_h,input,later,assembly.drive.belt_h,design,Omega drive geometry.
 gantry_params,idler_spacing,input,later,assembly.drive.idler_spacing,design,Omega drive geometry.
 gantry_params,deflection,input,later,assembly.drive.deflection,design,Omega drive geometry.
-gantry_params,pulley_pitch_d,input,later,parts.pulley.pitch_d,nominal,Assumes 20T GT2.
-gantry_params,idler_barrel_d,input,later,parts.idler.barrel_d,nominal,
-gantry_params,idler_flange_d,input,later,parts.idler.flange_d,nominal,
-gantry_params,idler_h,input,later,parts.idler.height,nominal,Sized for a 9 mm belt.
+gantry_params,pulley_pitch_d,derived,later,parts.pulley.pitch_d,,From pulley_teeth.
+gantry_params,idler_barrel_d,input,later,parts.idler.barrel_d,nominal,GUESS: unmeasured.
+gantry_params,idler_flange_d,input,later,parts.idler.flange_d,nominal,GUESS: unmeasured.
+gantry_params,idler_h,input,later,parts.idler.height,nominal,GUESS: overall height for a 6 mm belt.
 gantry_params,nema_body,input,later,parts.motor.body,nominal,
 gantry_params,nema_holes,input,later,parts.motor.hole_square,nominal,
 gantry_params,nema_pilot,input,later,parts.motor.pilot_clearance,design,
-gantry_params,nema_len,input,later,parts.motor.length,nominal,Replace with the label on your motor.
+gantry_params,nema_len,input,later,parts.motor.length,nominal,"42HD4027-02: 40 mm body, seller listings."
 gantry_params,pulley_x,derived,later,,,Omega drive geometry.
 gantry_params,idler_x,derived,later,,,Omega drive geometry.
 s8_beam,fillet_segs,helper,stay,,,Mesh smoothness.
@@ -51,12 +51,68 @@ belt_anchor,clr,input,later,assembly.belt_anchor.clearance,design,Never printed.
 belt_anchor,tip_clr,input,later,assembly.belt_anchor.tip_clearance,design,Never printed. May be redesigned.
 belt_anchor,body_len,input,later,assembly.belt_anchor.body_len,design,Never printed. May be redesigned.
 belt_anchor,chan_len,input,later,assembly.belt_anchor.channel_len,design,Never printed. May be redesigned.
-belt_anchor,screw_hole,input,later,assembly.belt_anchor.screw_hole,design,Still M5.
-belt_anchor,nut_af,input,later,parts.nut_m5.af_slot,design,Same name means M6 in petg_carriage.
-belt_anchor,nut_h,input,later,parts.nut_m5.h_slot,design,Same name means M6 in petg_carriage.
-belt_anchor,pin_hole,input,later,assembly.belt_anchor.pin_hole,design,
+belt_anchor,screw_hole,input,later,assembly.belt_anchor.screw_hole,design,8-32 clearance.
+belt_anchor,nut_af,input,later,parts.nut_8_32.af_slot,design,8-32 captive nut. Same name means M6 in petg_carriage.
+belt_anchor,nut_h,input,later,parts.nut_8_32.h_slot,design,8-32 captive nut. Same name means M6 in petg_carriage.
+belt_anchor,pin_hole,input,later,assembly.belt_anchor.pin_hole,design,8-32 retention pin.
 belt_anchor,top_out,derived,later,,,
 belt_anchor,boss_top,derived,later,,,
 belt_anchor,boss_in,derived,later,,,
 belt_anchor,boss_bot,derived,later,,,
 belt_anchor,demo,helper,stay,,,Demo switch.
+gantry_params,belt_tooth_h,input,later,parts.belt.tooth_h,nominal,GT2 tooth height.
+gantry_params,pulley_teeth,input,later,parts.pulley.teeth,nominal,"GUESS: unmeasured, from photos or typical catalog values."
+gantry_params,pulley_bore,input,later,parts.pulley.bore,nominal,"GUESS: unmeasured, from photos or typical catalog values."
+gantry_params,pulley_len,input,later,parts.pulley.length,nominal,"GUESS: unmeasured, from photos or typical catalog values."
+gantry_params,pulley_band,input,later,parts.pulley.band,nominal,"GUESS: unmeasured, from photos or typical catalog values."
+gantry_params,pulley_hub_len,input,later,parts.pulley.hub_len,nominal,"GUESS: unmeasured, from photos or typical catalog values."
+gantry_params,pulley_flange_d,input,later,parts.pulley.flange_d,nominal,"GUESS: unmeasured, from photos or typical catalog values."
+gantry_params,idler_bore,input,later,parts.idler.bore,nominal,"GUESS: unmeasured, from photos or typical catalog values."
+gantry_params,nema_shaft,input,later,parts.motor.shaft_len,nominal,"GUESS: unmeasured, from photos or typical catalog values."
+gantry_params,no6_d,input,later,parts.fasteners.no6_d,nominal,#6 kit size (Fgruh kits on hand).
+gantry_params,no6_nut_af,input,later,parts.fasteners.no6_nut_af,nominal,#6 kit size (Fgruh kits on hand).
+gantry_params,no6_nut_h,input,later,parts.fasteners.no6_nut_h,nominal,#6 kit size (Fgruh kits on hand).
+gantry_params,no8_d,input,later,parts.fasteners.no8_d,nominal,#8 kit size (Fgruh kits on hand).
+gantry_params,no8_nut_af,input,later,parts.fasteners.no8_nut_af,nominal,#8 kit size (Fgruh kits on hand).
+gantry_params,no8_nut_h,input,later,parts.fasteners.no8_nut_h,nominal,#8 kit size (Fgruh kits on hand).
+gantry_params,no10_d,input,later,parts.fasteners.no10_d,nominal,#10 kit size (Fgruh kits on hand).
+gantry_params,no10_nut_af,input,later,parts.fasteners.no10_nut_af,nominal,#10 kit size (Fgruh kits on hand).
+gantry_params,no10_nut_h,input,later,parts.fasteners.no10_nut_h,nominal,#10 kit size (Fgruh kits on hand).
+gantry_params,close_fit,input,later,assembly.fit.close_fit,design,Bolt-hole clearance over major diameter.
+motor_mount,pulley_bot,derived,later,,,"Phase 2 rework, 2026-11-13."
+motor_mount,pulley_top,derived,later,,,"Phase 2 rework, 2026-11-13."
+motor_mount,idler_bot,derived,later,,,"Phase 2 rework, 2026-11-13."
+motor_mount,idler_top,derived,later,,,"Phase 2 rework, 2026-11-13."
+motor_mount,idler_post_d,derived,later,,,"Phase 2 rework, 2026-11-13."
+motor_mount,idler_post_hole,derived,later,,,"Phase 2 rework, 2026-11-13."
+motor_mount,idler_boss_d,derived,later,,,"Phase 2 rework, 2026-11-13."
+motor_mount,ear_hole,derived,later,,,"Phase 2 rework, 2026-11-13."
+motor_mount,rim_clear,derived,later,,,"Phase 2 rework, 2026-11-13."
+motor_mount,ear_web,derived,later,,,"Phase 2 rework, 2026-11-13."
+motor_mount,motor_face,derived,later,,,"Phase 2 rework, 2026-11-13."
+carriage_tray,$fa,helper,stay,,,Mesh smoothness.
+carriage_tray,$fs,helper,stay,,,Mesh smoothness.
+carriage_tray,tray_w,input,later,assembly.tray.tray_w,design,New in Phase 2. Never printed.
+carriage_tray,tray_l,input,later,assembly.tray.tray_l,design,New in Phase 2. Never printed.
+carriage_tray,tray_h,input,later,assembly.tray.tray_h,design,New in Phase 2. Never printed.
+carriage_tray,tray_floor,input,later,assembly.tray.tray_floor,design,New in Phase 2. Never printed.
+carriage_tray,tray_side,input,later,assembly.tray.tray_side,design,New in Phase 2. Never printed.
+carriage_tray,tray_lip,input,later,assembly.tray.tray_lip,design,New in Phase 2. Never printed.
+carriage_tray,post_w,input,later,assembly.tray.post_w,design,New in Phase 2. Never printed.
+carriage_tray,post_solid,input,later,assembly.tray.post_solid,design,New in Phase 2. Never printed.
+carriage_tray,cbore_d,input,later,assembly.tray.cbore_d,design,New in Phase 2. Never printed.
+carriage_tray,estop_d,input,later,assembly.tray.estop_d,design,New in Phase 2. Never printed.
+carriage_tray,slot_w,input,later,assembly.tray.slot_w,design,New in Phase 2. Never printed.
+carriage_tray,slot_l,input,later,assembly.tray.slot_l,design,New in Phase 2. Never printed.
+carriage_tray,post_x,input,later,assembly.tray.post_x,design,Matches deck hang_x extremes.
+carriage_tray,post_z,input,later,assembly.tray.post_z,design,Matches deck hang_z.
+carriage_tray,tray_top,derived,later,,,
+carriage_tray,tray_bot,derived,later,,,
+carriage_tray,demo_tray,helper,stay,,,Demo switch.
+phase2_views,$fa,helper,stay,,,Mesh smoothness.
+phase2_views,$fs,helper,stay,,,Mesh smoothness.
+phase2_views,view,helper,stay,,,View selector.
+phase2_views,show_len,helper,stay,,,Mockup beam length.
+belt_anchor,boss_over,input,later,assembly.belt_anchor.boss_over,design,"Boss above the belt top, holds the 8-32 pin."
+belt_anchor,clamp_reach,derived,later,,,
+belt_anchor,pin_grip,derived,later,,,

@@ -25,21 +25,46 @@ inch = 25.4;
 plate_t = 0.25 * inch;   // 6.35, 1/4" 6061 flat bar
 
 // ---- Belt & omega drive -------------------------------------
-belt_w        = 9;      // GT2 belt width
-belt_thick    = 1.4;    // belt body thickness
-belt_pair     = 2.9;    // doubled, teeth meshed (anchor channel)
+// Hardware on hand (field check 2026-11-12, photos 01 and 04): 6 mm GT2 belt,
+// 15 ft; two 20T pulleys; bearing idlers. GUESS = read from photos or typical
+// catalog values, not measured. Confirm before printing.
+belt_w        = 6;      // GT2 belt width, measured (sheet C6)
+belt_thick    = 1.4;    // belt body thickness, tooth tip to back (GT2 1.38)
+belt_tooth_h  = 0.75;   // GT2 tooth height
+// Doubled, teeth meshed: two backs plus one tooth height, plus print clearance.
+// The 9 mm design used 2.9, which is two belts stacked tip to tip: loose enough
+// for the teeth to unmesh (0.85 mm slack > 0.75 mm tooth), so it doesn't lock.
+belt_pair     = 2 * (belt_thick - belt_tooth_h) + belt_tooth_h + 0.3;  // 2.35
 belt_x        = 21;     // belt plane, distance from web centerline
 belt_h        = 35;     // belt centerline height above flange bottom
 idler_spacing = 50;     // omega idler center-to-center, along beam
 deflection    = 13;     // belt far-side deflection around the pulley
-pulley_pitch_d = 12.73; // 20T GT2
-idler_barrel_d = 12;    // smooth flanged GT2 idler, 5 mm bore
-idler_flange_d = 18;
-idler_h        = 11;    // barrel height for 9 mm belt
+pulley_teeth  = 20;     // GUESS: looks like 20T in the photos
+pulley_pitch_d = pulley_teeth * 2 / PI;  // 12.73 for 20T GT2
+pulley_bore   = 5;      // GUESS: fits a 5 mm NEMA17 shaft
+pulley_len    = 16;     // GUESS: overall length, typical 20T for 6 mm belt
+pulley_band   = 7;      // GUESS: toothed width between flanges
+pulley_hub_len = 7;     // GUESS: hub with the set screws, on the motor side
+pulley_flange_d = 16;   // GUESS
+idler_bore     = 5;     // GUESS: bearing idler; 3 mm idlers are also common
+idler_barrel_d = 12;    // GUESS: belt-contact diameter
+idler_flange_d = 18;    // GUESS
+idler_h        = 9;     // GUESS: overall height including flanges, 6 mm belt
 nema_body     = 42.3;   // NEMA17
 nema_holes    = 31;     // bolt square, M3
 nema_pilot    = 26;     // platform clearance for boss + pulley top
-nema_len      = 40;
+nema_len      = 40;     // 42HD4027-02: 40 mm body (datasheet listings say 39.5-40)
+nema_shaft    = 24;     // GUESS: shaft length past the face, typical
+
+// ---- Imperial fasteners on hand -----------------------------
+// Fgruh kits (photos 13, 14): #6-32, #8-32, #10-24 pan head, nuts, washers.
+// Major diameter, hex nut across flats, nut thickness. Holes add a close-fit
+// clearance plus hole_comp (printed holes shrink).
+no6_d  = 3.51;  no6_nut_af  = 7.94;  no6_nut_h  = 2.78;   // 5/16 AF, 7/64
+no8_d  = 4.17;  no8_nut_af  = 8.73;  no8_nut_h  = 3.18;   // 11/32 AF, 1/8
+no10_d = 4.83;  no10_nut_af = 9.53;  no10_nut_h = 3.18;   // 3/8 AF, 1/8
+close_fit = 0.3;        // added to the major diameter for a bolt hole
+function bolt_hole(d) = d + close_fit + hole_comp;
 
 // omega geometry: pulley on the tooth (+X) side, idlers on the back
 pulley_x = belt_x + deflection - pulley_pitch_d/2;   // ~27.6
