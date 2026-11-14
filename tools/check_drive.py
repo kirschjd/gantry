@@ -30,7 +30,7 @@ OTHER_MASS = {
     "10 M6 bolts + nuts, 5 #10 + 3 8-32 kit screws": (0.12, "nominal"),
     "42HD4027-02 motor": (0.28, "GUESS, typical 40 mm NEMA17"),
     "pulley, 2 idlers": (0.03, "GUESS"),
-    "M18 XC5.0 pack + dock adapter": (0.78, "Milwaukee listing 1.6 lb + dock 50 g (listing)"),
+    "M18 XC3.0 pack, dock adapter, disconnect board": (0.78, "Milwaukee listing 1.54 lb + dock 50 g + board 30 g (GUESS)"),
     "ESP32, TMC2209, buck, fuse, terminals, wire": (0.20, "GUESS"),
     "22 mm e-stop": (0.08, "GUESS"),
 }

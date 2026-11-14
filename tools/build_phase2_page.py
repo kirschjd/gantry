@@ -89,7 +89,7 @@ LAYOUT_SVG = """
 <line x1="880" y1="70" x2="880" y2="268" class="dim"/>
 <text x="872" y="200" class="num" text-anchor="end">1830 mm to flange (B2)</text>
 <line x1="540" y1="112" x2="540" y2="268" class="dim2"/>
-<text x="548" y="200" class="num">1692 mm under the tray</text>
+<text x="548" y="200" class="num">1697 mm under the tray</text>
 <line x1="40" y1="20" x2="40" y2="268" class="pole"/>
 <text x="46" y="34" class="lab">pole end</text>
 <rect x="48" y="210" width="30" height="20" class="outlet"/>
@@ -100,7 +100,7 @@ LAYOUT_SVG = """
 BLOCK_MERMAID = """
 flowchart LR
   mini["Mac Mini"] -- "Wi-Fi, HTTP + JSON" --> esp["ESP32 DevKitC"]
-  pack["M18 pack, 15-20.5 V"] --> dock["Dock: switch, 30 A fuse"] --> fuse["Fuse 3 A"] --> bus["Terminal block"]
+  pack["M18 XC3.0, 15-20.5 V"] --> dock["Dock: switch, 30 A fuse"] --> fuse["Fuse 3 A"] --> lvd["Disconnect: off 14.0 V"] --> bus["Terminal block"]
   bus --> buck["Buck, 5 V"] --> esp
   bus --> estop["E-stop NC"] --> drv["TMC2209"]
   bus --> vdiv["Divider 100k/10k"] -- "GPIO34" --> esp
@@ -130,15 +130,15 @@ PARTS = [
       "The right slot takes a meshed belt pair by hand and won't let it pull apart sideways.",
       "About 10 minutes of printing. Sets the anchor's channel."], []),
     ("part_tray", "Carriage tray (M18)", "Redesigned for M18 · not printed",
-     ["Hanger box, 240 x 120 mm, 106 mm inside. No posts, so the pack fits.",
+     ["Hanger box, 240 x 120 mm, 101 mm inside, sized for John's M18 XC3.0 packs. No posts.",
       "Top plate bolts under the deck's hang grid (x ±40, z ±60): 4x 8-32 x 1/2\", heads flush, driven through the floor holes before loading.",
       "-Z end open: the pack slides onto its dock and its latch faces you. +Z bay holds the boards, with windows in both side walls.",
       "E-stop in the +Z end wall. Prints on its side, so no large bridges.",
-      "Bottom sits 1692 mm above the floor (was 1753 with the small tray)."],
-     ["dock 80 x 70 x 25 mm (listing)", "XC5.0 117 x 79 x 76 mm (listing)"]),
+      "Bottom sits 1697 mm above the floor (1692 accepted)."],
+     ["dock 80 x 70 x 25 mm (listing)", "disconnect board 30 x 48 x 15 mm"]),
     ("part_tray_full", "Tray with contents", "Envelopes",
-     ["Red: M18 XC5.0 on its dock (grey). HD packs don't fit.",
-      "Blue: ESP32. Purple: TMC2209 on a carrier. Yellow: buck. Orange: 3 A fuse. Slate: terminals. Green: voltage divider."], []),
+     ["Red: M18 XC3.0 (114 x 79 x 71 mm) on its dock (grey). XC5.0 and HD packs don't fit.",
+      "Teal: low-voltage disconnect. Blue: ESP32. Purple: TMC2209 on a carrier. Yellow: buck. Orange: 3 A fuse. Slate: terminals. Green: voltage divider."], []),
 ]
 
 ASM = [("asm_wide", "Carriage on a shortened beam (700 mm), both anchors"),
@@ -245,13 +245,13 @@ a:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
 <header>
 <p class="eyebrow">Gantry · Phase 2 design · proposal</p>
 <h1>Gantry Phase 2 Mockups</h1>
-<p class="sum">Omega drive on the 6 mm belt, M18 battery power, ESP32 + TMC2209, built to the hardware on hand. Nothing is ordered, sliced or printed. The measuring trip is still open.
+<p class="sum">Omega drive on the 6 mm belt, M18 XC3.0 battery power with a low-voltage disconnect, ESP32 + TMC2209, built to the hardware on hand. Nothing is ordered, sliced or printed. The measuring trip is still open.
 Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS marks values from photos, not measured.</p>
 </header>
 
 <section aria-labelledby="dec">
 <h2 id="dec">Still to decide</h2>
-<p class="sum">Decided 2026-11-13: M18 battery with a firmware low-voltage cutoff, ESP32 + TMC2209, headroom accepted, outlet at the pole end.</p>
+<p class="sum">Decided 2026-11-13: M18 XC3.0 battery with a firmware cutoff and a hardware low-voltage disconnect, ESP32 + TMC2209, headroom accepted, outlet at the pole end.</p>
 <ul class="decide">{"".join(f"<li>{x}</li>" for x in decisions)}</ul>
 </section>
 
@@ -288,10 +288,11 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <section aria-labelledby="pow">
 <h2 id="pow">Power: Milwaukee M18</h2>
 <div class="panel"><ul class="plain">
-<li><b>Pack</b> on a bought dock adapter (leads, switch, 30 A fuse), then a 3 A fuse, then the terminal block. Swap: press the latch, slide out, slide in.</li>
+<li><b>Pack</b>: John's M18 XC3.0 on a bought dock adapter (leads, switch, 30 A fuse), then a 3 A fuse, the low-voltage disconnect, and the terminal block. Swap: press the latch, slide out, slide in.</li>
 <li><b>Motor</b> straight from the pack (15-20.5 V) into the TMC2209 (rated to 29 V). <b>Logic</b>: buck to 5 V for the ESP32.</li>
 <li><b>Low-voltage cutoff</b>: 100 k / 10 k divider on GPIO34 reads 1.86 V full and 1.36 V at 15 V. Averaged over 1 s with the motor idle. Below <span class="num">{lvc['stop_motion_V']} V</span>: stop motion, report "battery low". Below <span class="num">{lvc['deep_sleep_V']} V</span>: Wi-Fi off, deep sleep.</li>
-<li><b>After a cutoff</b> the buck and divider still draw about 6 mA. Switch the dock off or swap the pack within about a day. A hardware disconnect (about $10) is an open question above.</li>
+<li><b>Hardware disconnect</b> below that: opens at <span class="num">{lvc['lvd_off_V']} V</span>, reconnects only above <span class="num">{lvc['lvd_on_V']} V</span>, so a rebounding pack stays off and a fresh one turns it back on. Tripped, it draws at most 0.1 mA: weeks before the pack over-discharges. Nothing to remember.</li>
+<li><b>Disconnect spec</b> (part chosen at order time; no listing confirmed yet): MOSFET, not a relay; adjustable to 14 V with a display; at least 3 A; at most 2 mA on and 0.1 mA tripped.</li>
 </ul></div>
 <div class="panel scroll"><table>
 <tr><th>Pack</th><th class="r">Usable to 15 V</th><th class="r">Idle</th><th class="r">Moving</th><th class="r">1 h moving/day</th></tr>
@@ -299,7 +300,7 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 </table></div>
 <div class="panel scroll"><table>
 <tr><th>Load</th><th class="r">Power</th><th class="r">at 18 V</th></tr>
-{"".join(f'<tr><td>{E(k)}</td><td class="r">{v:.1f} W</td><td class="r">{power["supplies"]["M18 XC5.0"]["current_A"][k]:.2f} A</td></tr>' for k, v in st.items())}
+{"".join(f'<tr><td>{E(k)}</td><td class="r">{v:.1f} W</td><td class="r">{power["supplies"]["M18 XC3.0"]["current_A"][k]:.2f} A</td></tr>' for k, v in st.items())}
 </table>
 <p class="sum">Coils at {power['run_A']} A rms moving, {power['hold_A']} A holding; ESP32 with Wi-Fi about 0.6 W (GUESS). No slope (B3), so the motor can be off at rest.</p></div>
 </section>
@@ -335,12 +336,13 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <tr><td>ESP32 DevKitC</td><td class="r">$8-12</td></tr>
 <tr><td>TMC2209 StepStick + carrier</td><td class="r">$15-23</td></tr>
 <tr><td>M18 dock adapter with leads, switch, fuse</td><td class="r">$15-29</td></tr>
+<tr><td>Low-voltage disconnect board (to the spec above)</td><td class="r">$10-25 est.</td></tr>
 <tr><td>LM2596 buck</td><td class="r">$6</td></tr>
 <tr><td>22 mm e-stop, 1NC + 1NO</td><td class="r">$10-18</td></tr>
 <tr><td>Fuse holder, fuses, cap, resistors (divider, UART), terminals, wire, straps</td><td class="r">$17-20</td></tr>
-<tr><td><b>Total</b></td><td class="r"><b>$71-108</b></td></tr>
+<tr><td><b>Total</b></td><td class="r"><b>$81-133</b></td></tr>
 </table>
-<p class="sum">Single-unit listings found 2026-11-13. No item is over $30. On hand: M18 packs and chargers, belt, pulleys, idlers, motor, kit fasteners, Uno and Nanos, the printer board, PETG. Dropped: the 4S pack, its charger, and the trailing-cable parts.</p></div>
+<p class="sum">Single-unit listings found 2026-11-13. No item is over $30. On hand: M18 XC3.0 packs and chargers, belt, pulleys, idlers, motor, kit fasteners, Uno and Nanos, the printer board, PETG. Dropped: the 4S pack, its charger, and the trailing-cable parts.</p></div>
 </section>
 
 <section aria-labelledby="meas">
@@ -357,7 +359,7 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <tr><td>Normal driving within the 6 mm working tension</td><td class="pass">PASS</td></tr>
 <tr><td>Belt on hand long enough</td><td class="pass">PASS</td></tr>
 <tr><td>Fastener fits (anchor screws, pin, idler posts) in SCAD asserts</td><td class="pass">PASS</td></tr>
-<tr><td>M18 XC5.0 lasts 2 days idle</td><td class="pass">PASS</td></tr>
+<tr><td>M18 XC3.0 lasts 2 days idle</td><td class="pass">PASS</td></tr>
 </table></div>
 </section>
 </div>

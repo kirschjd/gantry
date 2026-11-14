@@ -3,8 +3,9 @@
 Status: **design for review, updated 2026-11-13.** Nothing is ordered, sliced or printed.
 Decisions behind it are in `DECISIONS.md` (all 2026-11-13): omega drive, B1/B2 in cm,
 design to hardware on hand, no order before a full system design, mockups before any
-print, M18 battery power with a firmware low-voltage cutoff, ESP32 + TMC2209 approved,
-tray headroom accepted, outlet at the pole end. The measuring trip is still open.
+print, M18 battery power (John's XC3.0 packs) with a firmware low-voltage cutoff and a
+hardware low-voltage disconnect, ESP32 + TMC2209 approved, tray headroom accepted, outlet
+at the pole end. The measuring trip is still open.
 Renders and diagrams are on the Phase 2 mockups page (link in `CLAUDE.md`).
 
 Numbers come from the checks, which regenerate them:
@@ -26,7 +27,7 @@ GUESS marks a value read from a photo, a listing, or a typical catalog value, no
 ```mermaid
 flowchart LR
   mini["Mac Mini"] -- "Wi-Fi, HTTP + JSON" --> esp["ESP32 DevKitC"]
-  pack["M18 pack, 15-20.5 V"] --> dock["Dock adapter: switch, 30 A fuse"] --> fuse["Fuse 3 A"] --> bus["Terminal block V+ / GND"]
+  pack["M18 XC3.0, 15-20.5 V"] --> dock["Dock adapter: switch, 30 A fuse"] --> fuse["Fuse 3 A"] --> lvd["Low-voltage disconnect: off 14.0 V, on 16.5 V"] --> bus["Terminal block V+ / GND"]
   bus --> buck["LM2596 buck, 5 V"] --> esp
   bus --> estop["E-stop NC"] --> drv["TMC2209"]
   bus --> vdiv["Divider 100k/10k"] -- "GPIO34: pack voltage" --> esp
@@ -46,7 +47,7 @@ deck; the motor is on the motor mount in the beam pocket.
 | `motor_mount` | Redesigned, not printed | Pulley and idler heights follow `belt_h` (35). Ears bolt to the walls' upper holes with #10-24 x 3/4". Idler posts #10-24 x 1" (5 mm idler bore, GUESS). Ear raised to clear the deck end walls and cut clear of the wheel rims. Motor screws stay M3. |
 | `belt_anchor` x2 | Redesigned, not printed | 8-32 x 3/4" clamp screws with captive and jam nuts; 8-32 x 1-1/4" retention pin. Channel `belt_pair` 2.35 (was 2.9, which didn't lock). |
 | Belt channel test piece | New | Three slots, 2.15 / 2.35 / 2.55 mm. Print before the anchors. |
-| `carriage_tray` | New, not printed | Hanger box, 240 x 120 mm, 106 mm inside. Top plate bolts under the deck's hang grid (x ±40, z ±60) with 4x 8-32 x 1/2", heads flush, driven through floor access holes. -Z bay: M18 pack on its dock, latch facing the open end. +Z bay: boards, with windows in both side walls. E-stop in the +Z end wall. Bottom 1692 mm above the floor. Prints on its side. |
+| `carriage_tray` | New, not printed | Hanger box, 240 x 120 mm, 101 mm inside. Top plate bolts under the deck's hang grid (x ±40, z ±60) with 4x 8-32 x 1/2", heads flush, driven through floor access holes. -Z bay: M18 XC3.0 on its dock, latch facing the open end. +Z bay: disconnect board and the other boards, with windows in both side walls. E-stop in the +Z end wall. Bottom 1697 mm above the floor. Prints on its side. |
 
 Fastener use vs. the kits on hand (photos 13, 14): #10-24 x 3/4" 3 of 7, x 1" 2 of 5,
 #10 nuts 5 of 12; 8-32 x 1/2" 4 of 25, x 3/4" 4 of 25, x 1-1/4" 2 of 12, #8 nuts 14 of 56.
@@ -58,7 +59,7 @@ swap is: press the latch, slide the pack out, slide a charged one in. No tools, 
 
 | Quantity | Value |
 |---|---|
-| Carriage mass (printed parts from STL volume, others estimated) | 3.01 kg |
+| Carriage mass (printed parts from STL volume, others estimated) | 3.00 kg |
 | Force needed: rolling (Crr 0.02, GUESS) + 0.5 m/s² | 2.1 N |
 | Motor force while moving, 0.8 A run current, 70 % of holding (GUESS) | 23.5 N (11x margin) |
 | Belt tight side, normal driving (15 N pretension + drive) | 17.1 N |
@@ -97,16 +98,26 @@ the Phase 3 limit switch.
 
 ## 4. Power (decided: Milwaukee M18)
 
-- **Pack:** an M18 pack John already owns. 5S Li-ion: about 20.5 V off the charger,
-  18 V nominal, cutoff at 15 V. The tray fits an XC5.0 (117 x 79 x 76 mm, 0.73 kg);
-  CP packs are shorter and fit; HD packs are larger and don't. Charged on John's M18
-  chargers.
+- **Pack:** John's M18 RedLithium XC3.0 packs. 5S2P Li-ion, 3 Ah: about 20.5 V off the
+  charger, 18 V nominal, cutoff at 15 V. 114 x 79 x 71 mm, 0.70 kg (Milwaukee listing).
+  The tray is sized for it; XC5.0 and HD packs are taller and don't fit. Charged on John's
+  M18 chargers.
 - **Dock:** a bought M18 dock adapter with 12 AWG leads, an on/off switch and a 30 A
   fuse (listings about $15-29, about 80 x 70 x 25 mm, 50 g). A printed dock still needs
   metal contacts, so buying is simpler. It sits in a fence on the tray floor; its own screw
   holes fix it once the hole pattern is known. Its switch is the main power switch.
 - **Fuse:** 3 A blade fuse after the dock. The dock's 30 A fuse is too big to protect the
   carriage's 18-22 AWG wiring.
+- **Low-voltage disconnect (hardware, decided):** a board between the 3 A fuse and the
+  terminal block. Everything on the carriage is on its load side, so a trip cuts the buck,
+  ESP32, divider and driver. Opens at 14.0 V (2.8 V per cell); reconnects only above
+  16.5 V, so a pack that rebounds after the trip stays off and a fresh pack turns it back
+  on. Part spec: MOSFET switching (a relay coil would draw tens of mA, more than the
+  electronics), adjustable to 14 V (most boards are fixed for 12 V systems), a display or
+  digital setting so the thresholds can be set without a bench supply, at least 3 A, at
+  most 2 mA while on, and at most 0.1 mA when tripped. Some boards switch the negative
+  side, so the carriage ground is the board's LOAD-. No listing found so far clearly meets
+  all of that; pick the part at order time.
 - **Motor voltage:** the pack straight to the TMC2209 VM (rated 4.75-29 V; the pack peaks
   at about 20.5 V). 100 µF 35 V at VM.
 - **Logic voltage:** LM2596 buck to 5.0 V (input up to 40 V) for the ESP32's 5V pin; its
@@ -119,11 +130,11 @@ the Phase 3 limit switch.
   ESP32 ADC's linear range. Calibrate once against a meter. Rules: average over 1 s and
   judge with the motor idle, since moving sags the voltage. Below 15.0 V refuse and stop
   motion and report "battery low". Below 14.5 V turn Wi-Fi off and deep-sleep.
-- **After a cutoff:** the buck's own draw and the divider (about 6 mA, GUESS) keep draining
-  the pack in deep sleep. From 3.0 V per cell to over-discharge is only a few percent of
-  capacity, which is roughly a day or two at 6 mA. So after a "battery low" report, switch
-  the dock off or swap the pack within a day. See the open question on a hardware
-  disconnect.
+- **Three layers, in order:** firmware stops motion at 15.0 V and deep-sleeps at
+  14.5 V (the buck still draws about 6 mA then). The disconnect opens at 14.0 V and takes
+  the draw down to its own standby, at most 0.1 mA. Below 2.8 V per cell only a percent or
+  two of capacity is left (about 30-60 mAh of 3 Ah), which at 0.1 mA lasts 2-3 weeks. So a
+  forgotten pack is safe for weeks, not hours. Nothing has to be remembered.
 - **Swapping:** latch out, latch in. The outlet is at the pole end (decided), so the
   charger lives there and the carriage can be jogged to that end for swaps.
 
@@ -141,12 +152,13 @@ used; to consider it, measure its phase resistance.
 
 | Pack | Usable to 15 V | Idle (motor off) | Holding | Moving | At 1 h of moving a day |
 |---|---|---|---|---|---|
-| M18 XC5.0 | 76.5 Wh | 108 h | 49 h | 19 h | about 3.8 days |
-| M18 CP3.0 | 45.9 Wh | 65 h | 29 h | 11 h | about 2.3 days |
+| M18 XC3.0 | 45.9 Wh | 62 h | 29 h | 11 h | about 2.2 days |
 
-Logic: ESP32 with Wi-Fi connected, about 0.12 A at 5 V average (GUESS), buck 85 %.
+Logic: ESP32 with Wi-Fi connected, about 0.12 A at 5 V average (GUESS), buck 85 %, plus
+the disconnect board's own draw (2 mA, GUESS).
 Peak current stays under 0.5 A, so a 3 A fuse protects the wiring with margin. A swap every
-3-4 days with an XC5.0 is the cost of battery power. Bigger packs last longer if they fit.
+2 days with an XC3.0 is the cost of battery power; with the motor off at rest and Wi-Fi
+idle it stretches toward 2.5 days.
 
 The trailing cable (Claude's earlier recommendation) is not used. It stays the fallback if
 pack swaps become a chore.
@@ -155,9 +167,9 @@ pack swaps become a chore.
 
 Source of truth: `params/connections.json` (validated by `tools/check_params.py`).
 Diagram: `tools/build_wiring.py` → `build/wiring/wiring.svg` (WireViz; Graphviz installed
-2026-11-13). Power runs pack → dock (switch, 30 A fuse) → 3 A fuse → terminal block. The
-block feeds the buck and the voltage divider, and, through the e-stop's NC contact, the
-driver's VM. Confirm the motor's coil pairs with a meter before connecting; Elegoo motor
+2026-11-13). Power runs pack → dock (switch, 30 A fuse) → 3 A fuse → low-voltage
+disconnect → terminal block. The block feeds the buck and the voltage divider, and,
+through the e-stop's NC contact, the driver's VM. Confirm the motor's coil pairs with a meter before connecting; Elegoo motor
 cables are not always wired in pairs.
 
 ## 6. Bill of materials
@@ -169,7 +181,7 @@ is ordered (decision 2026-11-13).
 
 | Item | Use | Source |
 |---|---|---|
-| Milwaukee M18 packs and chargers | Carriage power | John, 2026-11-13 (which packs: open) |
+| Milwaukee M18 RedLithium XC3.0 packs and chargers | Carriage power | John, 2026-11-13 |
 | 6 mm GT2 belt, 15 ft | Omega belt (3.2 m needed) | C6, C7 |
 | 2x 20T GT2 pulleys, bearing idlers, springs, belt clamps | Pulley, 2 idlers | Photos 01, 04 (sizes GUESS) |
 | 42HD4027-02 stepper (and a 42HD2037-04) | Drive motor | Photos 07, 11, 12 |
@@ -187,13 +199,14 @@ is ordered (decision 2026-11-13).
 | TMC2209 StepStick | 1 | $10-18 (DigiKey $10.31) | Motor driver |
 | StepStick carrier with screw terminals | 1 | about $5 | Mounting and wiring the driver |
 | M18 dock adapter with leads, switch, fuse | 1 | $15-29 | Pack to carriage wiring |
+| Low-voltage disconnect board (spec in section 4) | 1 | $10-25 (estimate; no matching listing confirmed) | Cuts all power at 14.0 V |
 | LM2596 buck module | 1 | $6 | 5 V logic |
 | 22 mm e-stop, 1NC + 1NO | 1 | $10-18 | Hard stop on the carriage |
 | Inline blade fuse holder + 3 A fuses | 1 | $2-5 | Wiring protection |
 | 100 µF 35 V capacitor, 1 k, 100 k, 10 k resistors, 100 nF | 1 each | about $2 | Driver VM, UART, voltage divider |
 | Terminal block, 18/22 AWG wire, Dupont leads | 1 set | about $8 | Wiring (skip if on hand) |
 | Hook-and-loop straps | 1 pack | about $5 | Boards |
-| **Total** | | **about $71-108** | |
+| **Total** | | **about $81-133** | |
 
 No single item is over the $30 flag. The 4S pack, 4S charger, XT60s and the trailing-cable
 parts are dropped.
@@ -205,7 +218,8 @@ See `OPEN_QUESTIONS.md`; the Phase 2 ones are listed there and on the mockups pa
 ## Sources
 
 - 42HD4027 ratings (1.5 A, 3.3 V, 0.4 N·m): [Motorobit 42HD4027-02](https://www.motorobit.com/nema-17-stepper-motor-42hd4027-02), [CRCibernética 42HD4027-01-A](https://www.crcibernetica.com/nema-17-stepper-motor-42hd4027-01-a/), [LK-Tronics 42HD4027-01](https://lk-tronics.com/product/42hd4027-01-39-5mm-1-5a-nema17-stepper-motor/)
-- M18 XC5.0 size and weight: [Milwaukee 48-11-1850R](https://cdn.milwaukeetool.com/products/48-11-1850r), [Fisher Tools XC5.0](https://fishertools.com/product/milwaukee/cordless-tools/batteries-and-chargers/m18-redlithium-xc50-extended-capacity-battery-10-pk.html)
+- M18 XC3.0 size and weight: [Milwaukee 48-11-1828](https://www.milwaukeetool.com/Products/Batteries-and-Chargers/48-11-1828)
+- Low-voltage disconnect boards surveyed (none confirmed to the spec): [Batterymart 12 V LVD](https://www.batterymart.com/p-l15c-12-volt-15-amp-low-voltage-disconnect.html), [Altronix LPD](https://www.bhphotovideo.com/c/product/1234589-REG/altronix_lpd_low_power_disconnect_module.html), [Mr Positive 12 V LVD](https://www.mrpositive.co.nz/12v-battery-low-voltage-disconnect-lvd)
 - M18 dock adapters: [vxb adapter with fuse and switch](https://vxb.com/products/secure-battery-adapter-with-fuse-and-switch-for-18), [JAE dock with fuse and switch](https://jaeautoelectrical.com.au/products/battery-adapter-with-fuse-built-in-switch-for-milwaukee-m18-to-dock-holder-aus)
 - 6 mm GT2 working tension and break strength: [Naylamp GT2 belt sheet](https://naylampmechatronics.com/img/cms/000117/000117%20gt2-belt-B.pdf)
 - Neptune 2 board: [All3DP Neptune comparison](https://all3dp.com/1/elegoo-neptune-3d-printer-comparison/?critical=1)

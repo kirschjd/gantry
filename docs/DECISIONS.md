@@ -184,3 +184,21 @@ on the mockups page.
 **2026-11-13: The outlet is at the pole end of the beam.**
 Nothing on the carriage needs it with battery power; it matters for charging and any
 later fixed equipment.
+
+**2026-11-13: Tray headroom at 1692 mm is fine.**
+John confirmed the M18 tray's height. With the XC3.0 sizing below, the bottom is 1697 mm.
+
+**2026-11-13: Design for John's M18 RedLithium XC3.0 packs.**
+114 x 79 x 71 mm, 0.70 kg, 3 Ah (Milwaukee listing). The tray is 5 mm shorter inside
+than the XC5.0 version (101 mm), so XC5.0 and HD packs no longer fit. Runtime figures are
+for the XC3.0: about 62 h idle, about 2.2 days at 1 h of moving a day.
+
+**2026-11-13: Add a hardware low-voltage disconnect.**
+John doesn't want to rely on remembering to switch the dock off or swap the pack. A
+disconnect board sits between the 3 A fuse and the terminal block, so a trip cuts
+everything on the carriage. It opens at 14.0 V (2.8 V per cell), below the firmware's
+15.0 V stop and 14.5 V sleep, and reconnects only above 16.5 V, so a tired pack that
+rebounds after the trip stays off and a fresh pack turns it back on. Spec for the part: MOSFET switching
+(a relay coil draws tens of mA), adjustable to 14 V, at least 3 A, and at most 0.1 mA when
+tripped, which leaves weeks before the pack over-discharges.
+Reopen: if no board meeting the spec can be found at order time.

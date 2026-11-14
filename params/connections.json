@@ -15,18 +15,18 @@
       "note": "Supply is a Milwaukee M18 pack (15-20.5 V) on a bought dock adapter with leads, its switch and 30 A fuse. The 3 A fuse here protects the carriage wiring."
     },
     {
-      "id": "fuse_bus",
+      "id": "fuse_lvd",
       "kind": "power",
       "from": {
         "item": "fuse",
         "pin": "out"
       },
       "to": {
-        "item": "terminal",
-        "pin": "V+"
+        "item": "lvd",
+        "pin": "BAT+"
       },
       "wire": "18 AWG red",
-      "note": "3 A blade fuse."
+      "note": "3 A blade fuse, then the low-voltage disconnect."
     },
     {
       "id": "supply_neg",
@@ -36,10 +36,38 @@
         "pin": "-"
       },
       "to": {
+        "item": "lvd",
+        "pin": "BAT-"
+      },
+      "wire": "dock lead, black"
+    },
+    {
+      "id": "lvd_load_pos",
+      "kind": "power",
+      "from": {
+        "item": "lvd",
+        "pin": "LOAD+"
+      },
+      "to": {
+        "item": "terminal",
+        "pin": "V+"
+      },
+      "wire": "18 AWG red",
+      "note": "Everything on the carriage is on the load side, so a trip cuts the buck, ESP32, divider and driver. Disconnect at 14.0 V, reconnect at 16.5 V."
+    },
+    {
+      "id": "lvd_load_neg",
+      "kind": "power",
+      "from": {
+        "item": "lvd",
+        "pin": "LOAD-"
+      },
+      "to": {
         "item": "terminal",
         "pin": "GND"
       },
-      "wire": "dock lead, black"
+      "wire": "18 AWG black",
+      "note": "Some boards switch the negative side, so the carriage ground is LOAD-, never the pack's negative."
     },
     {
       "id": "bus_estop",
@@ -293,7 +321,7 @@
         "pin": "TOP"
       },
       "wire": "22 AWG",
-      "note": "Taken before the e-stop, so the pack voltage reads even when stopped."
+      "note": "Taken before the e-stop, so the pack voltage reads even when stopped. After the disconnect, so it draws nothing once tripped."
     },
     {
       "id": "vbat_div_mid",

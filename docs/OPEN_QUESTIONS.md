@@ -26,17 +26,12 @@ When one is answered, move it to DECISIONS.md and delete it here.
 ## Needs a decision (Phase 2, from the 2026-11-13 design)
 
 Details and numbers are in `docs/SYSTEM_DESIGN.md`. Decided 2026-11-13 and moved to
-`DECISIONS.md`: power (M18 battery), controller (ESP32 + TMC2209), tray headroom, outlet
-at the pole end.
+`DECISIONS.md`: power (M18 battery), controller (ESP32 + TMC2209), tray headroom (1692 mm
+accepted), outlet at the pole end, XC3.0 packs, a hardware low-voltage disconnect.
 
-- **Which M18 packs?** The tray fits an XC5.0 (117 x 79 x 76 mm) and anything smaller.
-  HD packs (6 Ah and up, taller) don't fit. Which packs do you have?
-- **Hardware low-voltage disconnect?** The firmware stops motion at 15 V and sleeps at
-  14.5 V, but the buck still draws about 6 mA. After a "battery low" report, the dock must
-  be switched off or the pack swapped within about a day. A low-voltage disconnect board
-  (about $10) would remove that deadline. Add it, or rely on the alert?
-- **Headroom with the M18 tray.** You accepted about 1753 mm. The M18 tray is taller, so
-  the bottom is now 1692 mm above the floor. Still fine to walk around?
+- **Low-voltage disconnect part.** Decided to add one (`DECISIONS.md`). No listing
+  found yet clearly meets the spec (MOSFET, adjustable to 14 V, <= 0.1 mA tripped); most
+  boards are fixed for 12 V systems or relay-switched. Pick the part at order time.
 - **Communications.** Proposed: Wi-Fi from the ESP32 to the Mini, HTTP + JSON, with a
   500 ms heartbeat timeout in firmware.
 

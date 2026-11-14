@@ -151,8 +151,10 @@ system design is `docs/SYSTEM_DESIGN.md`; the mockups page is linked in `CLAUDE.
   outlet at the pole end.
 - [x] `[claude]` Rework for M18 power: hanger-box tray for an M18 pack on a dock, voltage
   divider, BOM, wiring diagram, mockups.
-- [ ] `[remote]` `blocks: shopping list` Answer the M18 follow-ups in `OPEN_QUESTIONS.md`:
-  which packs, a hardware low-voltage disconnect or not, headroom at 1692 mm.
+- [x] `[remote]` Answer the M18 follow-ups. Decided 2026-11-13: XC3.0 packs, add a hardware
+  low-voltage disconnect, headroom fine.
+- [x] `[claude]` Rework for the XC3.0 and the disconnect: tray, wiring, power budget, BOM,
+  mockups.
 - [ ] `[home]` `blocks: printing the motor mount and anchors` Measuring trip, about 15 min,
   calipers and a meter: pulley, idlers, wheel rim diameter, motor shaft and coil pairs, M3
   screws, PSU labels (C9). List in `OPEN_QUESTIONS.md`. Still open.

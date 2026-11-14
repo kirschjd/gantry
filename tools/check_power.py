@@ -2,7 +2,7 @@
 """Power budget for the carriage electronics, for both supply options.
 
 Writes build/power_budget.json. Every input carries its source; GUESS = estimate.
-Exit 1 if an M18 XC5.0 would last under 2 days at idle with the motor off.
+Exit 1 if an M18 XC3.0 would last under 2 days at idle with the motor off.
 """
 import json
 from pathlib import Path
@@ -20,14 +20,14 @@ DRIVER_LOSS_W = 0.3               # GUESS: TMC2209 at 0.8 A
 MECH_W = 1.7 * 0.10               # tools/check_drive.py: 1.7 N at 0.1 m/s
 ESP32_5V_A = 0.12                 # GUESS: Wi-Fi connected, average; peaks ~0.25 A
 BUCK_EFF = 0.85                   # LM2596 at light load, typical
-SUPPLIES = {  # Milwaukee M18 (5S Li-ion), decided 2026-11-13. Firmware stops motion at 15.0 V.
-    "M18 XC5.0": {"V": 18.0, "Wh": 5.0 * 18.0, "usable": 0.85,
-                  "source": "5 Ah x 18 V nominal; 85 % from full (20.5 V) down to the 15 V cutoff"},
-    "M18 CP3.0": {"V": 18.0, "Wh": 3.0 * 18.0, "usable": 0.85,
-                  "source": "3 Ah x 18 V nominal; same cutoff"},
+SUPPLIES = {  # Milwaukee M18 (5S Li-ion), John's packs (2026-11-13). Firmware stops motion at 15.0 V.
+    "M18 XC3.0": {"V": 18.0, "Wh": 3.0 * 18.0, "usable": 0.85,
+                  "source": "3 Ah x 18 V nominal; 85 % from full (20.5 V) down to the 15 V cutoff"},
 }
 LVC = {"stop_motion_V": 15.0, "deep_sleep_V": 14.5, "divider": "100 k / 10 k",
-       "after_sleep_A": 0.006, "after_sleep_source": "GUESS: LM2596 quiescent ~5 mA + divider 0.15 mA"}
+       "lvd_off_V": 14.0, "lvd_on_V": 16.5, "lvd_standby_A_max": 0.0001,
+       "lvd_source": "spec for the board to buy: MOSFET, adjustable, <= 0.1 mA when tripped"}
+LVD_ON_W = 18.0 * 0.002   # GUESS: disconnect board's own draw while on, <= 2 mA
 MOVE_HOURS_PER_DAY = 1.0          # GUESS: duty for the runtime estimate
 
 
@@ -35,7 +35,7 @@ def main():
     m = MOTORS["42HD4027-02"]
     coil_run = 2 * RUN_A ** 2 * m["R_ohm"]
     coil_hold = 2 * HOLD_A ** 2 * m["R_ohm"]
-    logic = 5.0 * ESP32_5V_A / BUCK_EFF
+    logic = 5.0 * ESP32_5V_A / BUCK_EFF + LVD_ON_W
     states = {
         "moving": coil_run + DRIVER_LOSS_W + MECH_W + logic,
         "holding (IHOLD)": coil_hold + DRIVER_LOSS_W / 2 + logic,
@@ -58,8 +58,8 @@ def main():
         print(f"{k:16} {v:5.2f} W")
     res["lvc"] = LVC
     (ROOT / "build/power_budget.json").write_text(json.dumps(res, indent=1) + "\n")
-    bat = res["supplies"]["M18 XC5.0"]
-    print(f"M18 XC5.0: {bat['usable_Wh']} Wh usable; idle {bat['hours']['idle, motor off']} h, "
+    bat = res["supplies"]["M18 XC3.0"]
+    print(f"M18 XC3.0: {bat['usable_Wh']} Wh usable; idle {bat['hours']['idle, motor off']} h, "
           f"holding {bat['hours']['holding (IHOLD)']} h, moving {bat['hours']['moving']} h; "
           f"{bat['days_at_1h_moving_per_day']} days at 1 h moving per day")
     ok = bat["hours"]["idle, motor off"] >= 48

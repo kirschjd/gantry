@@ -20,6 +20,7 @@ WIREVIZ = ROOT / ".venv/bin/wireviz"
 LABELS = {
     "supply": "M18 pack on dock adapter (switch, 30 A fuse)",
     "vdiv": "Divider 100k / 10k, 100 nF",
+    "lvd": "Low-voltage disconnect: off 14.0 V, on 16.5 V",
     "fuse": "Blade fuse 3 A",
     "terminal": "Terminal block",
     "estop": "E-stop 22 mm, 1NC + 1NO",

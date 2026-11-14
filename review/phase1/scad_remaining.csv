@@ -109,7 +109,7 @@ phase2_views,show_len,helper,stay,,,Mockup beam length.
 belt_anchor,boss_over,input,later,assembly.belt_anchor.boss_over,design,"Boss above the belt top, holds the 8-32 pin."
 belt_anchor,clamp_reach,derived,later,,,
 belt_anchor,pin_grip,derived,later,,,
-carriage_tray,tray_in_h,input,later,assembly.tray.in_h,design,Pack on dock is ~101.
+carriage_tray,tray_in_h,input,later,assembly.tray.in_h,design,XC3.0 on its dock is ~96.
 carriage_tray,tray_plate,input,later,assembly.tray.plate,design,
 carriage_tray,bolt_x,derived,later,,,max(hang_x) from params.
 carriage_tray,bolt_z,input,later,assembly.tray.bolt_z,design,Must be on the deck's hang_z grid.
@@ -120,9 +120,9 @@ carriage_tray,win_z0,input,later,assembly.tray.win_z0,design,
 carriage_tray,win_z1,input,later,assembly.tray.win_z1,design,
 carriage_tray,win_lip_bot,input,later,assembly.tray.win_lip_bot,design,
 carriage_tray,win_lip_top,input,later,assembly.tray.win_lip_top,design,
-carriage_tray,pack_l,input,later,parts.m18_xc50.length,datasheet,"M18 XC5.0, Milwaukee listing 4.6 in."
-carriage_tray,pack_w,input,later,parts.m18_xc50.width,datasheet,"M18 XC5.0, 3.1 in."
-carriage_tray,pack_h,input,later,parts.m18_xc50.height,datasheet,"M18 XC5.0, 3.0 in."
+carriage_tray,pack_l,input,later,parts.m18_xc30.length,datasheet,"M18 XC3.0, Milwaukee listing 4.5 in."
+carriage_tray,pack_w,input,later,parts.m18_xc30.width,datasheet,"M18 XC3.0, 3.1 in."
+carriage_tray,pack_h,input,later,parts.m18_xc30.height,datasheet,"M18 XC3.0, 2.8 in."
 carriage_tray,dock_l,input,later,parts.m18_dock.length,nominal,"GUESS: listing value, confirm when bought."
 carriage_tray,dock_w,input,later,parts.m18_dock.width,nominal,"GUESS: listing value, confirm when bought."
 carriage_tray,dock_h,input,later,parts.m18_dock.height,nominal,"GUESS: listing value, confirm when bought."

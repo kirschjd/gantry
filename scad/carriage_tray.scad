@@ -12,12 +12,13 @@
 // and boards go in. The deck holes are M6 clearance, so use washers.
 //
 // Contents (docs/SYSTEM_DESIGN.md, decided 2026-11-13):
-//   -Z bay: Milwaukee M18 pack on a bought dock adapter with leads.
-//           The pack slides on toward +Z; its latch faces the open
-//           -Z end. Sized for an XC5.0 (117 x 79 x 76 mm); HD packs
-//           are larger and don't fit.
-//   +Z bay: ESP32, TMC2209 on a carrier, LM2596 buck, 3 A fuse,
-//           terminal block, battery voltage divider, 22 mm e-stop.
+//   -Z bay: Milwaukee M18 RedLithium XC3.0 (John's packs, 114 x 79 x
+//           71 mm) on a bought dock adapter with leads. The pack slides
+//           on toward +Z; its latch faces the open -Z end. XC5.0 packs
+//           are 5 mm taller and don't fit; HD packs don't either.
+//   +Z bay: low-voltage disconnect, 3 A fuse, ESP32, TMC2209 on a
+//           carrier, LM2596 buck, terminal block, voltage divider,
+//           22 mm e-stop.
 //           Windows in both side walls for wiring access.
 //
 // Coordinates follow s8_beam.scad: X across (web at 0), Y up (flange
@@ -33,7 +34,7 @@ $fa = 4; $fs = 0.4;
 
 tray_w     = 120;     // across the beam (deck is 125.6 wide)
 tray_l     = 240;     // along the beam; reaches past the deck ends (+/-72)
-tray_in_h  = 106;     // floor top to plate underside: pack on dock is ~101
+tray_in_h  = 101;     // floor top to plate underside: XC3.0 on its dock is ~96
 tray_plate = 6;       // top plate under the deck
 tray_floor = 3;
 tray_side  = 3;       // wall thickness
@@ -51,7 +52,7 @@ estop_d    = 22.5;    // 22 mm panel cutout
 slot_w     = 3.5;     // strap slots
 slot_l     = 22;
 // Envelopes, for layout and the fence (GUESS until the dock is bought)
-pack_l = 117; pack_w = 79; pack_h = 76;   // M18 XC5.0, Milwaukee listing
+pack_l = 114; pack_w = 79; pack_h = 71;   // M18 XC3.0, Milwaukee listing 4.5 x 3.1 x 2.8 in
 dock_l = 80;  dock_w = 70; dock_h = 25;   // third-party dock, one listing
 dock_z0 = -100;                            // dock's -Z edge
 fence_h = 4;
@@ -130,6 +131,7 @@ module tray_contents() {
     env("Orange",     [20, 70],  [28, 12, 12]);       // 3 A blade fuse holder
     env("SlateGray",  [20, 88],  [26, 14, 16]);       // terminal block
     env("SeaGreen",   [-22, 10], [15, 6, 20], 3);     // voltage divider board
+    env("Teal",       [-20, 34], [30, 15, 48], 3);    // low-voltage disconnect (GUESS size)
     // e-stop: contact block inside, mushroom head outside the +Z wall
     color("Red")
         translate([0, floor_top + tray_in_h/2, tray_l/2]) {
