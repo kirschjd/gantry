@@ -53,7 +53,7 @@
         "pin": "NC1"
       },
       "wire": "18 AWG red",
-      "note": "The e-stop is on the base station. Its NC contact breaks motor power only, so the ESP32 stays up to report."
+      "note": "The e-stop is on the base station. Its NC contact breaks motor power only, so the Uno stays up to report."
     },
     {
       "id": "estop_vm",
@@ -109,76 +109,24 @@
       "wire": "lead"
     },
     {
-      "id": "bus_buck",
-      "kind": "power",
-      "from": {
-        "item": "terminal",
-        "pin": "V+"
-      },
-      "to": {
-        "item": "buck",
-        "pin": "IN+"
-      },
-      "wire": "22 AWG red"
-    },
-    {
-      "id": "gnd_buck",
-      "kind": "power",
-      "from": {
-        "item": "terminal",
-        "pin": "GND"
-      },
-      "to": {
-        "item": "buck",
-        "pin": "IN-"
-      },
-      "wire": "22 AWG black"
-    },
-    {
-      "id": "buck_5v",
-      "kind": "power",
-      "from": {
-        "item": "buck",
-        "pin": "OUT+"
-      },
-      "to": {
-        "item": "esp32",
-        "pin": "5V"
-      },
-      "wire": "22 AWG red",
-      "note": "Set the buck to 5.0 V before connecting the ESP32."
-    },
-    {
-      "id": "buck_gnd",
-      "kind": "power",
-      "from": {
-        "item": "buck",
-        "pin": "OUT-"
-      },
-      "to": {
-        "item": "esp32",
-        "pin": "GND"
-      },
-      "wire": "22 AWG black"
-    },
-    {
       "id": "logic_vio",
       "kind": "power",
       "from": {
-        "item": "esp32",
-        "pin": "3V3"
+        "item": "uno",
+        "pin": "5V"
       },
       "to": {
         "item": "driver",
         "pin": "VIO"
       },
-      "wire": "Dupont"
+      "wire": "Dupont",
+      "note": "The TMC2209 logic runs at 3.3-5 V, so the Uno's 5 V is fine."
     },
     {
       "id": "logic_gnd",
       "kind": "power",
       "from": {
-        "item": "esp32",
+        "item": "uno",
         "pin": "GND"
       },
       "to": {
@@ -191,21 +139,22 @@
       "id": "step",
       "kind": "signal",
       "from": {
-        "item": "esp32",
-        "pin": "GPIO26"
+        "item": "uno",
+        "pin": "D9"
       },
       "to": {
         "item": "driver",
         "pin": "STEP"
       },
-      "wire": "Dupont"
+      "wire": "Dupont",
+      "note": "Pin 9 is Timer1 output A, which FastAccelStepper uses on the Uno."
     },
     {
       "id": "dir",
       "kind": "signal",
       "from": {
-        "item": "esp32",
-        "pin": "GPIO25"
+        "item": "uno",
+        "pin": "D8"
       },
       "to": {
         "item": "driver",
@@ -217,8 +166,8 @@
       "id": "enable",
       "kind": "signal",
       "from": {
-        "item": "esp32",
-        "pin": "GPIO27"
+        "item": "uno",
+        "pin": "D7"
       },
       "to": {
         "item": "driver",
@@ -231,28 +180,29 @@
       "id": "uart_tx",
       "kind": "signal",
       "from": {
-        "item": "esp32",
-        "pin": "GPIO17"
+        "item": "uno",
+        "pin": "D5"
       },
       "to": {
         "item": "driver",
         "pin": "PDN_UART"
       },
       "wire": "Dupont",
-      "note": "Through 1 k. TX and RX share the driver's single-wire UART."
+      "note": "SoftwareSerial TX through 1 k. TX and RX share the driver's single-wire UART."
     },
     {
       "id": "uart_rx",
       "kind": "signal",
       "from": {
-        "item": "esp32",
-        "pin": "GPIO16"
+        "item": "uno",
+        "pin": "D4"
       },
       "to": {
         "item": "driver",
         "pin": "PDN_UART"
       },
-      "wire": "Dupont"
+      "wire": "Dupont",
+      "note": "SoftwareSerial RX."
     },
     {
       "id": "estop_sense",
@@ -262,11 +212,11 @@
         "pin": "NO1"
       },
       "to": {
-        "item": "esp32",
-        "pin": "GPIO33"
+        "item": "uno",
+        "pin": "D2"
       },
       "wire": "22 AWG",
-      "note": "Aux NO contact, so firmware knows the e-stop is pressed. Input with pull-up."
+      "note": "Aux NO contact on D2 (interrupt 0), so firmware knows the e-stop is pressed. Input with pull-up. D3 is kept for the Phase 3 homing switch."
     },
     {
       "id": "estop_sense_gnd",
@@ -276,7 +226,7 @@
         "pin": "NO2"
       },
       "to": {
-        "item": "esp32",
+        "item": "uno",
         "pin": "GND"
       },
       "wire": "22 AWG"
@@ -499,15 +449,15 @@
       "note": "Short lead to the motor's own plug. Confirm the coil pairs with a meter."
     },
     {
-      "id": "wifi",
+      "id": "usb",
       "kind": "network",
       "from": {
-        "item": "esp32"
+        "item": "uno"
       },
       "to": {
         "item": "mac_mini"
       },
-      "note": "Wi-Fi, HTTP + JSON commands. Firmware stops the motor if commands stop arriving."
+      "note": "USB cable, about 3 ft. Serial commands; also powers the Uno. Firmware stops the motor if commands stop arriving."
     }
   ]
 }

@@ -2,10 +2,11 @@
 
 Status: **design for review, updated 2026-11-16.** Nothing is ordered, sliced or printed.
 Decisions behind it are in `DECISIONS.md`: omega drive, B1/B2 in cm, design to hardware on
-hand, no order before a full system design, mockups before any print, ESP32 + TMC2209,
+hand, no order before a full system design, mockups before any print, a TMC2209 driver,
 outlet at the pole end, and (2026-11-16) wall power, a base station on the pole, a cable
-chain anchored at the pole end in a raised trough on the web, and John's Ethernet cable
-with GX16 connectors. The 2026-11-13 M18 battery design is replaced.
+chain anchored at the pole end in a raised trough on the web, John's Ethernet cable with
+GX16 connectors, and John's Arduino Uno on USB to the Mini instead of an ESP32. The
+2026-11-13 M18 battery design is replaced.
 Renders are on the Phase 2 mockups page; the chain layout is on the cable chain page (links
 in `CLAUDE.md`).
 
@@ -27,13 +28,12 @@ GUESS marks a value read from a photo, a listing, or a typical catalog value, no
 
 ```mermaid
 flowchart LR
-  mini["Mac Mini"] -- "Wi-Fi, HTTP + JSON" --> esp
+  mini["Mac Mini, about 3 ft away"] -- "USB: serial commands and 5 V" --> uno
   subgraph base["Base station, on the pole by the outlet"]
-    psu["24 V wall supply"] --> fuse["Fuse 3 A"] --> bus["Terminal block"]
-    bus --> buck["Buck, 5 V"] --> esp["ESP32 DevKitC"]
+    psu["24 V supply"] --> fuse["Fuse 3 A"] --> bus["Terminal block"]
     bus --> estop["E-stop NC"] --> drv["TMC2209"]
-    esp -- "STEP, DIR, EN, UART" --> drv
-    estop -. "aux NO" .-> esp
+    uno["Arduino Uno"] -- "STEP, DIR, EN, UART" --> drv
+    estop -. "aux NO" .-> uno
     drv --> gxb["GX16-9 socket"]
   end
   gxb -- "Ethernet cable in the cable chain, ~5.5 m" --> gxc["GX16-9 socket on the carriage"]
@@ -56,7 +56,7 @@ that needs wiring, setting or resetting is in the base station at standing heigh
 | Trough brackets | Not designed yet | Printed, one about every 0.5 m, cup magnet on the web. Trough floor about 70 mm above the bottom flange. |
 | Chain bracket on the carriage | Not designed yet | Bolts to the non-motor wall's upper holes (mirror of the motor mount ear), reaches up into the trough, holds the chain's moving end and the carriage GX16 socket. |
 | Chain fixed-end bracket | Not designed yet | At the pole end of the trough. |
-| Base station box | Not designed yet | On the pole by the outlet. Holds the supply, fuse, terminals, buck, ESP32, driver, e-stop, GX16 socket. |
+| Base station box | Not designed yet | On the pole by the outlet. Holds the 24 V supply (with covered mains terminals if it's the printer PSU), fuse, terminals, Uno, driver, e-stop, GX16 socket, USB to the Mini. |
 | Battery tray | **Removed** 2026-11-16 | Not needed with a base station. Lowest point is the deck again, about 1.8 m above the floor. |
 
 **Cable chain layout** (see the cable chain page):
@@ -90,36 +90,52 @@ working tension, and that stays under a tenth of break strength; firmware limits
 stalls (run current, soft limits, slow approach near the ends). Belt length: 3202 mm needed
 of 4572 mm on hand. Sag at mid-span with 15 N pretension: 6.1 mm.
 
-## 3. Controller and driver (decided: ESP32 + TMC2209, in the base station)
+## 3. Controller and driver (decided: Arduino Uno + TMC2209, in the base station)
 
-| Option | On hand | Wireless | Driver | Safety layer | Verdict |
-|---|---|---|---|---|---|
-| **ESP32 DevKitC + TMC2209** | No (buy, about $20-30) | Wi-Fi built in | TMC2209: UART current setting, quiet, 4.75-29 V | Own firmware: heartbeat timeout, soft limits, speed cap, e-stop input | **Approved 2026-11-13** |
-| ZNP Robin (Neptune printer mainboard) | Yes. Exact board unconfirmed | None on the board | Onboard | Marlin; no host-heartbeat stop without a custom build | Fallback |
-| Arduino Uno or Nano | Yes | None | Needs an external driver | Own firmware | Bench tests only |
+| Option | On hand | Link to the Mini | Verdict |
+|---|---|---|---|
+| **Arduino Uno + TMC2209** | Uno yes; driver to buy | USB, about 3 ft; also powers the Uno | **Chosen 2026-11-16** |
+| ESP32 DevKitC + TMC2209 | No | Wi-Fi | Approved 2026-11-13, replaced: Wi-Fi isn't needed 3 ft from the Mini |
+| ZNP Robin (Neptune printer mainboard) | Yes, exact board unconfirmed | USB | Fallback; Marlin has no host-heartbeat stop without a custom build |
 
-Firmware (Phase 2 task): Arduino-ESP32, FastAccelStepper for step pulses, TMCStepper for
-UART setup (IRUN 0.8 A, IHOLD 0.4 A), HTTP + JSON `jog`, `stop`, `status`, a 500 ms
-heartbeat timeout, travel and speed limits, the e-stop input.
+Why the Uno: with the Mini 3 ft away, USB serial is simpler and more dependable than Wi-Fi,
+and it powers the Uno, so the 5 V buck goes too. If the Mini is off or the cable is
+unplugged, the Uno is off and the driver's enable pull-up keeps the motor disabled. Remote
+jogging from John's phone goes through a small service on the Mini that talks to the Uno;
+that's where Phase 5 control lives anyway. The gantry is unreachable whenever the Mini is
+down, as it would be with Wi-Fi.
 
-Pin map (`params/connections.json`): STEP GPIO26, DIR GPIO25, EN GPIO27 (active low,
-pull-up), UART TX GPIO17 / RX GPIO16 to PDN_UART through 1 k, e-stop sense GPIO33
-(pull-up). GPIO32 is kept for the Phase 3 homing switch, which mounts on the beam at the
-pole end and wires straight to the base station.
+Firmware (Phase 2 task): Arduino on the Uno. FastAccelStepper for step pulses (it uses
+Timer1, so STEP must be pin 9 or 10; it handles the roughly 8,000 steps/s that 100 mm/s
+needs at 16 microsteps, which the simpler AccelStepper can't on an Uno). TMCStepper over
+SoftwareSerial to set IRUN 0.8 A and IHOLD 0.4 A, with the driver's trim pot as a fallback.
+Line-based serial commands (`jog`, `stop`, `status`), a 500 ms heartbeat timeout, travel and
+speed limits, the e-stop input. A Mini-side service relays phone and Claude commands.
+
+Pin map (`params/connections.json`): STEP D9, DIR D8, EN D7 (active low, pull-up), UART TX
+D5 through 1 k / RX D4 to PDN_UART, e-stop sense D2 (interrupt, pull-up). D3 is kept for the
+Phase 3 homing switch, which mounts on the beam at the pole end and wires straight to the
+base station. Driver VIO from the Uno's 5 V (the TMC2209 accepts 3.3-5 V logic).
+
+Grounding: the Uno's ground is the Mini's ground through USB, and it's tied to the 24 V
+ground at the driver. Normal at 3 ft; if USB drops out or resets when the motor runs, add a
+USB isolator.
 
 ## 4. Power (decided: wall power, 2026-11-16)
 
-- **Supply:** 24 V from the pole-end outlet, in the base station. Recommended: a listed 24 V
-  wall supply, 2 A or more (about $15-20). The printer's PSU is open-frame mains and would
-  need an enclosure; its labels (C9) would show whether it's even 24 V. Open question.
+- **Supply:** 24 V from the pole-end outlet, in the base station. John is checking whether the
+  printer's PSU fits the base station: it's open-frame mains, so it needs its 120 V terminals
+  covered, a cord with strain relief, and a ground connection. Fallback: a sealed 24 V wall
+  supply, 2 A or more (about $15-20).
 - **Fuse:** 3 A blade fuse on the 24 V output.
 - **Motor:** 24 V into the TMC2209 VM (rated 4.75-29 V), with 100 µF 35 V at VM. The driver
   regulates coil current, so the cable's resistance only costs a little voltage headroom.
-- **Logic:** LM2596 buck to 5.0 V for the ESP32; its 3.3 V feeds the driver's VIO.
+- **Logic:** the Uno runs on the Mini's USB 5 V, which also feeds the driver's VIO. Nothing
+  on the logic side draws from the 24 V supply.
 - **E-stop:** 22 mm mushroom, 1NC + 1NO, on the base station at the pole. NC breaks motor
-  power (VM) only, so the ESP32 stays up to report the stop; NO tells the firmware.
+  power (VM) only, so the Uno stays up to report the stop; NO tells the firmware.
 - **No battery,** so nothing to charge, swap, or protect from over-discharge, and the gantry
-  is always reachable over Wi-Fi.
+  is reachable whenever the Mini is up.
 
 ### Power budget (`tools/check_power.py`)
 
@@ -128,22 +144,24 @@ Motor 42HD4027-02 (seller listings: 1.5 A, 3.3 V, 0.4 N·m, so about 2.2 Ω per 
 
 | State | Power | Supply current (24 V) |
 |---|---|---|
-| Moving: coils at 0.8 A rms (2.8 W) + motor cable (1.9 W) + driver + 0.22 W mechanical + logic | 5.9 W | 0.25 A |
-| Holding at 0.4 A (IHOLD) | 2.0 W | 0.08 A |
-| Idle, motor off (no slope, B3, so it can be off) | 0.7 W | 0.03 A |
+| Moving: coils at 0.8 A rms (2.8 W) + motor cable (1.9 W) + driver + 0.22 W mechanical | 5.3 W | 0.22 A |
+| Holding at 0.4 A (IHOLD) | 1.4 W | 0.06 A |
+| Idle, motor off (no slope, B3, so it can be off) | 0.1 W | under 0.01 A |
+
+The Uno draws about 50 mA from the Mini's USB, not from the 24 V supply.
 
 Motor cable: about 5.5 m of 26 AWG (patch cords are often 26; 24 AWG is better) is about
 1.5 Ω per coil loop, out and back. At 0.8 A that loses about 1.9 W in the cable, spread over
 11 m of wire, and drops about 1.7 V at peak current, 7 % of 24 V. Both fine. A 2 A supply
-has more than 2x headroom over the roughly 0.3 A peak.
+has more than 2x headroom over the roughly 0.3 A peak; so does any 24 V printer PSU.
 
 ## 5. Wiring
 
 Source of truth: `params/connections.json` (validated by `tools/check_params.py`).
 Diagram: `tools/build_wiring.py` → `build/wiring/wiring.svg`.
 
-Base station: supply → 3 A fuse → terminal block. The block feeds the buck (→ ESP32) and,
-through the e-stop's NC contact, the driver's VM. The driver's motor outputs go to the base
+Base station: supply → 3 A fuse → terminal block → e-stop NC contact → driver VM. The Uno
+connects to the Mini by USB and to the driver's STEP, DIR, EN and UART pins. The driver's motor outputs go to the base
 station's GX16-9 socket.
 
 **Chain cable:** John's Ethernet cable, conditions: stranded (patch cord), not solid; 5 mm
@@ -182,31 +200,33 @@ order time. Nothing is ordered.
 | 42HD4027-02 stepper (and a 42HD2037-04) | Drive motor | Photos 07, 11, 12 |
 | Fgruh #6/#8/#10 and 8-32 kits | All new fasteners | Photos 13, 14 |
 | M3 x 8 screws | Motor to mount | Assumed from the printer; confirm |
-| Arduino Uno, Nanos | Bench tests | C10 |
-| Neptune printer mainboard and PSU | Fallback controller; maybe the supply | C3, photo 08; C9 pending |
+| Arduino Uno | Controller, in the base station | C10 |
+| Arduino Nanos | Spares; bench tests | C10 |
+| USB cable, Uno to Mini | Commands and Uno power | Assumed on hand; confirm |
+| Neptune printer PSU | The 24 V supply, if it fits the base station | C3, photo 08; John checking |
+| Neptune printer mainboard | Fallback controller | C3 |
 | PETG | Printed parts | Workshop |
 
 ### To buy
 
 | Item | Qty | Approx. price | Why |
 |---|---|---|---|
-| ESP32 DevKitC (or clone) | 1 | $8-12 | Wi-Fi controller |
 | TMC2209 StepStick + carrier with screw terminals | 1 | $15-23 | Motor driver |
-| 24 V wall supply, 2 A or more | 1 | $15-20 (estimate) | Power, unless the printer PSU suits |
-| LM2596 buck module | 1 | $6 | 5 V logic |
+| 24 V wall supply, 2 A or more | 1 | $15-20 (estimate) | Only if the printer PSU doesn't fit |
 | 22 mm e-stop, 1NC + 1NO | 1 | $10-18 | Hard stop at the base station |
 | Inline blade fuse holder + 3 A fuses | 1 | $2-5 | Wiring protection |
 | 100 µF 35 V capacitor, 1 k resistor, terminal block, Dupont leads | 1 set | about $6 | Driver VM, UART, base wiring |
+| Mains cord, strain relief, terminal cover (printed) | 1 | about $5-10 | Only if the printer PSU is used |
 | GX16 9-pin solder plug + panel socket | 2 pairs | about $17 for 2 pairs | Quick disconnects at both chain ends |
 | Cable chain, about 10 x 10 mm inside, 3 m | 1 | $20-35 (estimate) | Moving cable |
 | Aluminum U-channel, 1 x 1 in., 1/8 in. wall, 4 ft (Everbilt 800177) | 3 | $40-60 (estimate) | Trough |
 | Cup magnets with screw hole, about 10 kg pull | 6-8 | $8-15 (estimate) | Trough brackets to the web |
-| **Total** | | **about $147-217** | |
+| **Total** | | **about $123-189** (printer PSU) or **$133-199** (new supply) | |
 
 Over the $30 flag: the U-channel set and possibly the chain, depending on the listing.
 Both are needed for the no-dangling-cable requirement. Every other item is under $30.
-Dropped with this change: the M18 dock, the disconnect board, the voltage divider, the
-battery tray. The chain, channel and magnets still need exact parts picked (size check
+Dropped since 2026-11-13: the M18 dock, the disconnect board, the voltage divider, the
+battery tray, and (with the Uno) the ESP32 and the 5 V buck. The chain, channel and magnets still need exact parts picked (size check
 between chain and channel before buying).
 
 ## 7. Open questions

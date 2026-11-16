@@ -11,15 +11,14 @@ under "Field check results". What's still open from them is in the Phase 2 check
 ## Needs a decision (Phase 2, from the 2026-11-16 design)
 
 Details and numbers are in `docs/SYSTEM_DESIGN.md`. Decided and moved to `DECISIONS.md`:
-omega drive, ESP32 + TMC2209, wall power (2026-11-16, replacing the M18 battery), a base
-station on the pole, a cable chain anchored at the pole end in a raised, magnet-mounted
-trough, Ethernet cable with GX16 connectors.
+omega drive, TMC2209, wall power (2026-11-16, replacing the M18 battery), a base station on
+the pole, a cable chain anchored at the pole end in a raised, magnet-mounted trough,
+Ethernet cable with GX16 connectors, and the Arduino Uno on USB to the Mini (replacing the
+ESP32 and Wi-Fi).
 
-- **24 V supply.** Claude recommends a listed 24 V wall brick (about 2-3 A) over the
-  printer's open-frame PSU, which would need an enclosure around its mains side. The C9
-  label photos would show whether the printer PSU is 24 V at all.
-- **Communications.** Proposed: Wi-Fi from the ESP32 to the Mini, HTTP + JSON, with a
-  500 ms heartbeat timeout in firmware.
+- **24 V supply.** John is checking the printer PSU at home: is it 24 V (label), and how much
+  work is it to fit in the base station with its mains terminals covered, a cord with
+  strain relief, and a ground? If it's too much, a sealed 24 V wall supply, 2 A or more.
 
 ## Needs John (checks for Phase 2)
 
@@ -38,7 +37,9 @@ design; each must be confirmed before its part is printed or bought.
 - **Motor:** how many 42HD4027-02 there are, shaft length (24 mm assumed), and which wires
   pair as coils (meter).
 - **M3 x 8 screws** for the motor: on hand from the printer?
-- **C9 power supply labels** (optional). Only matters if the printer PSU is a candidate.
+- **Printer PSU** (John checking): label voltage and current, size, mains terminal layout,
+  fan or not. Photos are enough for Claude to lay out the base station around it.
+- **USB cable** from the Uno to the Mini, about 3 ft: on hand?
 
 ## Needs a decision (later)
 

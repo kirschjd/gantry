@@ -160,13 +160,18 @@ system design is `docs/SYSTEM_DESIGN.md`; the mockups page is linked in `CLAUDE.
   at the pole end in a raised, magnet-mounted trough, Ethernet cable with GX16 connectors.
 - [x] `[claude]` Rework for option B: tray removed, wiring through GX16 and the chain cable,
   power budget with the motor cable, drive check with chain drag, BOM, design docs.
+- [x] `[remote]` Controller: the Uno on USB to the Mini (2026-11-16), dropping the ESP32 and
+  the 5 V buck.
+- [ ] `[home]` `blocks: base station layout, shopping list` Look at the printer PSU: label,
+  size, mains terminals, fan. Decide whether to fit it in the base station. Photos help.
 - [ ] `[claude]` `blocks: shopping list` Pick the cable chain and U-channel as a pair
-  (chain outside width vs. channel inside width), the cup magnets, and the 24 V supply.
+  (chain outside width vs. channel inside width), the cup magnets, and the 24 V supply if
+  the printer PSU isn't used.
 - [ ] `[claude]` `blocks: printing` Design the chain parts: trough brackets with magnets, the
   carriage chain bracket (with the GX16 socket), the chain fixed-end bracket. Clash-check
   against the wheels. Add them to the mockups.
-- [ ] `[claude]` Design the base station box layout (supply, fuse, terminals, buck, ESP32,
-  driver, e-stop, GX16 socket) with a wiring layout.
+- [ ] `[claude]` `blocked by: printer PSU check` Design the base station box layout
+  (supply, fuse, terminals, Uno, driver, e-stop, GX16 socket, USB) with a wiring layout.
 - [ ] `[home]` `blocks: printing the motor mount and anchors, buying the cable` Measuring trip,
   about 15 min, calipers and a meter: Ethernet cable (stranded? thickness), pulley, idlers,
   wheel rim diameter, motor shaft and coil pairs, M3 screws, PSU labels (optional). List in
@@ -175,8 +180,10 @@ system design is `docs/SYSTEM_DESIGN.md`; the mockups page is linked in `CLAUDE.
   renders.
 - [ ] `[remote]` `blocks: printing the anchors` Approve printing the belt-channel test piece.
 - [ ] `[remote]` Shopping list with costs, approved by John, then one order.
-- [ ] `[claude]` Firmware: jog commands, speed and travel limits, heartbeat timeout, e-stop.
-  Tested against the one-axis Python model before any hardware.
+- [ ] `[claude]` Firmware for the Uno: serial jog commands, speed and travel limits,
+  heartbeat timeout, e-stop. Tested against the one-axis Python model before any hardware.
+- [ ] `[claude]` Mini-side service: relays jog commands from John's phone to the Uno over
+  USB, and is where Claude's control will plug in later.
 - [ ] `[home]` Bench test on the desk first (base station electronics and the motor through
   the chain cable, no belt), with a written procedure.
 - [ ] `[home]` Install, with a written procedure: base station, trough and chain, belt anchors

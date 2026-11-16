@@ -241,3 +241,20 @@ carriage board; the arm would get its own pair in the chain's spare room. GX16 9
 connectors (John has used them) at both ends of the chain cable, panel sockets on the base
 station and on the carriage's chain bracket, for quick disconnects.
 Reopen: if the cable turns out to be solid core or too thick.
+
+**2026-11-16: Controller is John's Arduino Uno, wired to the Mini over USB.**
+Replaces the ESP32 (2026-11-13 approval). The base station is about 3 ft from the Mini, so a
+USB cable beats Wi-Fi: nothing to configure or drop out, and the safety heartbeat runs over
+the cable. The Uno is powered from the Mini's USB, so the 5 V buck is dropped too. If the
+Mini is off or the cable is unplugged, the Uno is off and the driver's enable pull-up keeps
+the motor disabled. Remote jogging from John's phone goes through a small service on the
+Mini, which is where Phase 5 control lives anyway. The TMC2209 stays. Step pulses come
+from FastAccelStepper on Timer1 (pin 9); driver current is set over a software serial link
+(or the driver's trim pot as a fallback).
+Cost: the gantry is unreachable whenever the Mini is down, as it would be with Wi-Fi too.
+Reopen: if USB noise or resets from the stepper wiring cause trouble.
+
+**2026-11-16: 24 V supply pending John's look at the printer PSU.**
+John will check how much work it is to fit the printer's open-frame PSU in the base station
+(covered mains terminals, cord with strain relief, ground). A sealed 24 V wall supply is the
+fallback.

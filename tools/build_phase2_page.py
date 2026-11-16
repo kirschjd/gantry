@@ -94,7 +94,7 @@ LAYOUT_SVG = """
 <line x1="40" y1="20" x2="40" y2="268" class="pole"/>
 <text x="46" y="34" class="lab">pole end</text>
 <rect x="48" y="150" width="40" height="34" class="basebox"/>
-<text x="96" y="166" class="lab">base station: supply, ESP32, driver, e-stop</text>
+<text x="96" y="166" class="lab">base station: supply, Uno, driver, e-stop; USB to the Mini</text>
 <line x1="52" y1="64" x2="52" y2="150" class="chainl"/>
 <rect x="48" y="226" width="30" height="20" class="outlet"/>
 <text x="84" y="240" class="lab">outlet, 40 cm from the beam</text>
@@ -103,13 +103,12 @@ LAYOUT_SVG = """
 
 BLOCK_MERMAID = """
 flowchart LR
-  mini["Mac Mini"] -- "Wi-Fi, HTTP + JSON" --> esp
+  mini["Mac Mini, 3 ft away"] -- "USB: commands and 5 V" --> uno
   subgraph base["Base station on the pole"]
     psu["24 V supply"] --> fuse["Fuse 3 A"] --> bus["Terminal block"]
-    bus --> buck["Buck, 5 V"] --> esp["ESP32"]
     bus --> estop["E-stop NC"] --> drv["TMC2209"]
-    esp -- "STEP, DIR, EN, UART" --> drv
-    estop -. "aux NO" .-> esp
+    uno["Arduino Uno"] -- "STEP, DIR, EN, UART" --> drv
+    estop -. "aux NO" .-> uno
   end
   drv -- "GX16, Ethernet cable in the chain" --> mot["42HD4027-02 on the carriage"] --> belt["20T pulley on the 6 mm belt"]
 """
@@ -238,13 +237,13 @@ a:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
 <header>
 <p class="eyebrow">Gantry · Phase 2 design · proposal</p>
 <h1>Gantry Phase 2 Mockups</h1>
-<p class="sum">Omega drive on the 6 mm belt, wall power, electronics in a base station on the pole, a cable chain to the carriage, ESP32 + TMC2209, built to the hardware on hand. Nothing is ordered, sliced or printed. The measuring trip is still open.
+<p class="sum">Omega drive on the 6 mm belt, wall power, electronics in a base station on the pole, a cable chain to the carriage, an Arduino Uno on USB + TMC2209, built to the hardware on hand. Nothing is ordered, sliced or printed. The measuring trip is still open.
 Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS marks values from photos, not measured.</p>
 </header>
 
 <section aria-labelledby="dec">
 <h2 id="dec">Still to decide</h2>
-<p class="sum">Decided: ESP32 + TMC2209; on 2026-11-16 wall power with a base station on the pole, a cable chain anchored at the pole end in a raised trough on the web, Ethernet cable with GX16 plugs. The M18 battery design is replaced.</p>
+<p class="sum">Decided: TMC2209; on 2026-11-16 the Uno on USB to the Mini (no ESP32), wall power with a base station on the pole, a cable chain anchored at the pole end in a raised trough on the web, Ethernet cable with GX16 plugs. The M18 battery design is replaced.</p>
 <ul class="decide">{"".join(f"<li>{x}</li>" for x in decisions)}</ul>
 </section>
 
@@ -270,10 +269,10 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <pre class="mermaid">{E(BLOCK_MERMAID)}</pre>
 <div class="panel scroll"><table class="wide">
 <tr><th>Part</th><th>Choice</th><th>Why</th></tr>
-<tr><td>Controller</td><td class="rec">ESP32 DevKitC (buy) · approved</td><td>Wi-Fi built in; safety rules are our own tested firmware, including the low-voltage cutoff.</td></tr>
+<tr><td>Controller</td><td class="rec">Arduino Uno (on hand) · chosen</td><td>USB to the Mini, 3 ft away: commands and power over one cable, no Wi-Fi to set up. Safety rules are our own tested firmware.</td></tr>
 <tr><td>Driver</td><td class="rec">TMC2209 (buy) · approved</td><td>Run current set over UART (0.8 A), quiet, 4.75-29 V. In the base station.</td></tr>
 <tr><td>Motor</td><td>42HD4027-02 (on hand)</td><td>0.4 N·m, 1.5 A (seller listings). The 42HD2037-04 has no data; not used.</td></tr>
-<tr><td>Power</td><td>24 V wall supply in the base station</td><td>Always on, always reachable, nothing to charge. Buck to 5 V for logic.</td></tr>
+<tr><td>Power</td><td>24 V in the base station: the printer PSU if it fits, else a wall supply</td><td>Nothing to charge. The Uno runs on the Mini's USB power.</td></tr>
 <tr><td>E-stop</td><td>22 mm, 1NC + 1NO, on the base station</td><td>NC breaks motor power; NO tells the firmware. Logic stays up to report.</td></tr>
 </table></div>
 </section>
@@ -281,15 +280,15 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <section aria-labelledby="pow">
 <h2 id="pow">Power: 24 V from the wall</h2>
 <div class="panel"><ul class="plain">
-<li><b>Supply</b>: a listed 24 V wall supply, 2 A or more, in the base station by the pole-end outlet (open question: or the printer PSU). Then a 3 A fuse and the terminal block.</li>
-<li><b>Motor</b>: 24 V into the TMC2209; the motor current runs through the chain cable. <b>Logic</b>: buck to 5 V for the ESP32.</li>
+<li><b>Supply</b>: 24 V in the base station by the pole-end outlet. John is checking whether the printer PSU fits (covered mains terminals, cord, ground); else a sealed 24 V wall supply. Then a 3 A fuse and the terminal block.</li>
+<li><b>Motor</b>: 24 V into the TMC2209; the motor current runs through the chain cable. <b>Logic</b>: the Uno runs on USB from the Mini; nothing on the logic side uses the 24 V.</li>
 <li><b>Motor cable</b>: about 5.5 m of Ethernet wire is <span class="num">{power['cable_loop_ohm']} Ω</span> per coil loop, losing about <span class="num">{power['cable_loss_moving_W']} W</span> while moving and dropping <span class="num">{power['motor_cable_drop_V']} V</span> at peak current. Fine at 24 V.</li>
 </ul></div>
 <div class="panel scroll"><table>
 <tr><th>Load</th><th class="r">Power</th><th class="r">at 24 V</th></tr>
 {"".join(f'<tr><td>{E(k)}</td><td class="r">{v:.1f} W</td><td class="r">{power["supply_A"][k]:.2f} A</td></tr>' for k, v in st.items())}
 </table>
-<p class="sum">Coils at {power['run_A']} A rms moving, {power['hold_A']} A holding; ESP32 with Wi-Fi about 0.6 W (GUESS). No slope (B3), so the motor can be off at rest.</p></div>
+<p class="sum">Coils at {power['run_A']} A rms moving, {power['hold_A']} A holding; the Uno is powered from USB. No slope (B3), so the motor can be off at rest.</p></div>
 </section>
 
 <section aria-labelledby="drv">
@@ -320,19 +319,17 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <h2 id="bom">To buy (not ordered)</h2>
 <div class="panel scroll"><table>
 <tr><th>Item</th><th class="r">Approx.</th></tr>
-<tr><td>ESP32 DevKitC</td><td class="r">$8-12</td></tr>
 <tr><td>TMC2209 StepStick + carrier</td><td class="r">$15-23</td></tr>
-<tr><td>24 V wall supply, 2 A or more</td><td class="r">$15-20 est.</td></tr>
-<tr><td>LM2596 buck</td><td class="r">$6</td></tr>
+<tr><td>24 V wall supply, only if the printer PSU doesn't fit (else cord and cover, $5-10)</td><td class="r">$15-20 est.</td></tr>
 <tr><td>22 mm e-stop, 1NC + 1NO</td><td class="r">$10-18</td></tr>
 <tr><td>Fuse holder, fuses, cap, resistor, terminals, leads</td><td class="r">$8-11</td></tr>
 <tr><td>GX16 9-pin plug + socket, 2 pairs</td><td class="r">about $17</td></tr>
 <tr><td>Cable chain, 10 x 10 mm, 3 m</td><td class="r">$20-35 est.</td></tr>
 <tr><td>Aluminum U-channel 1 x 1 in., 3 x 4 ft (Everbilt 800177)</td><td class="r">$40-60 est.</td></tr>
 <tr><td>Cup magnets, 6-8</td><td class="r">$8-15 est.</td></tr>
-<tr><td><b>Total</b></td><td class="r"><b>$147-217</b></td></tr>
+<tr><td><b>Total</b></td><td class="r"><b>$123-199</b></td></tr>
 </table>
-<p class="sum">Listings found 2026-11-13 to 11-16, plus estimates. The channel set (and maybe the chain) is over the $30 flag. On hand: stranded Ethernet cable (check it), 14 AWG wire, belt, pulleys, idlers, motor, kit fasteners, Uno and Nanos, the printer board, PETG. Dropped: the M18 dock, disconnect board, divider and battery tray.</p></div>
+<p class="sum">Listings found 2026-11-13 to 11-16, plus estimates. The channel set (and maybe the chain) is over the $30 flag. On hand: Arduino Uno, stranded Ethernet cable (check it), 14 AWG wire, belt, pulleys, idlers, motor, kit fasteners, Nanos, the printer board and PSU, PETG. Dropped: the M18 dock, disconnect board, divider, battery tray, ESP32 and 5 V buck.</p></div>
 </section>
 
 <section aria-labelledby="meas">
