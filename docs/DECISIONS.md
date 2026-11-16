@@ -202,3 +202,12 @@ rebounds after the trip stays off and a fresh pack turns it back on. Spec for th
 (a relay coil draws tens of mA), adjustable to 14 V, at least 3 A, and at most 0.1 mA when
 tripped, which leaves weeks before the pack over-discharges.
 Reopen: if no board meeting the spec can be found at order time.
+
+**2026-11-16: Wall power, not a battery.**
+Replaces the 2026-11-13 M18 battery decision and the disconnect board. John wants the
+carriage safe if left unused for months and reachable remotely without a visit. A battery
+that stays on Wi-Fi drains in about 2 days, and a battery that powers itself off can't be
+started remotely. Wall power has neither problem. Power comes from the outlet at the
+pole end. John wants no dangling cables, so the cable routing is designed to avoid loops
+hanging below the beam; method open, see `OPEN_QUESTIONS.md`.
+Reopen: if no tidy cable route works.

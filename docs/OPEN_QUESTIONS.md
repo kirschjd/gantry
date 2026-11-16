@@ -29,9 +29,11 @@ Details and numbers are in `docs/SYSTEM_DESIGN.md`. Decided 2026-11-13 and moved
 `DECISIONS.md`: power (M18 battery), controller (ESP32 + TMC2209), tray headroom (1692 mm
 accepted), outlet at the pole end, XC3.0 packs, a hardware low-voltage disconnect.
 
-- **Low-voltage disconnect part.** Decided to add one (`DECISIONS.md`). No listing
-  found yet clearly meets the spec (MOSFET, adjustable to 14 V, <= 0.1 mA tripped); most
-  boards are fixed for 12 V systems or relay-switched. Pick the part at order time.
+- **Cable route to the carriage (wall power, decided 2026-11-16).** No dangling loops.
+  Options: a cable chain lying in the beam pocket beside the web on the non-motor side
+  (Claude's lean), conductor rails along the beam with sliding contacts, or a spring
+  cable reel at the pole end. Needs John's pick; the M18 tray, dock, divider and
+  disconnect board are on hold until then.
 - **Communications.** Proposed: Wi-Fi from the ESP32 to the Mini, HTTP + JSON, with a
   500 ms heartbeat timeout in firmware.
 
