@@ -142,51 +142,67 @@ def zoom_view():
 
 
 def side_view():
+    """Side view of the whole beam (top flange, web, bottom flange) at three carriage
+    positions. The chain lies on the bottom flange, inside the beam. Vertical is
+    stretched so the two chain layers show."""
     T = 2850.0
-    W, row_h, left = 1000, 132, 70
+    W, row_h, left = 1000, 210, 70
     s = (W - 2 * left) / (T + 300)
     x0 = left + 150 * s + T / 2 * s   # px of the fixed point (travel center)
 
     def X(mm):
         return x0 + mm * s
 
-    o = [f'<svg viewBox="0 0 {W} {row_h * 3 + 70}" class="diagram wide" role="img" aria-labelledby="sv-t">',
-         '<title id="sv-t">Side view: how the chain folds as the carriage moves</title>']
+    xa, xb = X(-T / 2 - 150), X(T / 2 + 150)
+    o = [f'<svg viewBox="0 0 {W} {row_h * 3 + 90}" class="diagram wide" role="img" aria-labelledby="sv-t">',
+         '<title id="sv-t">Side view of the beam: how the chain folds inside it as the carriage moves</title>']
     states = [(-T / 2, "Carriage at the pole end"), (0.0, "Carriage at mid-beam"), (T / 2, "Carriage at the far end")]
     for i, (c, label) in enumerate(states):
-        top = 18 + i * row_h
-        yb = top + 40          # beam (flange) line
-        y_floor = yb + 52      # trough floor (exaggerated vertical)
-        y_low = y_floor - 8    # lower run
-        y_up = y_floor - 24    # upper run / shelf level
-        o.append(f'<text x="{left - 8}" y="{top + 8}" class="lab" text-anchor="start">{label}</text>')
-        o.append(f'<line x1="{X(-T / 2 - 150)}" y1="{yb}" x2="{X(T / 2 + 150)}" y2="{yb}" class="beamline"/>')
-        o.append(f'<line x1="{X(-T / 2 - 150)}" y1="{y_floor}" x2="{X(T / 2 + 150)}" y2="{y_floor}" class="troughline"/>')
-        o.append(f'<line x1="{X(-T / 2 - 120)}" y1="{y_up + 5}" x2="{X(0)}" y2="{y_up + 5}" class="shelf"/>')
-        o.append(f'<line x1="{X(-T / 2 - 150)}" y1="{y_floor - 3}" x2="{X(0)}" y2="{y_floor - 3}" class="feed"/>')
-        o.append(f'<rect x="{X(-T / 2 - 150) - 10}" y="{yb - 30}" width="10" height="{y_floor - yb + 38}" class="pole"/>')
+        top = 20 + i * row_h
+        y_tf = top + 26            # top flange
+        y_bf = top + 130           # bottom flange (top face of it)
+        y_floor = y_bf - 6         # trough floor, sitting on the flange
+        y_low = y_floor - 9        # lower run
+        y_up = y_floor - 27        # upper run / shelf level
+        o.append(f'<text x="{left}" y="{top + 6}" class="lab" text-anchor="start">{label}</text>')
+        # beam: top flange, web (shaded), bottom flange
+        o.append(f'<rect x="{xa}" y="{y_tf}" width="{xb - xa}" height="{y_bf - y_tf}" class="webband"/>')
+        o.append(f'<rect x="{xa}" y="{y_tf - 7}" width="{xb - xa}" height="7" class="flange"/>')
+        o.append(f'<rect x="{xa}" y="{y_bf}" width="{xb - xa}" height="7" class="flange"/>')
+        # pole under the beam at the pole end, outlet on it
+        o.append(f'<rect x="{xa}" y="{y_bf + 7}" width="12" height="{row_h - 150}" class="pole"/>')
+        # trough on the bottom flange, shelf over the pole-end half, fixed feed cable
+        o.append(f'<line x1="{xa + 14}" y1="{y_floor}" x2="{xb}" y2="{y_floor}" class="troughline"/>')
+        o.append(f'<line x1="{xa + 14}" y1="{y_up + 6}" x2="{X(0)}" y2="{y_up + 6}" class="shelf"/>')
+        o.append(f'<path d="M {xa + 6} {y_bf + row_h - 150} L {xa + 6} {y_floor - 3} L {X(0)} {y_floor - 3}" class="feed"/>')
         o.append(f'<rect x="{X(0) - 5}" y="{y_floor - 14}" width="10" height="14" class="fixed"/>')
-        L2 = (T / 2 - c) / 2           # upper run length
-        L1 = T / 2 - L2                # lower run length
-        bend = L1
+        # chain: lower run from the anchor toward the fold, upper run back to the carriage
+        L2 = (T / 2 - c) / 2
+        bend = T / 2 - L2
         rr = (y_low - y_up) / 2
-        path = (f"M {X(0)} {y_low} L {X(bend)} {y_low} "
-                f"A {rr} {rr} 0 0 0 {X(bend)} {y_up} L {X(c)} {y_up}")
-        o.append(f'<path d="{path}" class="chainpath"/>')
-        o.append(f'<rect x="{X(c) - 28}" y="{yb - 2}" width="56" height="16" class="carriage"/>')
-        o.append(f'<line x1="{X(c)}" y1="{yb + 14}" x2="{X(c)}" y2="{y_up}" class="bracketline"/>')
-    yl = 18 + 3 * row_h + 4
-    items = [("chainpath", "chain"), ("feed", "fixed cable from the pole end"), ("shelf", "shelf for the upper run"),
-             ("fixed", "chain fixed point, mid-beam")]
-    xx = left
-    for cls, t in items:
+        o.append(f'<path d="M {X(0)} {y_low} L {X(bend)} {y_low} A {rr} {rr} 0 0 0 {X(bend)} {y_up} L {X(c)} {y_up}" class="chainpath"/>')
+        # carriage: wheels on the bottom flange, wall plate, deck under the beam
+        for dz in (-55, 55):
+            o.append(f'<circle cx="{X(c + dz)}" cy="{y_bf - 12}" r="12" class="wheelc"/>')
+        o.append(f'<rect x="{X(c - 90)}" y="{y_bf - 34}" width="{180 * s}" height="56" class="carriage"/>')
+        o.append(f'<rect x="{X(c - 72)}" y="{y_bf + 14}" width="{144 * s}" height="8" class="deckr"/>')
+        o.append(f'<line x1="{X(c)}" y1="{y_bf - 34}" x2="{X(c)}" y2="{y_up}" class="bracketline"/>')
+        if i == 0:
+            o.append(f'<text x="{X(400)}" y="{y_tf + 18}" class="small" text-anchor="start">top flange</text>')
+            o.append(f'<text x="{X(400)}" y="{(y_tf + y_bf) / 2 - 8}" class="small" text-anchor="start">inside the beam, beside the web</text>')
+            o.append(f'<text x="{X(400)}" y="{y_bf + 20}" class="small" text-anchor="start">bottom flange: wheels and chain trough sit on it</text>')
+            o.append(f'<text x="{xa + 18}" y="{y_bf + 40}" class="small" text-anchor="start">pole, outlet</text>')
+    yl = 20 + 3 * row_h + 4
+    items = [("chainpath", "chain (on the flange, in the trough)"), ("feed", "fixed cable from the outlet"),
+             ("shelf", "shelf for the upper run"), ("fixed", "chain anchor, mid-beam")]
+    for k, (cls, t) in enumerate(items):
+        xx, yy = left + (k % 2) * 430, yl + (k // 2) * 22
         if cls == "fixed":
-            o.append(f'<rect x="{xx}" y="{yl - 9}" width="10" height="12" class="fixed"/>')
+            o.append(f'<rect x="{xx}" y="{yy - 9}" width="10" height="12" class="fixed"/>')
         else:
-            o.append(f'<line x1="{xx}" y1="{yl - 3}" x2="{xx + 28}" y2="{yl - 3}" class="{cls}"/>')
-        o.append(f'<text x="{xx + 36}" y="{yl}" class="small" text-anchor="start">{t}</text>')
-        xx += 36 + len(t) * 7.2 + 26
-    o.append(f'<text x="{left}" y="{yl + 26}" class="small" text-anchor="start">Horizontal to scale (2850 mm travel); vertical stretched so the two chain layers show.</text>')
+            o.append(f'<line x1="{xx}" y1="{yy - 3}" x2="{xx + 28}" y2="{yy - 3}" class="{cls}"/>')
+        o.append(f'<text x="{xx + 36}" y="{yy}" class="small" text-anchor="start">{t}</text>')
+    o.append(f'<text x="{left}" y="{yl + 48}" class="small" text-anchor="start">Seen from the chain side. Horizontal to scale (2850 mm travel); vertical not to scale, stretched so the chain layers show.</text>')
     o.append('</svg>')
     return "".join(o)
 
@@ -257,11 +273,15 @@ ul.plain{{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.93rem}}
 .beamline{{stroke:var(--steel);stroke-width:7}}
 .troughline{{stroke:var(--trough);stroke-width:3}}
 .shelf{{stroke:var(--trough);stroke-width:3;stroke-dasharray:8 4}}
-.feed{{stroke:var(--feed);stroke-width:2}}
+.feed{{fill:none;stroke:var(--feed);stroke-width:2}}
 .pole{{fill:var(--steel)}}
 .fixed{{fill:var(--ink)}}
 .chainpath{{fill:none;stroke:var(--chain);stroke-width:4;stroke-linejoin:round}}
-.carriage{{fill:var(--wall)}}
+.carriage{{fill:var(--wall);opacity:.55}}
+.webband{{fill:var(--steel);opacity:.18}}
+.flange{{fill:var(--steel)}}
+.wheelc{{fill:var(--wheel)}}
+.deckr{{fill:var(--deck)}}
 .bracketline{{stroke:var(--chain);stroke-width:2;stroke-dasharray:4 3}}
 </style>
 <div class="wrap">
@@ -291,7 +311,7 @@ ul.plain{{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.93rem}}
 
 <section>
 <h2>3. How the chain folds as the carriage moves</h2>
-<p>The chain is anchored at mid-beam. Its other end rides with the carriage. It folds back on itself, so it's always two layers lying in the trough. Nothing hangs.</p>
+<p>Seen from the side, with the whole beam drawn. The chain is in the same place as in drawing 1: inside the beam, on the bottom flange beside the web. It's anchored at mid-beam, its other end rides with the carriage, and it folds back on itself, so it's always two layers lying in the trough. Nothing hangs below the beam.</p>
 <div class="fig scroll">{side_view()}</div>
 <ul class="plain">
 <li>Pole end: the chain is all upper run, stretched 1.4 m from the middle. On this half the upper run rests on a shelf in the trough, because a small chain can't hold itself up over that distance.</li>
