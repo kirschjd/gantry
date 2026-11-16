@@ -1,73 +1,45 @@
 {
   "connections": [
     {
-      "id": "supply_pos",
+      "id": "psu_pos",
       "kind": "power",
       "from": {
-        "item": "supply",
-        "pin": "+"
+        "item": "psu",
+        "pin": "+24V"
       },
       "to": {
         "item": "fuse",
         "pin": "in"
       },
-      "wire": "dock lead, red",
-      "note": "Supply is a Milwaukee M18 pack (15-20.5 V) on a bought dock adapter with leads, its switch and 30 A fuse. The 3 A fuse here protects the carriage wiring."
+      "wire": "18 AWG red",
+      "note": "Listed 24 V wall supply at the pole-end outlet, 2 A or more."
     },
     {
-      "id": "fuse_lvd",
+      "id": "fuse_bus",
       "kind": "power",
       "from": {
         "item": "fuse",
         "pin": "out"
       },
       "to": {
-        "item": "lvd",
-        "pin": "BAT+"
-      },
-      "wire": "18 AWG red",
-      "note": "3 A blade fuse, then the low-voltage disconnect."
-    },
-    {
-      "id": "supply_neg",
-      "kind": "power",
-      "from": {
-        "item": "supply",
-        "pin": "-"
-      },
-      "to": {
-        "item": "lvd",
-        "pin": "BAT-"
-      },
-      "wire": "dock lead, black"
-    },
-    {
-      "id": "lvd_load_pos",
-      "kind": "power",
-      "from": {
-        "item": "lvd",
-        "pin": "LOAD+"
-      },
-      "to": {
         "item": "terminal",
         "pin": "V+"
       },
       "wire": "18 AWG red",
-      "note": "Everything on the carriage is on the load side, so a trip cuts the buck, ESP32, divider and driver. Disconnect at 14.0 V, reconnect at 16.5 V."
+      "note": "3 A blade fuse."
     },
     {
-      "id": "lvd_load_neg",
+      "id": "psu_neg",
       "kind": "power",
       "from": {
-        "item": "lvd",
-        "pin": "LOAD-"
+        "item": "psu",
+        "pin": "GND"
       },
       "to": {
         "item": "terminal",
         "pin": "GND"
       },
-      "wire": "18 AWG black",
-      "note": "Some boards switch the negative side, so the carriage ground is LOAD-, never the pack's negative."
+      "wire": "18 AWG black"
     },
     {
       "id": "bus_estop",
@@ -81,7 +53,7 @@
         "pin": "NC1"
       },
       "wire": "18 AWG red",
-      "note": "The e-stop's NC contact breaks motor power only. Logic stays up to report the stop."
+      "note": "The e-stop is on the base station. Its NC contact breaks motor power only, so the ESP32 stays up to report."
     },
     {
       "id": "estop_vm",
@@ -121,7 +93,7 @@
         "pin": "+"
       },
       "wire": "lead",
-      "note": "100 uF 35 V electrolytic at the driver's VM pins."
+      "note": "100 uF 35 V at the driver's VM pins."
     },
     {
       "id": "vm_cap_neg",
@@ -253,7 +225,7 @@
         "pin": "EN"
       },
       "wire": "Dupont",
-      "note": "Active low. A pull-up on the carrier keeps the motor off while the ESP32 boots."
+      "note": "Active low. A pull-up keeps the motor off while the ESP32 boots."
     },
     {
       "id": "uart_tx",
@@ -310,98 +282,221 @@
       "wire": "22 AWG"
     },
     {
-      "id": "vbat_div_top",
-      "kind": "signal",
-      "from": {
-        "item": "terminal",
-        "pin": "V+"
-      },
-      "to": {
-        "item": "vdiv",
-        "pin": "TOP"
-      },
-      "wire": "22 AWG",
-      "note": "Taken before the e-stop, so the pack voltage reads even when stopped. After the disconnect, so it draws nothing once tripped."
-    },
-    {
-      "id": "vbat_div_mid",
-      "kind": "signal",
-      "from": {
-        "item": "vdiv",
-        "pin": "MID"
-      },
-      "to": {
-        "item": "esp32",
-        "pin": "GPIO34"
-      },
-      "wire": "22 AWG",
-      "note": "100 k over 10 k, 100 nF to ground: 20.5 V reads 1.86 V, 15 V reads 1.36 V. GPIO34 is ADC1, which works with Wi-Fi on."
-    },
-    {
-      "id": "vbat_div_gnd",
-      "kind": "signal",
-      "from": {
-        "item": "vdiv",
-        "pin": "BOT"
-      },
-      "to": {
-        "item": "terminal",
-        "pin": "GND"
-      },
-      "wire": "22 AWG"
-    },
-    {
-      "id": "coil_a1",
+      "id": "drv_a1",
       "kind": "motor",
       "from": {
         "item": "driver",
         "pin": "A1"
       },
       "to": {
-        "item": "motor",
-        "pin": "A+"
+        "item": "gx16_base",
+        "pin": "1"
       },
-      "wire": "motor cable"
+      "wire": "22 AWG"
     },
     {
-      "id": "coil_a2",
+      "id": "drv_a2",
       "kind": "motor",
       "from": {
         "item": "driver",
         "pin": "A2"
       },
       "to": {
-        "item": "motor",
-        "pin": "A-"
+        "item": "gx16_base",
+        "pin": "2"
       },
-      "wire": "motor cable"
+      "wire": "22 AWG"
     },
     {
-      "id": "coil_b1",
+      "id": "drv_b1",
       "kind": "motor",
       "from": {
         "item": "driver",
         "pin": "B1"
       },
       "to": {
-        "item": "motor",
-        "pin": "B+"
+        "item": "gx16_base",
+        "pin": "3"
       },
-      "wire": "motor cable"
+      "wire": "22 AWG"
     },
     {
-      "id": "coil_b2",
+      "id": "drv_b2",
       "kind": "motor",
       "from": {
         "item": "driver",
         "pin": "B2"
       },
       "to": {
+        "item": "gx16_base",
+        "pin": "4"
+      },
+      "wire": "22 AWG"
+    },
+    {
+      "id": "chain_1",
+      "kind": "motor",
+      "from": {
+        "item": "gx16_base",
+        "pin": "1"
+      },
+      "to": {
+        "item": "gx16_car",
+        "pin": "1"
+      },
+      "wire": "Ethernet, orange pair, white-orange",
+      "note": "Chain cable: motor coil A +. GX16 9-pin plugs on both ends; pin 9 unused."
+    },
+    {
+      "id": "chain_2",
+      "kind": "motor",
+      "from": {
+        "item": "gx16_base",
+        "pin": "2"
+      },
+      "to": {
+        "item": "gx16_car",
+        "pin": "2"
+      },
+      "wire": "Ethernet, orange pair, orange",
+      "note": "Chain cable: motor coil A -. GX16 9-pin plugs on both ends; pin 9 unused."
+    },
+    {
+      "id": "chain_3",
+      "kind": "motor",
+      "from": {
+        "item": "gx16_base",
+        "pin": "3"
+      },
+      "to": {
+        "item": "gx16_car",
+        "pin": "3"
+      },
+      "wire": "Ethernet, green pair, white-green",
+      "note": "Chain cable: motor coil B +. GX16 9-pin plugs on both ends; pin 9 unused."
+    },
+    {
+      "id": "chain_4",
+      "kind": "motor",
+      "from": {
+        "item": "gx16_base",
+        "pin": "4"
+      },
+      "to": {
+        "item": "gx16_car",
+        "pin": "4"
+      },
+      "wire": "Ethernet, green pair, green",
+      "note": "Chain cable: motor coil B -. GX16 9-pin plugs on both ends; pin 9 unused."
+    },
+    {
+      "id": "chain_5",
+      "kind": "signal",
+      "from": {
+        "item": "gx16_base",
+        "pin": "5"
+      },
+      "to": {
+        "item": "gx16_car",
+        "pin": "5"
+      },
+      "wire": "Ethernet, blue pair, blue",
+      "note": "Chain cable: spare 24 V, not connected at either end yet. GX16 9-pin plugs on both ends; pin 9 unused."
+    },
+    {
+      "id": "chain_6",
+      "kind": "signal",
+      "from": {
+        "item": "gx16_base",
+        "pin": "6"
+      },
+      "to": {
+        "item": "gx16_car",
+        "pin": "6"
+      },
+      "wire": "Ethernet, blue pair, white-blue",
+      "note": "Chain cable: spare ground, not connected yet. GX16 9-pin plugs on both ends; pin 9 unused."
+    },
+    {
+      "id": "chain_7",
+      "kind": "signal",
+      "from": {
+        "item": "gx16_base",
+        "pin": "7"
+      },
+      "to": {
+        "item": "gx16_car",
+        "pin": "7"
+      },
+      "wire": "Ethernet, brown pair, white-brown",
+      "note": "Chain cable: spare signal, not connected yet. GX16 9-pin plugs on both ends; pin 9 unused."
+    },
+    {
+      "id": "chain_8",
+      "kind": "signal",
+      "from": {
+        "item": "gx16_base",
+        "pin": "8"
+      },
+      "to": {
+        "item": "gx16_car",
+        "pin": "8"
+      },
+      "wire": "Ethernet, brown pair, brown",
+      "note": "Chain cable: spare signal, not connected yet. GX16 9-pin plugs on both ends; pin 9 unused."
+    },
+    {
+      "id": "car_motor_1",
+      "kind": "motor",
+      "from": {
+        "item": "gx16_car",
+        "pin": "1"
+      },
+      "to": {
+        "item": "motor",
+        "pin": "A+"
+      },
+      "wire": "motor lead"
+    },
+    {
+      "id": "car_motor_2",
+      "kind": "motor",
+      "from": {
+        "item": "gx16_car",
+        "pin": "2"
+      },
+      "to": {
+        "item": "motor",
+        "pin": "A-"
+      },
+      "wire": "motor lead"
+    },
+    {
+      "id": "car_motor_3",
+      "kind": "motor",
+      "from": {
+        "item": "gx16_car",
+        "pin": "3"
+      },
+      "to": {
+        "item": "motor",
+        "pin": "B+"
+      },
+      "wire": "motor lead"
+    },
+    {
+      "id": "car_motor_4",
+      "kind": "motor",
+      "from": {
+        "item": "gx16_car",
+        "pin": "4"
+      },
+      "to": {
         "item": "motor",
         "pin": "B-"
       },
-      "wire": "motor cable",
-      "note": "Confirm the coil pairs with a meter before connecting."
+      "wire": "motor lead",
+      "note": "Short lead to the motor's own plug. Confirm the coil pairs with a meter."
     },
     {
       "id": "wifi",

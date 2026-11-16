@@ -211,3 +211,33 @@ started remotely. Wall power has neither problem. Power comes from the outlet at
 pole end. John wants no dangling cables, so the cable routing is designed to avoid loops
 hanging below the beam; method open, see `OPEN_QUESTIONS.md`.
 Reopen: if no tidy cable route works.
+
+**2026-11-16: Electronics live in a base station on the pole (option B).**
+The ESP32, TMC2209, 24 V supply and e-stop go in a box on the pole by the outlet. The
+carriage carries only the motor. The battery tray is removed, so the lowest point is the
+deck again (about 1.8 m above the floor), and nothing that needs servicing rides overhead.
+The Phase 3 homing switch and any Phase 4 distance sensor mount on the beam at the pole
+end and wire straight to the base station. Cost: carriage electronics added later need the
+spare conductors below. Replaces the carriage-mounted electronics in the 2026-11-13 design.
+
+**2026-11-16: Cable chain for the moving cable, anchored at the pole end.**
+A plastic cable chain, about 10 x 10 mm inside, carries the cable to the carriage. Its fixed
+end is at the pole end, so the upper run always rests on the lower run (no shelf) and no
+fixed cable runs along the beam. Chain length about the full travel, 3 m. The 10 x 10 size
+leaves room to add a heavier power pair later (for example for the arm) without replacing
+the chain. Chosen over conductor rails and a spring reel.
+
+**2026-11-16: The chain runs in a trough raised on the web, non-motor side.**
+A full-length aluminum U-channel (about 1 x 1 in.) held to the web by printed brackets with
+cup magnets, one about every 0.5 m, trough floor about 70 mm above the bottom flange. That
+keeps the trough about 18 mm above the wheel treads instead of 4.6 mm beside them, and needs
+no drilling. John confirmed the web is clear along the run on that side.
+
+**2026-11-16: Chain cable is John's stranded Ethernet cable, with GX16 connectors.**
+Eight conductors in four twisted pairs: motor coil A, motor coil B, a spare 24 V pair, a
+spare signal pair. Conditions: stranded (patch cord), not solid; outside diameter fits the
+GX16 cable clamp (5 mm). The spare power pair is good for about 0.5 A, enough for a small
+carriage board; the arm would get its own pair in the chain's spare room. GX16 9-pin solder
+connectors (John has used them) at both ends of the chain cable, panel sockets on the base
+station and on the carriage's chain bracket, for quick disconnects.
+Reopen: if the cable turns out to be solid core or too thick.

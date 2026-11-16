@@ -16,7 +16,6 @@ PROBES = {
     "clash_mount_wheels": "motor bracket vs. wheels, walls, deck",
     "clash_mount_beam": "motor bracket vs. beam",
     "clash_drive_carriage": "motor, pulley, idlers vs. carriage and beam",
-    "clash_tray_carriage": "tray vs. wheels, walls, deck",
 }
 TOL_MM3 = 1.0
 

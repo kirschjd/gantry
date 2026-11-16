@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 2 mockup renders: the carriage with the omega drive and tray, close up from
+# Phase 2 mockup renders: the carriage with the omega drive, close up from
 # fixed cameras on the motor (+X) side, plus each printable part on its own.
 # Usage: tools/render_phase2.sh [output_dir]    default: build/phase2
 set -euo pipefail
@@ -31,8 +31,6 @@ part part_anchor       anchor       60,0,140
 part part_mount        mount        60,0,140
 "$OPENSCAD" -D 'view="mount_hw"' --imgsize=1000,800 --projection=ortho --colorscheme=Tomorrow \
   --camera=25,0,45,70,0,140,330 -o "$OUT/part_mount_hw.png" phase2_views.scad 2>/dev/null &
-part part_tray         tray         125,0,215
-part part_tray_full    tray_full    60,0,300
 part part_channel_test channel_test 50,0,30
 wait
 ls "$OUT"

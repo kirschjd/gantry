@@ -155,18 +155,32 @@ system design is `docs/SYSTEM_DESIGN.md`; the mockups page is linked in `CLAUDE.
   low-voltage disconnect, headroom fine.
 - [x] `[claude]` Rework for the XC3.0 and the disconnect: tray, wiring, power budget, BOM,
   mockups.
-- [ ] `[home]` `blocks: printing the motor mount and anchors` Measuring trip, about 15 min,
-  calipers and a meter: pulley, idlers, wheel rim diameter, motor shaft and coil pairs, M3
-  screws, PSU labels (C9). List in `OPEN_QUESTIONS.md`. Still open.
+- [x] `[remote]` Design review 2026-11-16: wall power instead of the battery (safe if unused
+  for months, always reachable), a base station on the pole (option B), cable chain anchored
+  at the pole end in a raised, magnet-mounted trough, Ethernet cable with GX16 connectors.
+- [x] `[claude]` Rework for option B: tray removed, wiring through GX16 and the chain cable,
+  power budget with the motor cable, drive check with chain drag, BOM, design docs.
+- [ ] `[claude]` `blocks: shopping list` Pick the cable chain and U-channel as a pair
+  (chain outside width vs. channel inside width), the cup magnets, and the 24 V supply.
+- [ ] `[claude]` `blocks: printing` Design the chain parts: trough brackets with magnets, the
+  carriage chain bracket (with the GX16 socket), the chain fixed-end bracket. Clash-check
+  against the wheels. Add them to the mockups.
+- [ ] `[claude]` Design the base station box layout (supply, fuse, terminals, buck, ESP32,
+  driver, e-stop, GX16 socket) with a wiring layout.
+- [ ] `[home]` `blocks: printing the motor mount and anchors, buying the cable` Measuring trip,
+  about 15 min, calipers and a meter: Ethernet cable (stranded? thickness), pulley, idlers,
+  wheel rim diameter, motor shaft and coil pairs, M3 screws, PSU labels (optional). List in
+  `OPEN_QUESTIONS.md`.
 - [ ] `[claude]` `blocked by: measuring trip` Replace the GUESS values, rerun the checks and
   renders.
 - [ ] `[remote]` `blocks: printing the anchors` Approve printing the belt-channel test piece.
 - [ ] `[remote]` Shopping list with costs, approved by John, then one order.
 - [ ] `[claude]` Firmware: jog commands, speed and travel limits, heartbeat timeout, e-stop.
   Tested against the one-axis Python model before any hardware.
-- [ ] `[home]` Bench test on the desk first (motor, driver, and controller, no belt), with a
-  written procedure.
-- [ ] `[home]` Install, with a written procedure. Log any deviations.
+- [ ] `[home]` Bench test on the desk first (base station electronics and the motor through
+  the chain cable, no belt), with a written procedure.
+- [ ] `[home]` Install, with a written procedure: base station, trough and chain, belt anchors
+  and belt, motor mount. Log any deviations.
 - [ ] `[home]` Demo: John jogs the carriage remotely along the full beam.
 
 ---

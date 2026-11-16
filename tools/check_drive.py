@@ -30,16 +30,14 @@ OTHER_MASS = {
     "10 M6 bolts + nuts, 5 #10 + 3 8-32 kit screws": (0.12, "nominal"),
     "42HD4027-02 motor": (0.28, "GUESS, typical 40 mm NEMA17"),
     "pulley, 2 idlers": (0.03, "GUESS"),
-    "M18 XC3.0 pack, dock adapter, disconnect board": (0.78, "Milwaukee listing 1.54 lb + dock 50 g + board 30 g (GUESS)"),
-    "ESP32, TMC2209, buck, fuse, terminals, wire": (0.20, "GUESS"),
-    "22 mm e-stop": (0.08, "GUESS"),
+    "cable chain, ~3 m of 10 x 10 mm, half carried": (0.10, "GUESS: ~65 g/m chain + cable; the carriage drags about half"),
+    "chain bracket + GX16 socket": (0.05, "GUESS"),
 }
 # Printed parts: (STL source, count). Golden files for parts that are already printed.
 PRINTED = {
     "walls (printed)": ("review/golden/petg_plate.stl", 2),
     "deck (printed)": ("review/golden/petg_deck.stl", 1),
     "motor mount": ("mount", 1),        # phase2_views.scad view names
-    "tray": ("tray", 1),
 }
 
 MOTOR = {"holding_torque_Nm": 0.40, "rated_current_A": 1.5, "phase_resistance_ohm": 2.2,
@@ -53,6 +51,7 @@ BELT = {  # working tension and break strength, N
     "9 mm": {"working": 41.0, "break": 820, "source": "6 mm values x 1.5 (scaled by width, estimate)"},
 }
 PRETENSION = 15.0           # design, N
+CHAIN_DRAG_N = 1.0  # GUESS: upper run (~1.5 m, ~100 g) sliding on the lower run, mu ~0.3, x3
 MOVE = {"accel_mps2": 0.5, "speed_mps": 0.10, "crr": 0.02, "slope_deg": 0.0}
 # crr GUESS: steel tread on a steel flange plus wheel bearings, conservative. Slope: B3.
 
@@ -86,7 +85,7 @@ def main():
     f_roll = MOVE["crr"] * mass * G
     f_accel = mass * MOVE["accel_mps2"]
     f_slope = mass * G * math.sin(math.radians(MOVE["slope_deg"]))
-    f_need = f_roll + f_accel + f_slope
+    f_need = f_roll + f_accel + f_slope + CHAIN_DRAG_N
 
     t_run = MOTOR["holding_torque_Nm"] * RUN_CURRENT_A / MOTOR["rated_current_A"]
     f_hold = t_run / PULLEY_PITCH_R            # stall into a stop, motor at run current
@@ -112,7 +111,7 @@ def main():
         "mass_kg": round(mass, 2),
         "printed_kg": {k: round(v, 3) for k, v in pm.items()},
         "other_kg": {k: v for k, (v, _) in OTHER_MASS.items()},
-        "force_N": {"rolling": round(f_roll, 2), "accel": round(f_accel, 2), "slope": round(f_slope, 2),
+        "force_N": {"rolling": round(f_roll, 2), "accel": round(f_accel, 2), "slope": round(f_slope, 2), "chain": CHAIN_DRAG_N,
                     "needed": round(f_need, 2), "available_moving": round(f_move, 1),
                     "stall_at_run_current": round(f_hold, 1), "stall_at_rated_current": round(f_rated, 1)},
         "margin_x": round(f_move / f_need, 1),
@@ -128,7 +127,7 @@ def main():
 
     b6 = belts["6 mm"]
     print(f"Carriage mass {mass:.2f} kg (printed {sum(pm.values()):.2f} kg)")
-    print(f"Force needed {f_need:.1f} N (rolling {f_roll:.1f}, accel {f_accel:.1f}); "
+    print(f"Force needed {f_need:.1f} N (rolling {f_roll:.1f}, accel {f_accel:.1f}, chain {CHAIN_DRAG_N:.1f}); "
           f"available moving {f_move:.1f} N at {RUN_CURRENT_A} A: {f_move / f_need:.0f}x margin")
     for k, b in belts.items():
         print(f"{k} belt: normal {b['normal_tight_N']:.1f} N, stall {b['stall_tight_N']:.1f} N "

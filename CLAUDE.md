@@ -177,7 +177,10 @@ C9 power supply labels (photos coming).
 ## Phase 2 design
 
 `docs/SYSTEM_DESIGN.md` is the system design. Mockups page:
-https://claude.ai/artifact/W6pvStxDEaWzoXwf8h4PD7. To rebuild it, run
+https://claude.ai/artifact/W6pvStxDEaWzoXwf8h4PD7. Cable chain page (layout drawings,
+`tools/draw_chain_concept.py` → `build/chain_concept.html`):
+https://claude.ai/artifact/UfVEnCeY9KZyqAeQuHRZpj. Since 2026-11-16 the electronics are in a
+base station on the pole and the carriage carries only the motor (`docs/DECISIONS.md`). To rebuild it, run
 `tools/render_phase2.sh`, `tools/check_drive.py`, `tools/check_power.py`,
 `tools/build_wiring.py`, then `tools/build_phase2_page.py`, and publish
 `build/phase2_page.html` to that URL. `tools/check_clashes.py` checks the new parts

@@ -13,6 +13,6 @@ cd "$ROOT/scad"
 "$OPENSCAD" -D 'part="deck"' -o "$OUT/petg_deck.stl" petg_carriage.scad
 "$OPENSCAD" -D 'part="plate"' -o "$OUT/petg_plate.stl" petg_carriage.scad
 "$OPENSCAD" -D 'part="assembly"' -o "$OUT/petg_assembly.stl" petg_carriage.scad
-for f in belt_anchor motor_mount carriage_tray s8_beam side_plate wheel; do
+for f in belt_anchor motor_mount s8_beam side_plate wheel; do
   "$OPENSCAD" -o "$OUT/$f.stl" "$f.scad"
 done

@@ -78,8 +78,9 @@ LAYOUT_SVG = """
 <line x1="72" y1="78" x2="958" y2="78" class="belt"/>
 <text x="515" y="94" class="lab" text-anchor="middle">6 mm GT2 belt, static, about 3050 mm between anchors</text>
 <rect x="470" y="70" width="53" height="22" class="carriage"/>
-<rect x="462" y="92" width="71" height="20" class="tray"/>
-<text x="496" y="128" class="lab" text-anchor="middle">carriage + M18 tray</text>
+<line x1="52" y1="64" x2="496" y2="64" class="chainl"/>
+<text x="270" y="56" class="lab chaint" text-anchor="middle">cable chain, inside the beam on the web, fixed end at the pole</text>
+<text x="496" y="116" class="lab" text-anchor="middle">carriage</text>
 <line x1="102" y1="150" x2="940" y2="150" class="dim"/>
 <line x1="102" y1="142" x2="102" y2="158" class="dim"/>
 <line x1="940" y1="142" x2="940" y2="158" class="dim"/>
@@ -88,25 +89,29 @@ LAYOUT_SVG = """
 <text x="24" y="288" class="lab">floor</text>
 <line x1="880" y1="70" x2="880" y2="268" class="dim"/>
 <text x="872" y="200" class="num" text-anchor="end">1830 mm to flange (B2)</text>
-<line x1="540" y1="112" x2="540" y2="268" class="dim2"/>
-<text x="548" y="200" class="num">1697 mm under the tray</text>
+<line x1="540" y1="92" x2="540" y2="268" class="dim2"/>
+<text x="548" y="200" class="num">about 1806 mm under the deck</text>
 <line x1="40" y1="20" x2="40" y2="268" class="pole"/>
 <text x="46" y="34" class="lab">pole end</text>
-<rect x="48" y="210" width="30" height="20" class="outlet"/>
-<text x="84" y="224" class="lab">outlet, 40 cm from the beam: M18 charger here</text>
+<rect x="48" y="150" width="40" height="34" class="basebox"/>
+<text x="96" y="166" class="lab">base station: supply, ESP32, driver, e-stop</text>
+<line x1="52" y1="64" x2="52" y2="150" class="chainl"/>
+<rect x="48" y="226" width="30" height="20" class="outlet"/>
+<text x="84" y="240" class="lab">outlet, 40 cm from the beam</text>
 </svg>
 """
 
 BLOCK_MERMAID = """
 flowchart LR
-  mini["Mac Mini"] -- "Wi-Fi, HTTP + JSON" --> esp["ESP32 DevKitC"]
-  pack["M18 XC3.0, 15-20.5 V"] --> dock["Dock: switch, 30 A fuse"] --> fuse["Fuse 3 A"] --> lvd["Disconnect: off 14.0 V"] --> bus["Terminal block"]
-  bus --> buck["Buck, 5 V"] --> esp
-  bus --> estop["E-stop NC"] --> drv["TMC2209"]
-  bus --> vdiv["Divider 100k/10k"] -- "GPIO34" --> esp
-  esp -- "STEP, DIR, EN, UART" --> drv
-  drv --> mot["42HD4027-02"] --> pul["20T pulley"] --> belt["6 mm belt, anchored"]
-  estop -. "aux NO" .-> esp
+  mini["Mac Mini"] -- "Wi-Fi, HTTP + JSON" --> esp
+  subgraph base["Base station on the pole"]
+    psu["24 V supply"] --> fuse["Fuse 3 A"] --> bus["Terminal block"]
+    bus --> buck["Buck, 5 V"] --> esp["ESP32"]
+    bus --> estop["E-stop NC"] --> drv["TMC2209"]
+    esp -- "STEP, DIR, EN, UART" --> drv
+    estop -. "aux NO" .-> esp
+  end
+  drv -- "GX16, Ethernet cable in the chain" --> mot["42HD4027-02 on the carriage"] --> belt["20T pulley on the 6 mm belt"]
 """
 
 PARTS = [
@@ -129,21 +134,11 @@ PARTS = [
      ["Slots 2.15, 2.35, 2.55 mm. Notches mark them 1, 2, 3.",
       "The right slot takes a meshed belt pair by hand and won't let it pull apart sideways.",
       "About 10 minutes of printing. Sets the anchor's channel."], []),
-    ("part_tray", "Carriage tray (M18)", "Redesigned for M18 · not printed",
-     ["Hanger box, 240 x 120 mm, 101 mm inside, sized for John's M18 XC3.0 packs. No posts.",
-      "Top plate bolts under the deck's hang grid (x ±40, z ±60): 4x 8-32 x 1/2\", heads flush, driven through the floor holes before loading.",
-      "-Z end open: the pack slides onto its dock and its latch faces you. +Z bay holds the boards, with windows in both side walls.",
-      "E-stop in the +Z end wall. Prints on its side, so no large bridges.",
-      "Bottom sits 1697 mm above the floor (1692 accepted)."],
-     ["dock 80 x 70 x 25 mm (listing)", "disconnect board 30 x 48 x 15 mm"]),
-    ("part_tray_full", "Tray with contents", "Envelopes",
-     ["Red: M18 XC3.0 (114 x 79 x 71 mm) on its dock (grey). XC5.0 and HD packs don't fit.",
-      "Teal: low-voltage disconnect. Blue: ESP32. Purple: TMC2209 on a carrier. Yellow: buck. Orange: 3 A fuse. Slate: terminals. Green: voltage divider."], []),
 ]
 
 ASM = [("asm_wide", "Carriage on a shortened beam (700 mm), both anchors"),
-       ("asm_iso", "Motor side: mount, motor, tray"),
-       ("asm_under", "From below: deck, tray posts, e-stop"),
+       ("asm_iso", "Motor side: mount and motor"),
+       ("asm_under", "From below: the deck is the lowest part"),
        ("asm_end", "Looking along the beam"),
        ("asm_side", "Motor side, square on"),
        ("asm_anchor", "Belt anchor on the flange tip")]
@@ -156,11 +151,6 @@ def main():
                             capture_output=True, text=True, check=True).stdout.strip()
     f = drive["force_N"]
     b6, b9 = drive["belts"]["6 mm"], drive["belts"]["9 mm"]
-    lvc = power["lvc"]
-    pack_rows = "".join(
-        f'<tr><td>{E(k)}</td><td class="r">{v["usable_Wh"]} Wh</td><td class="r">{v["hours"]["idle, motor off"]:.0f} h</td>'
-        f'<td class="r">{v["hours"]["moving"]:.0f} h</td><td class="r">{v["days_at_1h_moving_per_day"]} days</td></tr>'
-        for k, v in power["supplies"].items())
     st = power["states_W"]
 
     asm = "\n".join(f'<figure>{img(n, 1000, c)}<figcaption>{E(c)}</figcaption></figure>' for n, c in ASM)
@@ -172,7 +162,7 @@ def main():
                      f'<div class="pbody"><h3>{E(title)}</h3><p class="status">{E(status)}</p>'
                      f'<ul>{li}</ul>{f"<div class=chips>{g}</div>" if g else ""}</div></article>')
     decisions = bullets("## Needs a decision (Phase 2")
-    measure = bullets("## Needs John (measurements for Phase 2")
+    measure = bullets("## Needs John (checks for Phase 2")
 
     page = f"""<title>Gantry Phase 2 Mockups</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -234,6 +224,9 @@ td.r,th.r{{text-align:right;font-family:var(--mono);font-variant-numeric:tabular
 .diagram .dim2{{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}}
 .diagram .floor{{stroke:var(--ink);stroke-width:2}}
 .diagram .pole{{stroke:var(--steel);stroke-width:6}}
+.diagram .chainl{{stroke:var(--good);stroke-width:3}}
+.diagram text.chaint{{fill:var(--good)}}
+.diagram .basebox{{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}}
 .diagram text{{fill:var(--ink);font:13px var(--body)}}
 .diagram text.num{{fill:var(--muted);font:12px var(--mono)}}
 .diagram text.opt{{fill:var(--warn)}}
@@ -245,19 +238,19 @@ a:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}
 <header>
 <p class="eyebrow">Gantry · Phase 2 design · proposal</p>
 <h1>Gantry Phase 2 Mockups</h1>
-<p class="sum">Omega drive on the 6 mm belt, M18 XC3.0 battery power with a low-voltage disconnect, ESP32 + TMC2209, built to the hardware on hand. Nothing is ordered, sliced or printed. The measuring trip is still open.
+<p class="sum">Omega drive on the 6 mm belt, wall power, electronics in a base station on the pole, a cable chain to the carriage, ESP32 + TMC2209, built to the hardware on hand. Nothing is ordered, sliced or printed. The measuring trip is still open.
 Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS marks values from photos, not measured.</p>
 </header>
 
 <section aria-labelledby="dec">
 <h2 id="dec">Still to decide</h2>
-<p class="sum">Decided 2026-11-13: M18 XC3.0 battery with a firmware cutoff and a hardware low-voltage disconnect, ESP32 + TMC2209, headroom accepted, outlet at the pole end.</p>
+<p class="sum">Decided: ESP32 + TMC2209; on 2026-11-16 wall power with a base station on the pole, a cable chain anchored at the pole end in a raised trough on the web, Ethernet cable with GX16 plugs. The M18 battery design is replaced.</p>
 <ul class="decide">{"".join(f"<li>{x}</li>" for x in decisions)}</ul>
 </section>
 
 <section aria-labelledby="asm">
 <h2 id="asm">Carriage on the beam</h2>
-<p class="sum">The built carriage (blue walls, coral deck, wheels) is unchanged. New: motor mount and motor in the pocket, the M18 tray underneath, anchors at the beam ends. Belt in red.</p>
+<p class="sum">The built carriage (blue walls, coral deck, wheels) is unchanged. New: motor mount and motor in the pocket, anchors at the beam ends. Belt in red. The cable chain, its trough and brackets aren't modeled yet; see the cable chain page.</p>
 <div class="gallery">{asm}</div>
 </section>
 
@@ -278,29 +271,23 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <div class="panel scroll"><table class="wide">
 <tr><th>Part</th><th>Choice</th><th>Why</th></tr>
 <tr><td>Controller</td><td class="rec">ESP32 DevKitC (buy) · approved</td><td>Wi-Fi built in; safety rules are our own tested firmware, including the low-voltage cutoff.</td></tr>
-<tr><td>Driver</td><td class="rec">TMC2209 (buy) · approved</td><td>Run current set over UART (0.8 A), quiet, 4.75-29 V: takes the M18 pack directly.</td></tr>
+<tr><td>Driver</td><td class="rec">TMC2209 (buy) · approved</td><td>Run current set over UART (0.8 A), quiet, 4.75-29 V. In the base station.</td></tr>
 <tr><td>Motor</td><td>42HD4027-02 (on hand)</td><td>0.4 N·m, 1.5 A (seller listings). The 42HD2037-04 has no data; not used.</td></tr>
-<tr><td>Power</td><td>M18 pack on a dock adapter (on hand + buy dock)</td><td>Packs and chargers on hand. Buck to 5 V for logic.</td></tr>
-<tr><td>E-stop</td><td>22 mm, 1NC + 1NO, on the tray</td><td>NC breaks motor power; NO tells the firmware. Logic stays up to report.</td></tr>
+<tr><td>Power</td><td>24 V wall supply in the base station</td><td>Always on, always reachable, nothing to charge. Buck to 5 V for logic.</td></tr>
+<tr><td>E-stop</td><td>22 mm, 1NC + 1NO, on the base station</td><td>NC breaks motor power; NO tells the firmware. Logic stays up to report.</td></tr>
 </table></div>
 </section>
 
 <section aria-labelledby="pow">
-<h2 id="pow">Power: Milwaukee M18</h2>
+<h2 id="pow">Power: 24 V from the wall</h2>
 <div class="panel"><ul class="plain">
-<li><b>Pack</b>: John's M18 XC3.0 on a bought dock adapter (leads, switch, 30 A fuse), then a 3 A fuse, the low-voltage disconnect, and the terminal block. Swap: press the latch, slide out, slide in.</li>
-<li><b>Motor</b> straight from the pack (15-20.5 V) into the TMC2209 (rated to 29 V). <b>Logic</b>: buck to 5 V for the ESP32.</li>
-<li><b>Low-voltage cutoff</b>: 100 k / 10 k divider on GPIO34 reads 1.86 V full and 1.36 V at 15 V. Averaged over 1 s with the motor idle. Below <span class="num">{lvc['stop_motion_V']} V</span>: stop motion, report "battery low". Below <span class="num">{lvc['deep_sleep_V']} V</span>: Wi-Fi off, deep sleep.</li>
-<li><b>Hardware disconnect</b> below that: opens at <span class="num">{lvc['lvd_off_V']} V</span>, reconnects only above <span class="num">{lvc['lvd_on_V']} V</span>, so a rebounding pack stays off and a fresh one turns it back on. Tripped, it draws at most 0.1 mA: weeks before the pack over-discharges. Nothing to remember.</li>
-<li><b>Disconnect spec</b> (part chosen at order time; no listing confirmed yet): MOSFET, not a relay; adjustable to 14 V with a display; at least 3 A; at most 2 mA on and 0.1 mA tripped.</li>
+<li><b>Supply</b>: a listed 24 V wall supply, 2 A or more, in the base station by the pole-end outlet (open question: or the printer PSU). Then a 3 A fuse and the terminal block.</li>
+<li><b>Motor</b>: 24 V into the TMC2209; the motor current runs through the chain cable. <b>Logic</b>: buck to 5 V for the ESP32.</li>
+<li><b>Motor cable</b>: about 5.5 m of Ethernet wire is <span class="num">{power['cable_loop_ohm']} Ω</span> per coil loop, losing about <span class="num">{power['cable_loss_moving_W']} W</span> while moving and dropping <span class="num">{power['motor_cable_drop_V']} V</span> at peak current. Fine at 24 V.</li>
 </ul></div>
 <div class="panel scroll"><table>
-<tr><th>Pack</th><th class="r">Usable to 15 V</th><th class="r">Idle</th><th class="r">Moving</th><th class="r">1 h moving/day</th></tr>
-{pack_rows}
-</table></div>
-<div class="panel scroll"><table>
-<tr><th>Load</th><th class="r">Power</th><th class="r">at 18 V</th></tr>
-{"".join(f'<tr><td>{E(k)}</td><td class="r">{v:.1f} W</td><td class="r">{power["supplies"]["M18 XC3.0"]["current_A"][k]:.2f} A</td></tr>' for k, v in st.items())}
+<tr><th>Load</th><th class="r">Power</th><th class="r">at 24 V</th></tr>
+{"".join(f'<tr><td>{E(k)}</td><td class="r">{v:.1f} W</td><td class="r">{power["supply_A"][k]:.2f} A</td></tr>' for k, v in st.items())}
 </table>
 <p class="sum">Coils at {power['run_A']} A rms moving, {power['hold_A']} A holding; ESP32 with Wi-Fi about 0.6 W (GUESS). No slope (B3), so the motor can be off at rest.</p></div>
 </section>
@@ -335,18 +322,21 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <tr><th>Item</th><th class="r">Approx.</th></tr>
 <tr><td>ESP32 DevKitC</td><td class="r">$8-12</td></tr>
 <tr><td>TMC2209 StepStick + carrier</td><td class="r">$15-23</td></tr>
-<tr><td>M18 dock adapter with leads, switch, fuse</td><td class="r">$15-29</td></tr>
-<tr><td>Low-voltage disconnect board (to the spec above)</td><td class="r">$10-25 est.</td></tr>
+<tr><td>24 V wall supply, 2 A or more</td><td class="r">$15-20 est.</td></tr>
 <tr><td>LM2596 buck</td><td class="r">$6</td></tr>
 <tr><td>22 mm e-stop, 1NC + 1NO</td><td class="r">$10-18</td></tr>
-<tr><td>Fuse holder, fuses, cap, resistors (divider, UART), terminals, wire, straps</td><td class="r">$17-20</td></tr>
-<tr><td><b>Total</b></td><td class="r"><b>$81-133</b></td></tr>
+<tr><td>Fuse holder, fuses, cap, resistor, terminals, leads</td><td class="r">$8-11</td></tr>
+<tr><td>GX16 9-pin plug + socket, 2 pairs</td><td class="r">about $17</td></tr>
+<tr><td>Cable chain, 10 x 10 mm, 3 m</td><td class="r">$20-35 est.</td></tr>
+<tr><td>Aluminum U-channel 1 x 1 in., 3 x 4 ft (Everbilt 800177)</td><td class="r">$40-60 est.</td></tr>
+<tr><td>Cup magnets, 6-8</td><td class="r">$8-15 est.</td></tr>
+<tr><td><b>Total</b></td><td class="r"><b>$147-217</b></td></tr>
 </table>
-<p class="sum">Single-unit listings found 2026-11-13. No item is over $30. On hand: M18 XC3.0 packs and chargers, belt, pulleys, idlers, motor, kit fasteners, Uno and Nanos, the printer board, PETG. Dropped: the 4S pack, its charger, and the trailing-cable parts.</p></div>
+<p class="sum">Listings found 2026-11-13 to 11-16, plus estimates. The channel set (and maybe the chain) is over the $30 flag. On hand: stranded Ethernet cable (check it), 14 AWG wire, belt, pulleys, idlers, motor, kit fasteners, Uno and Nanos, the printer board, PETG. Dropped: the M18 dock, disconnect board, divider and battery tray.</p></div>
 </section>
 
 <section aria-labelledby="meas">
-<h2 id="meas">Measuring trip (one trip, calipers and a meter)</h2>
+<h2 id="meas">Checks for you (one trip, calipers and a meter)</h2>
 <ol class="measure">{"".join(f"<li>{x}</li>" for x in measure)}</ol>
 </section>
 
@@ -355,11 +345,11 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <div class="panel scroll"><table>
 <tr><th>Check</th><th>Result</th></tr>
 <tr><td>Built carriage unchanged (golden meshes identical)</td><td class="pass">PASS</td></tr>
-<tr><td>Clashes: mount, motor, pulley, idlers, tray vs. carriage and beam</td><td class="pass">PASS</td></tr>
+<tr><td>Clashes: mount, motor, pulley, idlers vs. carriage and beam (chain parts not modeled yet)</td><td class="pass">PASS</td></tr>
 <tr><td>Normal driving within the 6 mm working tension</td><td class="pass">PASS</td></tr>
 <tr><td>Belt on hand long enough</td><td class="pass">PASS</td></tr>
 <tr><td>Fastener fits (anchor screws, pin, idler posts) in SCAD asserts</td><td class="pass">PASS</td></tr>
-<tr><td>M18 XC3.0 lasts 2 days idle</td><td class="pass">PASS</td></tr>
+<tr><td>24 V supply has 2x headroom; motor cable drop under 10 %</td><td class="pass">PASS</td></tr>
 </table></div>
 </section>
 </div>

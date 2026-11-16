@@ -18,16 +18,16 @@ WIREVIZ = ROOT / ".venv/bin/wireviz"
 
 # Display names. The parts themselves are listed in docs/SYSTEM_DESIGN.md.
 LABELS = {
-    "supply": "M18 pack on dock adapter (switch, 30 A fuse)",
-    "vdiv": "Divider 100k / 10k, 100 nF",
-    "lvd": "Low-voltage disconnect: off 14.0 V, on 16.5 V",
+    "psu": "24 V wall supply (pole end)",
     "fuse": "Blade fuse 3 A",
     "terminal": "Terminal block",
-    "estop": "E-stop 22 mm, 1NC + 1NO",
+    "estop": "E-stop 22 mm, 1NC + 1NO (base station)",
     "driver": "TMC2209 on carrier",
     "vm_cap": "100 uF 35 V",
     "buck": "LM2596 buck, set 5.0 V",
     "esp32": "ESP32 DevKitC",
+    "gx16_base": "GX16-9 socket, base station",
+    "gx16_car": "GX16-9 socket, carriage",
     "motor": "42HD4027-02 stepper",
 }
 COLOR = {"red": "RD", "black": "BK"}

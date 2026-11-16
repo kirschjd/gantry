@@ -1,6 +1,6 @@
 // ============================================================
 // phase2_views.scad — Phase 2 mockups: the carriage with the
-// omega drive and tray, each printable part on its own, and the
+// omega drive, each printable part on its own, and the
 // clash probes used by tools/check_clashes.py.
 //
 //   openscad -D 'view="assembly"' -o x.png phase2_views.scad
@@ -15,11 +15,10 @@ use <wheel.scad>
 use <petg_carriage.scad>
 use <motor_mount.scad>
 use <belt_anchor.scad>
-use <carriage_tray.scad>
 
 $fa = 4; $fs = 0.4;
 
-view = "assembly";   // assembly | anchor | mount | tray | channel_test | clash_*
+view = "assembly";   // assembly | anchor | mount | mount_hw | channel_test | clash_*
 show_len = 700;      // shortened beam for the mockup
 
 // Belt path in the belt plane (X across, Z along), extruded belt_w in Y.
@@ -54,8 +53,6 @@ module carriage_phase2() {
     carriage_built();
     color("SteelBlue") motor_bracket();
     drive_hardware_no_belt();
-    color("Khaki") tray();
-    tray_contents();
 }
 
 // drive_hardware() also draws a straight belt; this view draws the omega.
@@ -82,10 +79,6 @@ if (view == "assembly") {
     zup() motor_bracket();
 } else if (view == "mount_hw") {
     zup() { color("SteelBlue") motor_bracket(); drive_hardware_no_belt(); omega_belt(len = 120, at = 60); }
-} else if (view == "tray") {
-    zup() tray();
-} else if (view == "tray_full") {
-    zup() { color("Khaki") tray(); tray_contents(); }
 } else if (view == "channel_test") {
     belt_channel_test();
 // ---- clash probes: each should be empty -----------------------
@@ -93,8 +86,6 @@ if (view == "assembly") {
     intersection() { motor_bracket(); carriage_built(); }
 } else if (view == "clash_drive_carriage") {
     intersection() { drive_hardware_no_belt(); union() { carriage_built(); translate([0, 0, -200]) s8_beam(length = 400); } }
-} else if (view == "clash_tray_carriage") {
-    intersection() { tray(); carriage_built(); }
 } else if (view == "clash_mount_beam") {
     intersection() { motor_bracket(); translate([0, 0, -200]) s8_beam(length = 400); }
 }
