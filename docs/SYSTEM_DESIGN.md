@@ -30,9 +30,8 @@ GUESS marks a value read from a photo, a listing, or a typical catalog value, no
 flowchart LR
   mini["Mac Mini, about 3 ft away"] -- "USB: serial commands and 5 V" --> uno
   subgraph base["Base station, in the beam pocket past the pole"]
-    psu["Printer PSU, 24 V 17 A"] -- "XT60" --> fuse["Fuse 3 A"] --> bus["Terminal block"]
-    bus --> estop["E-stop NC"] --> drv["TMC2209"]
-    uno["Arduino Uno"] -- "STEP, DIR, EN, UART" --> drv
+    psu["Printer PSU, 24 V 17 A"] -- "XT60" --> fuse["Fuse 3 A"] --> estop["E-stop NC"] --> drv["TMC2209 on breakout board"]
+    uno["Arduino Uno"] -- "STEP, DIR, EN" --> drv
     estop -. "aux NO" .-> uno
     drv --> gxb["GX16-9 socket"]
   end
@@ -51,23 +50,23 @@ that needs wiring, setting or resetting is in the base station at standing heigh
 | `motor_mount` | Redesigned, not printed | Pulley and idler heights follow `belt_h` (35). Ears bolt to the motor-side wall's upper holes with #10-24 x 3/4". Idler posts #10-24 x 1" (5 mm idler bore, GUESS). Ear cut clear of the deck end walls and the wheel rims. Motor screws stay M3. |
 | `belt_anchor` x2 | Redesigned, not printed | 8-32 x 3/4" clamp screws with captive and jam nuts; 8-32 x 1-1/4" retention pin. Channel `belt_pair` 2.35 (the old 2.9 didn't lock). |
 | Belt channel test piece | New | Slots 2.15 / 2.35 / 2.55 mm. Print before the anchors. |
-| Cable chain | To buy | 10 x 10 mm inside, about 18 x 15 mm outside (listing, confirm in hand), bend radius 28 mm, 3 x 1 m joined. Fixed end at the pole end. |
-| Chain trough | To buy | 6063 aluminum U-channel, 1-1/4 x 1-1/4 x 1/8 in. (25.4 x 28.6 mm inside), 8 ft + 6 ft cut to about 2.94 m total, one joint. |
-| `trough_bracket` x8 | Designed, not printed | `scad/chain_parts.scad`. Plate on the web with two 20 x 3 mm magnets, shelf under the channel with an outer lip, leg down to the flange that carries the weight. 30 mm long, about 0.4 m apart, one straddling the channel joint. Channel underside 67 mm above the flange. |
-| `chain_bracket` | Designed, not printed | Ear on the non-motor wall's upper holes (3x #10-24 x 3/4"), cut clear of the wheel rims like the motor mount ear; arm over the channel, 0.5 mm above the chain top, with two slots for the chain's moving-end bracket (#6); tab with the carriage GX16 socket. |
-| `chain_end_cap` | Designed, not printed | Sleeves over the channel's pole end; cable slot through its end wall. The chain's fixed-end bracket screws to the channel floor there. |
+| Cable chain | To buy | 10 x 10 mm inside, 14 x 17 mm outside (Klanata listing, confirm in hand), bend radius 28 mm, 3 x 1 m joined. Fixed end at the pole end. |
+| `cradle` x about 10 | Designed, not printed | `scad/chain_parts.scad`. Plate on the web with one 20 x 3 mm magnet, a cradle (floor and two walls) that guides both chain runs, flared ends, and a leg down to the flange that carries the weight. 60 mm long, about 0.3 m apart. No channel: the chain spans the gaps (decided 2026-11-17, test first). |
+| `end_cradle` | Designed, not printed | The cradle at the pole end, with an end wall and cable slot; the chain's fixed-end bracket screws to its floor (#6). |
+| `chain_bracket` | Designed, not printed | Ear on the non-motor wall's upper holes (3x #10-24 x 3/4"), cut clear of the wheel rims like the motor mount ear; arm over the cradles, 0.5 mm above the chain top, with two slots for the chain's moving-end bracket (#6); tab with the carriage GX16 socket. |
 | Base station | Not designed yet | In the I-beam's pocket on the far side of the pole (about 4 ft of beam there), outside the travel, held with magnets. The printer PSU (255 x 115 x 50 mm) on one side of the web, standing about 3 mm past the flange edges; a flat printed electronics box (fuse, terminals, Uno, driver, e-stop, XT60 in, GX16 socket, USB to the Mini) on the other. Each pocket is about 47 mm deep and 175 mm tall. E-stop on the box, about 1.9 m up (John: fine). |
 | Battery tray | **Removed** 2026-11-16 | Not needed with a base station. Lowest point is the deck again, about 1.8 m above the floor. |
 
 **Cable chain layout** (see the cable chain page):
-- The chain lies on its side of the web, inside the beam, in the U-channel. The channel's
-  underside is 67 mm above the bottom flange; only the brackets' legs come down to the
-  flange, between the web fillet and the wheels, 8.8 mm clear of the wheels. Nothing drilled.
-- Clash check (`tools/check_clashes.py`): the brackets, channel and both chain runs are swept
-  along the beam and checked against every moving part of the carriage, including the
-  chain bracket. All clear.
+- The chain lies on its side of the web, inside the beam, carried by cradles about 0.3 m
+  apart. Cradle floors are 66 mm above the bottom flange; only each cradle's leg comes down
+  to the flange, between the web fillet and the wheels, 8.8 mm clear of the wheels. Nothing
+  drilled.
+- Clash check (`tools/check_clashes.py`): the cradles and both chain runs are swept along the
+  beam and checked against every moving part of the carriage, including the chain bracket.
+  All clear.
 - Fixed end at the pole end. The chain folds back on itself once; the upper run always lies
-  on the lower run, so no shelf is needed. With R28 the fold reaches 141 mm above the flange,
+  on the lower run, so no shelf is needed. With R28 the fold reaches 140 mm above the flange,
   well under the top flange (about 189 mm).
 - Chain length about the full travel plus the fold, about 3 m. The 10 x 10 opening leaves
   room to add a heavier power pair later without replacing the chain.
@@ -111,13 +110,14 @@ down, as it would be with Wi-Fi.
 
 Firmware (Phase 2 task): Arduino on the Uno. FastAccelStepper for step pulses (it uses
 Timer1, so STEP must be pin 9 or 10; it handles the roughly 8,000 steps/s that 100 mm/s
-needs at 16 microsteps, which the simpler AccelStepper can't on an Uno). TMCStepper over
-SoftwareSerial to set IRUN 0.8 A and IHOLD 0.4 A, with the driver's trim pot as a fallback.
+needs at 16 microsteps, which the simpler AccelStepper can't on an Uno). The driver runs
+standalone (decided 2026-11-17): current set once on its trim pot, step size on the breakout
+board's switches, no UART.
 Line-based serial commands (`jog`, `stop`, `status`), a 500 ms heartbeat timeout, travel and
 speed limits, the e-stop input. A Mini-side service relays phone and Claude commands.
 
-Pin map (`params/connections.json`): STEP D9, DIR D8, EN D7 (active low, pull-up), UART TX
-D5 through 1 k / RX D4 to PDN_UART, e-stop sense D2 (interrupt, pull-up). D3 is kept for the
+Pin map (`params/connections.json`): STEP D9, DIR D8, EN D7 (active low), e-stop sense D2
+(interrupt, pull-up). D3 is kept for the
 Phase 3 homing switch, which mounts on the beam at the pole end and wires straight to the
 base station. Driver VIO from the Uno's 5 V (the TMC2209 accepts 3.3-5 V logic).
 
@@ -167,8 +167,8 @@ and the printer PSU's 17 A is far beyond the roughly 0.3 A peak.
 Source of truth: `params/connections.json` (validated by `tools/check_params.py`).
 Diagram: `tools/build_wiring.py` → `build/wiring/wiring.svg`.
 
-Base station: printer PSU → XT60 → 3 A fuse → terminal block → e-stop NC contact → driver VM. The Uno
-connects to the Mini by USB and to the driver's STEP, DIR, EN and UART pins. The driver's motor outputs go to the base
+Base station: printer PSU → XT60 → 3 A fuse → e-stop NC contact → driver breakout board.
+The Uno connects to the Mini by USB and to the driver's STEP, DIR and EN pins, plus ground. The driver's motor outputs go to the base
 station's GX16-9 socket.
 
 **Chain cable:** John's Ethernet cable: stranded and 5 mm across (John, 2026-11-16), which
@@ -229,17 +229,13 @@ order time. Nothing is ordered.
 | TMC2209 StepStick + carrier with screw terminals | 1 | $15-23 | Motor driver |
 | 22 mm e-stop, 1NC + 1NO | 1 | $10-18 | Hard stop at the base station |
 | Inline blade fuse holder + 3 A fuses | 1 | $2-5 | Wiring protection |
-| 100 µF 35 V capacitor, 1 k resistor, terminal block, Dupont leads | 1 set | about $6 | Driver VM, UART, base wiring |
 | GX16 9-pin solder plug + panel socket | 2 pairs | about $17 for 2 pairs | Quick disconnects at both chain ends |
-| Cable chain, 10 x 10 mm, R28, 1 m lengths | 3 | $30-40 (listings about €11 each) | Moving cable |
-| 6063 U-channel 1-1/4 x 1-1/4 x 1/8 in., 8 ft and 6 ft (Zoro) | 2 | about $83 ($42.19 + $40.39) | Trough |
-| Disc magnets 20 x 3 mm, N52, about 4.9 kg pull | 16 (a 20-pack) | $10-20 (estimate) | Trough brackets to the web |
-| **Total** | | **about $172-212** | |
+| Cable chain, 10 x 10 mm, R28, 1 m lengths | 3 | $25-40 (estimate) | Moving cable |
+| Disc magnets 20 x 3 mm, N52 | about 12 (or John's spares) | $10-15 (estimate) | Cradles to the web |
+| **Total** | | **see `docs/SHOPPING_LIST.md`, about $80-135** | |
 
-Over the $30 flag: the U-channel (about $83 for two pieces) and the chain (about $30-40).
-Both serve the no-dangling-cable requirement. A local metal supplier may sell the channel
-for less, and a printed trough is possible but would mean about a dozen joined sections.
-Every other item is under $30.
+Over the $30 flag: possibly the chain, depending on the listing. The aluminum channel is
+gone (2026-11-17), replaced by printed cradles. Every other item is under $30.
 Dropped since 2026-11-13: the M18 dock, the disconnect board, the voltage divider, the
 battery tray, and (with the Uno) the ESP32 and the 5 V buck. The chain, channel and magnets still need exact parts picked (size check
 between chain and channel before buying).

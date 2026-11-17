@@ -103,10 +103,9 @@ LAYOUT_SVG = """
 BLOCK_MERMAID = """
 flowchart LR
   mini["Mac Mini, 3 ft away"] -- "USB: commands and 5 V" --> uno
-  subgraph base["Base station on the pole"]
-    psu["24 V supply"] --> fuse["Fuse 3 A"] --> bus["Terminal block"]
-    bus --> estop["E-stop NC"] --> drv["TMC2209"]
-    uno["Arduino Uno"] -- "STEP, DIR, EN, UART" --> drv
+  subgraph base["Base station, in the beam past the pole"]
+    psu["Printer PSU, 24 V"] -- "XT60" --> fuse["Fuse 3 A"] --> estop["E-stop NC"] --> drv["TMC2209 on breakout board"]
+    uno["Arduino Uno"] -- "STEP, DIR, EN" --> drv
     estop -. "aux NO" .-> uno
   end
   drv -- "GX16, Ethernet cable in the chain" --> mot["42HD4027-02 on the carriage"] --> belt["20T pulley on the 6 mm belt"]
@@ -116,10 +115,10 @@ PARTS = [
     ("part_mount", "Motor mount", "Redesigned · not printed",
      ["Pulley band and idlers centered on the belt at 35 mm (<code>belt_h</code>).",
       "Ears bolt to the walls' upper holes: 3x #10-24 x 3/4\" with nuts and washers.",
-      "Idler posts: 2x #10-24 x 1\", sized to a 5 mm idler bore. Spacer bosses touch the inner race only.",
+      "Idler posts: 2x #10-24 x 1\" (a #10 fits the idlers, measured). Spacer bosses touch the inner race only.",
       "Ear raised 1.5 mm to clear the deck end walls, and cut clear of the wheel rims. Both were clashes.",
       "Motor screws stay M3 x 8."],
-     ["idler bore 5 mm", "idler height 9 mm", "pulley 20T, 16 mm long", "rim diameter 50 mm"]),
+     []),
     ("part_mount_hw", "Motor mount with hardware", "Ghost hardware",
      ["Motor shaft down, pulley hub up toward the motor.",
       "Belt wraps the far side of the pulley and runs outside both idlers (omega)."], []),
@@ -128,21 +127,21 @@ PARTS = [
       "2x 8-32 x 3/4\" clamp screws with captive and jam nuts. The retention pin is an 8-32 x 1-1/4\".",
       "Belt channel 2.35 mm for a meshed pair. The old 2.9 mm let the teeth unmesh, so it didn't lock.",
       "Slide the clamp along the flange to tension the belt, about 15 N."], ["channel fit (test piece)"]),
-    ("part_chain_hw", "Chain side: bracket, channel, chain", "New · chain parts on the beam",
-     ["Looking at the non-motor side. The channel (grey) sits on magnet brackets (gold) on the web; the chain (green) lies in it in two layers and folds back at the end.",
-      "The carriage's chain bracket (green) comes up from the wall, over the channel, and holds the chain's moving end. Its tab carries the GX16 socket.",
-      "Swept clash check: brackets, channel and chain against every moving part, over the whole travel. Clear."], []),
-    ("part_trough", "Trough bracket (x8)", "New · not printed",
-     ["A plate on the web with two 20 x 3 mm disc magnets, and a shelf under the channel with a lip outside it.",
-      "A leg down to the bottom flange carries the weight; the magnets only stop it tipping. The leg is 8.8 mm clear of the wheels.",
-      "30 mm long. About 0.4 m apart, one straddling the channel joint. Nothing drilled."], ["chain 18 x 15 mm outside (listing)"]),
+    ("part_chain_hw", "Chain side: cradles, chain, chain bracket", "New · chain parts on the beam",
+     ["Looking at the non-motor side. Cradles (gold) on the web carry the chain (green) in two layers; it spans the gaps between them and folds back at the end. No channel.",
+      "The carriage's chain bracket (green) comes up from the wall, over the cradles, and holds the chain's moving end. Its tab carries the GX16 socket.",
+      "Swept clash check: cradles and chain against every moving part, over the whole travel. Clear."], []),
+    ("part_cradle", "Cradle (about 10)", "New · not printed · sag test first",
+     ["A plate on the web with one 20 x 3 mm disc magnet, glued in a pocket 0.1 mm shallower than the magnet so it touches the steel.",
+      "A floor and two walls guide both chain layers; the ends flare open so the fold rolls in without catching.",
+      "A leg down to the bottom flange carries the weight, 8.8 mm clear of the wheels. 60 mm long, about 0.3 m apart. Nothing drilled."], ["chain 14 x 17 mm outside (listing)", "magnet size: spares or 20 x 3 mm"]),
     ("part_chainbr", "Chain bracket (on the carriage)", "New · not printed",
      ["Ear bolts to the non-motor wall's upper holes with 3x #10-24 x 3/4\", cut clear of the wheel rims like the motor mount ear.",
-      "Arm over the channel, 0.5 mm above the chain, with two #6 slots for the chain's moving-end bracket.",
+      "Arm over the cradles, 0.5 mm above the chain, with two #6 slots for the chain's moving-end bracket.",
       "Tab with the GX16 socket. A short lead goes down the wall, under the deck and up to the motor on the other side."], []),
-    ("part_endcap", "Channel end cap (pole end)", "New · not printed",
-     ["Slides over the channel's pole end. The cable leaves through the slot in its end wall.",
-      "The chain's fixed-end bracket screws to the channel floor just inside it."], []),
+    ("part_endcradle", "End cradle (pole end)", "New · not printed",
+     ["The cradle at the pole end, with an end wall. The chain's fixed-end bracket screws to its floor with two #6-32 x 1/2\".",
+      "The cable leaves through the slot in the end wall toward the base station."], []),
     ("part_channel_test", "Belt channel test piece", "New · print first",
      ["Slots 2.15, 2.35, 2.55 mm. Notches mark them 1, 2, 3.",
       "The right slot takes a meshed belt pair by hand and won't let it pull apart sideways.",
@@ -285,7 +284,7 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <div class="panel scroll"><table class="wide">
 <tr><th>Part</th><th>Choice</th><th>Why</th></tr>
 <tr><td>Controller</td><td class="rec">Arduino Uno (on hand) · chosen</td><td>USB to the Mini, 3 ft away: commands and power over one cable, no Wi-Fi to set up. Safety rules are our own tested firmware.</td></tr>
-<tr><td>Driver</td><td class="rec">TMC2209 (buy) · approved</td><td>Run current set over UART (0.8 A), quiet, 4.75-29 V. In the base station.</td></tr>
+<tr><td>Driver</td><td class="rec">TMC2209 on a breakout board (buy) · standalone</td><td>Current set once on its trim pot (0.8 A), step size on the board's switches. Quiet, 4.75-29 V. In the base station.</td></tr>
 <tr><td>Motor</td><td>42HD4027-02 (on hand)</td><td>0.4 N·m, 1.5 A (seller listings). The 42HD2037-04 has no data; not used.</td></tr>
 <tr><td>Power</td><td>Printer PSU, 24 V 17 A, closed case with IEC inlet (on hand)</td><td>Nothing to charge. The Uno runs on the Mini's USB power.</td></tr>
 <tr><td>E-stop</td><td>22 mm, 1NC + 1NO, on the base station</td><td>NC breaks motor power; NO tells the firmware. Logic stays up to report.</td></tr>
@@ -334,16 +333,15 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <h2 id="bom">To buy (not ordered)</h2>
 <div class="panel scroll"><table>
 <tr><th>Item</th><th class="r">Approx.</th></tr>
-<tr><td>TMC2209 StepStick + carrier</td><td class="r">$15-23</td></tr>
-<tr><td>22 mm e-stop, 1NC + 1NO</td><td class="r">$10-18</td></tr>
-<tr><td>Fuse holder, fuses, cap, resistor, terminals, leads</td><td class="r">$8-11</td></tr>
-<tr><td>GX16 9-pin plug + socket, 2 pairs</td><td class="r">about $17</td></tr>
-<tr><td>Cable chain, 10 x 10 mm R28, 3 x 1 m (over $30)</td><td class="r">$30-40</td></tr>
-<tr><td>U-channel 1-1/4 x 1-1/4 x 1/8 in., 8 ft + 6 ft (Zoro; over $30)</td><td class="r">about $83</td></tr>
-<tr><td>Disc magnets 20 x 3 mm N52, 20-pack</td><td class="r">$10-20 est.</td></tr>
-<tr><td><b>Total</b></td><td class="r"><b>$172-212</b></td></tr>
+<tr><td>TMC2209 driver 4-pack + breakout board</td><td class="r">$21-35</td></tr>
+<tr><td>GX16 9-pin plug + socket, 5 sets</td><td class="r">$12-20</td></tr>
+<tr><td>Cable chain, 10 x 10 mm R28, 3 x 1 m</td><td class="r">$25-40</td></tr>
+<tr><td>Disc magnets 20 x 3 mm, 20-pack (if spares fall short)</td><td class="r">$10-15</td></tr>
+<tr><td>22 mm e-stop, 1NO + 1NC</td><td class="r">$8-15</td></tr>
+<tr><td>Fuse holder + 3 A fuses</td><td class="r">$5-10</td></tr>
+<tr><td><b>Total</b></td><td class="r"><b>$80-135</b></td></tr>
 </table>
-<p class="sum">Listings found 2026-11-13 to 11-16, plus estimates. The channel (about $83) and chain are over the $30 flag; a local metal supplier may be cheaper for the channel. On hand: printer PSU, Arduino Uno, stranded Ethernet cable (5 mm), 14 AWG wire, belt, pulleys, idlers, motor, kit fasteners, Nanos, the printer board, PETG. Dropped: the M18 dock, disconnect board, divider, battery tray, ESP32 and 5 V buck.</p></div>
+<p class="sum">Amazon listings in <code>docs/SHOPPING_LIST.md</code>; prices are estimates. The aluminum channel is gone (printed cradles instead), and the standalone driver drops the terminal block, capacitor and resistor. On hand: printer PSU and XT60 mate, Arduino Uno and USB cable, Ethernet cable, 14 AWG wire, belt kit, motor, kit fasteners, PETG.</p></div>
 </section>
 
 <section aria-labelledby="meas">

@@ -1,25 +1,28 @@
 // ============================================================
 // chain_parts.scad — cable chain parts on the non-motor side (-X)
 //
-// Layout (docs/DECISIONS.md, 2026-11-16): a 10 x 10 mm cable chain in an
-// aluminum U-channel held on the web, fixed end at the pole end, moving
-// end on the carriage. Three printed parts:
+// Layout (docs/DECISIONS.md, 2026-11-16/17): a 10 x 10 mm cable chain on
+// the web, fixed end at the pole end, moving end on the carriage. No
+// channel: the chain bends only one way, so its lower run spans the gaps
+// between short cradles, and the upper run rides on the lower run.
+// Three printed parts:
 //
-//   trough_bracket()   one about every 0.4 m. A plate on the web with two
-//                      20 x 3 mm disc magnets, a shelf under the channel, a
-//                      lip outside it, and a leg down to the bottom flange
-//                      that carries the weight, so the magnets only keep it
-//                      from tipping. Nothing drilled.
+//   cradle()           one about every 0.3 m. A plate on the web with one
+//                      20 x 3 mm disc magnet, a cradle (floor and two walls)
+//                      that guides both chain runs, flared ends so the fold
+//                      rolls in without catching, and a leg down to the
+//                      bottom flange that carries the weight. Nothing drilled.
+//   end_cradle()       the cradle at the pole end, with an end wall: the
+//                      chain's fixed-end bracket screws to its floor (#6) and
+//                      the cable leaves through a slot.
 //   chain_bracket()    on the carriage: an ear on the wall's upper holes
 //                      (#10-24, like the motor mount ear), an arm over the
-//                      channel that the chain's moving end bolts under, and
+//                      cradles that the chain's moving end bolts under, and
 //                      a tab with the GX16 socket.
-//   chain_end_cap()    slides over the channel's pole end; holds the chain's
-//                      fixed end and gives the cable a strain-relief slot.
 //
-// Bought parts (envelopes here): 1-1/4 x 1-1/4 x 1/8 in. 6063 U-channel;
-// 10 x 10 mm chain, R28, about 18 x 15 mm outside (listing values, GUESS
-// until the chain is in hand).
+// Test before printing all of them: lay the chain across two blocks 0.3 m
+// apart and push the fold along by hand. If it sags or snags, the fallback
+// is cheap plastic strips held by printed holders (John, 2026-11-17).
 //
 // Coordinates follow s8_beam.scad. Parts are drawn on the -X side; u = -x
 // is the distance from the web centerline on that side.
@@ -30,35 +33,36 @@ use <s8_beam.scad>
 
 $fa = 4; $fs = 0.4;
 
-// ---- Bought parts ----------------------------------------------
-ch_w = 1.25 * inch;    // channel outside width (u direction)
-ch_h = 1.25 * inch;    // channel outside height
-ch_t = 0.125 * inch;   // wall and floor
-chn_w = 18;            // chain outside width (listing, GUESS)
-chn_h = 15;            // chain outside height (listing, GUESS)
-chn_r = 28;            // chain bend radius (R28)
+// ---- Bought part ------------------------------------------------
+chn_w = 17;            // chain outside width (Klanata listing 14 x 17, GUESS)
+chn_h = 14;            // chain outside height
+chn_r = 28;            // bend radius (R28)
 
-// ---- Trough bracket ---------------------------------------------
-tb_plate = 5;          // plate on the web
-tb_len   = 30;         // along the beam
-tb_shelf = 4;          // shelf under the channel
-tb_lip   = 2.5;        // lip outside the channel
-tb_lip_h = 8;
-tb_leg_u0 = 11;        // leg, clear of the web fillet (it ends near u = 10.3)
-tb_leg_u1 = 16;        // and clear of the wheels (they start at u = 24.8)
-tb_plate_y0 = 22;      // plate bottom, above the fillet
-mag_d = 20; mag_h = 3; // disc magnets
-mag_fit = 0.4;
-mag_y = [38, 82];
+// ---- Cradle -------------------------------------------------------
+cr_plate  = 5;         // plate on the web; it is also the cradle's inner wall
+cr_len    = 60;        // along the beam
+cr_floor  = 4;
+cr_wall   = 3;         // outer wall
+cr_gap    = 1.5;       // chain to each wall
+cr_flare  = 8;         // lead-in at each end of the floor and walls
+cr_y0     = 66;        // floor underside
+cr_wall_top = 6;       // walls stop this far below the chain top, under the carriage arm
+cr_leg_u0 = 11;        // leg, clear of the web fillet (it ends near u = 10.3)
+cr_leg_u1 = 16;        // and clear of the wheels (they start at u = 24.8)
+cr_plate_y0 = 22;      // plate bottom, above the fillet
+mag_d = 20; mag_h = 3; // disc magnet
+mag_y = 52;            // magnet center height
+mag_depth = mag_h - 0.1;   // pocket 0.1 mm shallower: the magnet touches the web
+mag_fit = 0.3;         // diameter clearance; glue it in
 
-ch_u0 = half_tw + tb_plate;      // channel's web-side outer face
-ch_u1 = ch_u0 + ch_w;            // channel's outer face
-ch_y0 = 67;                      // channel underside
-ch_top = ch_y0 + ch_h;
-chn_u0 = ch_u0 + (ch_w - chn_w) / 2;   // chain centered in the channel
-chn_low = ch_y0 + ch_t;                // lower run bottom
+cr_u0   = half_tw + cr_plate;          // inner face of the cradle (plate face)
+chn_u0  = cr_u0 + cr_gap;              // chain inner face
+cr_u1   = chn_u0 + chn_w + cr_gap;     // outer wall inner face
+cr_u2   = cr_u1 + cr_wall;             // outer wall outer face
+chn_low = cr_y0 + cr_floor;            // lower run bottom
 chn_up  = chn_low + chn_h + 0.4;       // upper run bottom
 chn_top = chn_up + chn_h;              // upper run top: the moving end's height
+cr_top  = chn_top - cr_wall_top;
 fold_top = chn_low + 2 * chn_r + chn_h;
 
 // ---- Carriage chain bracket -----------------------------------------
@@ -70,54 +74,82 @@ cb_arm_t  = 6;
 cb_arm_hz = 12;
 cb_arm_y0 = chn_top + 0.5;
 cb_arm_u0 = chn_u0 - 1;
-cb_tab_u  = [40, 62];  // GX16 tab, beside the channel
+cb_tab_u  = [40, 62];  // GX16 tab, beside the chain
 cb_tab_h  = 32;
 gx16_hole = 16.3;      // GX16 panel thread
 cb_end_slot = [chn_u0 + chn_w/2, 20];  // chain end bracket screw slots: u center, spread
 cb_rim_clear = rim_d/2 + 1.5;
 cb_x1 = plate_x - 0.05;                // ear outer face (against the wall), as u
 
-// ---- End cap ------------------------------------------------------------
-ec_len  = 25;
-ec_wall = 2.5;
-ec_fit  = 0.4;
+// ---- End cradle ---------------------------------------------------------
+ec_wall = 4;           // end wall at the pole end
+ec_slot = 9;           // cable slot width
 
-assert(tb_leg_u1 < 24.8 - 5, "Bracket leg too close to the wheels");
-assert(ch_u1 + tb_lip < 50.8, "Channel and lip stick out past the flange tip");
-assert(fold_top < 203.2 - fsurf(ch_u0) - 5, "Chain fold hits the top flange");
-assert(cb_arm_y0 > ch_top, "Chain bracket arm below the channel top");
-echo(str("Channel u ", ch_u0, "-", ch_u1, ", y ", ch_y0, "-", ch_top,
-         "; chain top ", chn_top, "; fold top ", fold_top,
-         "; leg to wheel ", 24.8 - tb_leg_u1, " mm"));
+assert(cr_leg_u1 < 24.8 - 5, "Cradle leg too close to the wheels");
+assert(cr_u2 < 50.8, "Cradle sticks out past the flange tip");
+assert(fold_top < 203.2 - fsurf(cr_u0) - 5, "Chain fold hits the top flange");
+assert(cb_arm_y0 > cr_top, "Chain bracket arm below the cradle walls");
+assert(mag_y + mag_d/2 < cr_y0 && mag_y - mag_d/2 > cr_plate_y0, "Magnet outside the plate");
+echo(str("Cradle u ", cr_u0, "-", cr_u2, ", floor ", cr_y0, "-", chn_low, ", walls to ", cr_top,
+         "; chain top ", chn_top, "; fold top ", fold_top, "; leg to wheel ", 24.8 - cr_leg_u1, " mm"));
 
 // u-coordinates helper: draw on +u, mirror to -X
 module chain_side() mirror([1, 0, 0]) children();
 
-// ---- Trough bracket ------------------------------------------------------
-module trough_bracket_2d() {
+// ---- Cradle --------------------------------------------------------------
+// Cross-section in (u, y).
+module cradle_2d() {
     union() {
-        // plate on the web
-        translate([half_tw, tb_plate_y0]) square([tb_plate, ch_top - tb_plate_y0]);
-        // shelf under the channel, with the outer lip
-        translate([half_tw, ch_y0 - tb_shelf]) square([ch_u1 + tb_lip - half_tw, tb_shelf]);
-        translate([ch_u1, ch_y0 - 0.01]) square([tb_lip, tb_lip_h]);
+        // plate on the web, up to the cradle wall top
+        translate([half_tw, cr_plate_y0]) square([cr_plate, cr_top - cr_plate_y0]);
+        // floor
+        translate([half_tw, cr_y0]) square([cr_u2 - half_tw, cr_floor]);
+        // outer wall
+        translate([cr_u1, cr_y0]) square([cr_wall, cr_top - cr_y0]);
         // leg down to the flange, foot follows the 1:6 slope
-        polygon([[tb_leg_u0, fsurf(tb_leg_u0)], [tb_leg_u1, fsurf(tb_leg_u1)],
-                 [tb_leg_u1, ch_y0 - tb_shelf + 0.01], [tb_leg_u0, ch_y0 - tb_shelf + 0.01]]);
+        polygon([[cr_leg_u0, fsurf(cr_leg_u0)], [cr_leg_u1, fsurf(cr_leg_u1)],
+                 [cr_leg_u1, cr_y0 + 0.01], [cr_leg_u0, cr_y0 + 0.01]]);
         // gusset, plate to leg
-        polygon([[half_tw + tb_plate - 0.01, tb_plate_y0], [tb_leg_u0 + 0.01, fsurf(tb_leg_u0) + 8],
-                 [tb_leg_u0 + 0.01, ch_y0 - tb_shelf], [half_tw + tb_plate - 0.01, ch_y0 - tb_shelf]]);
+        polygon([[half_tw + cr_plate - 0.01, cr_plate_y0], [cr_leg_u0 + 0.01, fsurf(cr_leg_u0) + 8],
+                 [cr_leg_u0 + 0.01, cr_y0], [half_tw + cr_plate - 0.01, cr_y0]]);
     }
 }
 
-module trough_bracket() {
-    chain_side() difference() {
-        translate([0, 0, -tb_len/2]) linear_extrude(height = tb_len) trough_bracket_2d();
-        // magnet pockets in the face against the web
-        for (y = mag_y)
-            translate([half_tw - 0.01, y, 0]) rotate([0, 90, 0])
-                cylinder(d = mag_d + mag_fit, h = mag_h + 0.2);
+// The chain-facing surfaces flare open at both ends, so the fold rolls in.
+module cradle_flares() {
+    for (s = [-1, 1])
+        translate([0, 0, s * cr_len / 2])
+            hull() {
+                // floor top drops and walls open out by cr_flare/2 at the very end
+                translate([cr_u0 - cr_flare/2, chn_low - cr_flare/2, -0.01]) cube([cr_u1 - cr_u0 + cr_flare, 60, 0.02]);
+                translate([cr_u0, chn_low, -s * cr_flare]) cube([cr_u1 - cr_u0, 60, 0.02]);
+            }
+}
+
+module cradle_body() {
+    difference() {
+        translate([0, 0, -cr_len/2]) linear_extrude(height = cr_len) cradle_2d();
+        cradle_flares();
+        // magnet pocket in the face against the web
+        translate([half_tw - 0.01, mag_y, 0]) rotate([0, 90, 0])
+            cylinder(d = mag_d + mag_fit, h = mag_depth + 0.01);
     }
+}
+
+module cradle() chain_side() cradle_body();
+
+// ---- End cradle (pole end) ------------------------------------------------
+// End wall at -Z (the pole side). The chain's fixed-end bracket screws to the
+// floor with two #6-32 x 1/2" and nuts; the cable leaves through the slot.
+module end_cradle() chain_side() difference() {
+    union() {
+        cradle_body();
+        translate([half_tw, cr_y0, -cr_len/2 - ec_wall]) cube([cr_u2 - half_tw, cr_top - cr_y0, ec_wall]);
+    }
+    translate([chn_u0 + chn_w/2 - ec_slot/2, chn_low, -cr_len/2 - ec_wall - 1]) cube([ec_slot, 60, ec_wall + 2]);
+    for (dz = [-15, 5])
+        translate([chn_u0 + chn_w/2, cr_y0 - 1, dz]) rotate([-90, 0, 0])
+            cylinder(d = bolt_hole(no6_d), h = cr_floor + 2);
 }
 
 // ---- Carriage chain bracket -------------------------------------------------
@@ -130,7 +162,7 @@ module chain_bracket() {
             // thicker above the wheel rims
             translate([cb_x1 - 2 * cb_ear_t, cb_thick_y, -cb_arm_hz])
                 cube([2 * cb_ear_t, cb_arm_y0 + cb_arm_t - cb_thick_y, 2 * cb_arm_hz]);
-            // arm over the channel
+            // arm over the cradles
             translate([cb_arm_u0, cb_arm_y0, -cb_arm_hz])
                 cube([cb_x1 - cb_arm_u0, cb_arm_t, 2 * cb_arm_hz]);
             // GX16 tab, facing along the beam
@@ -156,29 +188,7 @@ module chain_bracket() {
     }
 }
 
-// ---- Channel end cap (pole end) --------------------------------------------
-module chain_end_cap() {
-    chain_side() difference() {
-        translate([ch_u0 - ec_wall - ec_fit, ch_y0 - ec_wall - ec_fit, -ec_wall])
-            cube([ch_w + 2 * (ec_wall + ec_fit), ch_h + ec_wall + ec_fit, ec_len + ec_wall]);
-        // sleeve over the channel
-        translate([ch_u0 - ec_fit, ch_y0 - ec_fit, 0])
-            cube([ch_w + 2 * ec_fit, ch_h + ec_fit + 1, ec_len + 1]);
-        // cable slot through the end wall, at the lower run
-        translate([chn_u0 + chn_w/2 - 4, chn_low, -ec_wall - 1])
-            cube([8, ch_h, ec_wall + 2]);
-    }
-}
-
-// ---- Ghosts: channel and chain ---------------------------------------------
-module channel_ghost(len, z0 = 0) {
-    color("Silver", 0.7) chain_side() translate([0, 0, z0]) linear_extrude(height = len)
-        difference() {
-            translate([ch_u0, ch_y0]) square([ch_w, ch_h]);
-            translate([ch_u0 + ch_t, ch_y0 + ch_t]) square([ch_w - 2 * ch_t, ch_h]);
-        }
-}
-
+// ---- Ghost: the chain -------------------------------------------------------
 // Lower run from z_fixed to the fold at z_bend, upper run back to the carriage at z_car.
 module chain_ghost(z_fixed, z_bend, z_car) {
     color("SeaGreen", 0.9) chain_side() {
@@ -193,7 +203,7 @@ module chain_ghost(z_fixed, z_bend, z_car) {
 }
 
 // ---- Sweeps for the clash check: a part's profile along the whole beam -------
-module trough_sweep(z0, len) chain_side() translate([0, 0, z0]) linear_extrude(height = len) trough_bracket_2d();
+module cradle_sweep(z0, len) chain_side() translate([0, 0, z0]) linear_extrude(height = len) cradle_2d();
 module chain_runs_sweep(z0, len) chain_side() translate([0, 0, z0]) linear_extrude(height = len) {
     translate([chn_u0, chn_low]) square([chn_w, chn_h]);
     translate([chn_u0, chn_up]) square([chn_w, chn_h]);
@@ -201,9 +211,8 @@ module chain_runs_sweep(z0, len) chain_side() translate([0, 0, z0]) linear_extru
 
 demo_chain = true;
 if (demo_chain) {
-    s8_beam(length = 300);
-    for (z = [40, 260]) translate([0, 0, z]) color("Goldenrod") trough_bracket();
-    channel_ghost(300);
-    translate([0, 0, 150]) color("MediumSeaGreen") chain_bracket();
-    color("Tan") chain_end_cap();
+    s8_beam(length = 360);
+    for (z = [60, 300]) translate([0, 0, z]) color("Goldenrod") cradle();
+    translate([0, 0, 180]) color("MediumSeaGreen") chain_bracket();
+    chain_ghost(40, 300, 180);
 }

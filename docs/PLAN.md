@@ -169,8 +169,13 @@ system design is `docs/SYSTEM_DESIGN.md`; the mockups page is linked in `CLAUDE.
 - [x] `[claude]` Design the chain parts (`scad/chain_parts.scad`): trough brackets with a leg
   and magnets, the carriage chain bracket with the GX16 socket, the channel end cap.
   Swept clash check against every moving part passes. Added to the mockups.
-- [ ] `[remote]` `blocks: shopping list` Review the chain parts and the chain and channel
-  pick on the mockups page.
+- [x] `[remote]` Review the chain parts. 2026-11-17: drop the aluminum channel (cost, rough
+  finish); printed cradles carry the chain. Fallback: plastic strips in printed holders.
+- [x] `[claude]` Redesign as cradles (`scad/chain_parts.scad`): cradle, end cradle, chain
+  bracket. Swept clash check passes.
+- [ ] `[home]` `blocks: printing the cradles` Sag test when the chain arrives: lay it across
+  two blocks 0.3 m apart and push the fold along by hand. Watch for sag or snagging.
+- [ ] `[remote]` `blocks: shopping list` Find the spare magnets: size and count.
 - [ ] `[claude]` Design the base station for the beam pocket past the pole (PSU 255 x 115 x
   50 mm, about 4 ft of beam): magnet mounts for the PSU and a flat printed electronics box
   (fuse, terminals, Uno, driver, e-stop, XT60 in, GX16 socket, USB), with a wiring layout.

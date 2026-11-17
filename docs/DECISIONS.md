@@ -299,3 +299,22 @@ fillet and the wheels (8.8 mm clear of the wheels), so the flange carries the ch
 weight. Two 20 x 3 mm disc magnets in the plate against the web only stop it tipping
 outward. Eight brackets about 0.4 m apart, one straddling the channel joint. A lip on the
 shelf keeps the channel from sliding outward; the plate keeps it off the web.
+
+**2026-11-17: Cradles instead of a channel.**
+John found the 1-1/4 in. aluminum channel about $80 per 72 in. on Amazon and rough. A cable
+chain bends only one way, so its lower run can span gaps between short supports, and the
+upper run rides on the lower run. So: printed cradles about 0.3 m apart (about 11), each
+with a floor and two walls that guide both runs, flared ends so the fold rolls in, a leg to
+the flange that carries the weight, and one 20 x 3 mm magnet against the web. An end cradle
+at the pole end holds the chain's fixed end. No channel to buy. Replaces the channel and the
+trough brackets from 2026-11-16. Chain: 10 x 10 mm R28 (Klanata listing, 14 x 17 mm outside).
+Test first: lay the chain across two blocks 0.3 m apart and push the fold along by hand.
+Reopen: if the chain sags or snags between cradles. Fallback (John): cheap plastic strips
+held by printed holders.
+
+**2026-11-17: The TMC2209 runs standalone (step/dir) on a breakout board.**
+John agreed after the electronics walkthrough. Motor current is set once with a meter on
+the board's trim pot (about 1.1 V for 0.8 A, to confirm against the board's manual at the
+bench test); step size on the board's switches (16 microsteps). No UART link from the Uno,
+so no terminal block, separate capacitor, or 1 k resistor, and no software current setting
+(not needed). Power: PSU XT60 -> 3 A fuse -> e-stop NC -> breakout board.

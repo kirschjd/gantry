@@ -2,10 +2,10 @@
 """Cable chain concept drawings: build/chain_concept.html.
 
 Layout decided 2026-11-16: base station in the beam pocket past the pole, cable chain anchored at the pole end,
-running in an aluminum U-channel held on the web by magnet brackets, non-motor side.
+carried by printed cradles on the web (2026-11-17: no channel), non-motor side.
 
 1. End view (looking along the beam), to scale, from the same numbers as the SCAD.
-2. Close-up: the raised trough and the wheel below it.
+2. Close-up: a cradle and the wheel below it.
 3. Side view: how the pole-anchored chain folds as the carriage travels.
 
 Concept only: the trough brackets, carriage chain bracket and fixed-end bracket are not
@@ -23,15 +23,16 @@ AXLE, X_IN, X_RIM, RIM_W, HUB_W = 27.683, 24.8, 52.8, 6, 4
 R_SML, R_BIG, R_RIM, R_HUB = 17, 19.5, 25, 11
 PLATE_X, WALL_T, WALL_TOP, WALL_BOT = 62.8, 10, 40, -23.5
 DECK_T, DECK_WALL = 6, 12
-# Raised trough, chain side (-X). Aluminum U-channel 1 x 1 in., 1/8 in. wall.
-CH_OUT, CH_T = 31.75, 3.175
-BR_T = 5.0                         # magnet bracket plate on the web (magnet set into it)
-TR_X0 = -(HW + BR_T)               # channel's web-side outer face
-TR_X1 = TR_X0 - CH_OUT             # channel's outer face
-TR_Y0 = 67.0                       # channel underside
-BR_SHELF = 4.0                     # bracket shelf under the channel
-# Chain placeholder: 10 x 10 mm inside, about 17 x 14 mm outside (GUESS until picked)
-CHAIN_W, CHAIN_H = 18.0, 15.0
+# Cradle envelope, chain side (-X), matching scad/chain_parts.scad: the plate face at
+# HW + 5, the outer wall's outer face at about 31.4 mm, the floor underside at 66 mm.
+CH_OUT, CH_T = 23.0, 3.0           # cradle width beyond the plate face; wall thickness
+BR_T = 5.0                         # plate on the web (magnet set into it)
+TR_X0 = -(HW + BR_T)               # plate face (cradle inner wall)
+TR_X1 = TR_X0 - CH_OUT             # outer wall's outer face
+TR_Y0 = 70.0                       # floor top
+BR_SHELF = 4.0                     # floor thickness
+# Chain: 10 x 10 mm inside, 14 x 17 mm outside (Klanata listing; GUESS until in hand)
+CHAIN_W, CHAIN_H = 17.0, 14.0
 
 
 def fs(x):  # bottom flange top surface
@@ -87,18 +88,21 @@ class View:
         return "".join(out)
 
     def trough(self):
-        """Magnet bracket, U-channel and both chain layers, chain side."""
-        o = [self.rect(-HW, 22, TR_X0, TR_Y0 + CH_OUT, "bracketp"),                        # plate on the web
-             self.rect(-11, fs(11), -16, TR_Y0 - BR_SHELF, "bracketp"),                   # leg to the flange
-             self.rect(TR_X0, 22, -11, TR_Y0 - BR_SHELF, "bracketp"),                     # gusset
-             self.rect(TR_X0, TR_Y0 - BR_SHELF, TR_X1 - 2, TR_Y0, "bracketp"),              # shelf under channel
-             self.rect(-HW - 0.2, TR_Y0 + 4, -HW - 3.2, TR_Y0 + 18, "magnet"),              # cup magnet
-             self.rect(TR_X0, TR_Y0, TR_X1, TR_Y0 + CH_T, "channel"),                       # channel floor
-             self.rect(TR_X0, TR_Y0, TR_X0 - CH_T, TR_Y0 + CH_OUT, "channel"),
-             self.rect(TR_X1, TR_Y0, TR_X1 + CH_T, TR_Y0 + CH_OUT, "channel")]
-        c0 = TR_X0 - CH_T - 1.0
-        o.append(self.rect(c0, TR_Y0 + CH_T + 0.2, c0 - CHAIN_W, TR_Y0 + CH_T + 0.2 + CHAIN_H, "chain"))
-        o.append(self.rect(c0, TR_Y0 + CH_T + 0.4 + CHAIN_H, c0 - CHAIN_W, TR_Y0 + CH_T + 0.4 + 2 * CHAIN_H, "chain"))
+        """Cradle (as in scad/chain_parts.scad) and both chain layers, chain side."""
+        u0 = HW + 5                     # plate face = cradle inner wall
+        cu0 = u0 + 1.5                  # chain inner face
+        cu1 = cu0 + CHAIN_W + 1.5       # outer wall inner face
+        y0, fl = 66, 4                  # floor underside, thickness
+        low = y0 + fl
+        top = low + 2 * CHAIN_H + 0.4 - 6
+        o = [self.rect(-HW, 22, -u0, top, "bracketp"),                     # plate on the web
+             self.rect(-11, fs(11), -16, y0, "bracketp"),                  # leg to the flange
+             self.rect(-u0, 22, -11, y0, "bracketp"),                      # gusset
+             self.rect(-HW, y0, -(cu1 + 3), low, "bracketp"),               # floor
+             self.rect(-cu1, y0, -(cu1 + 3), top, "bracketp"),              # outer wall
+             self.rect(-HW - 0.1, 42, -HW - 3.0, 62, "magnet")]             # disc magnet
+        o.append(self.rect(-cu0, low + 0.2, -(cu0 + CHAIN_W), low + 0.2 + CHAIN_H, "chain"))
+        o.append(self.rect(-cu0, low + 0.6 + CHAIN_H, -(cu0 + CHAIN_W), low + 0.6 + 2 * CHAIN_H, "chain"))
         return "".join(o)
 
 
@@ -144,7 +148,7 @@ def end_view():
 def zoom_view():
     v = View(6.0, 330, 650)
     o = ['<svg viewBox="0 0 420 600" class="diagram" role="img" aria-labelledby="zv-t">',
-         '<title id="zv-t">Close-up of the raised trough above the wheel</title>',
+         '<title id="zv-t">Close-up of a cradle above the wheel</title>',
          '<defs><clipPath id="zc"><rect x="0" y="0" width="420" height="600"/></clipPath>'
          '<marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow"/></marker></defs>'
          '<g clip-path="url(#zc)">']
@@ -160,9 +164,9 @@ def zoom_view():
     o.append(v.text(TR_X0 - CH_T - 1 - CHAIN_W / 2, TR_Y0 + CH_T + 1.5 * CHAIN_H - 1, "upper run", "small"))
     o.append(v.text(-30, 30, "wheel", "small", "end"))
     o.append(v.text(-1, 102, "web", "small", "end"))
-    o.append(v.text(-6.5, TR_Y0 + 21, "magnets", "small", "start"))
+    o.append(v.text(-6.5, TR_Y0 + 21, "magnet", "small", "start"))
     o.append(v.text(-20, TR_Y0 - 10, "bracket", "small", "middle"))
-    o.append(v.text(-40, TR_Y0 + CH_OUT + 3, "U-channel", "small", "start"))
+    o.append(v.text(-40, 96, "cradle", "small", "start"))
     o.append('</g></svg>')
     return "".join(o)
 
@@ -211,13 +215,13 @@ def side_view():
         o.append(f'<line x1="{X(c)}" y1="{y_bf - 34}" x2="{X(c)}" y2="{y_up}" class="bracketline"/>')
         if i == 0:
             o.append(f'<text x="{X(700)}" y="{y_tf + 18}" class="small" text-anchor="start">top flange</text>')
-            o.append(f'<text x="{X(700)}" y="{y_floor - 32}" class="small" text-anchor="start">trough on the web, inside the beam</text>')
+            o.append(f'<text x="{X(700)}" y="{y_floor - 32}" class="small" text-anchor="start">cradles on the web, inside the beam</text>')
             o.append(f'<text x="{X(700)}" y="{y_bf + 20}" class="small" text-anchor="start">bottom flange: the wheels ride here</text>')
             o.append(f'<text x="{bx0 + 4}" y="{y_tf + 40}" class="small" text-anchor="start">base station</text>')
             o.append(f'<text x="{xp + 10}" y="{y_bf + 40}" class="small" text-anchor="start">pole</text>')
     yl = 20 + 3 * row_h + 4
-    items = [("chainpath", "chain (in the trough)"), ("feed", "short fixed cable from the base station"),
-             ("troughline", "trough (U-channel on magnet brackets)"), ("fixed", "chain fixed end, pole end")]
+    items = [("chainpath", "chain (on the cradles)"), ("feed", "short fixed cable from the base station"),
+             ("troughline", "cradles about 0.3 m apart (the chain spans the gaps)"), ("fixed", "chain fixed end, pole end")]
     for k, (cls, t) in enumerate(items):
         xx, yy = left + (k % 2) * 430, yl + (k // 2) * 22
         if cls == "fixed":
@@ -235,10 +239,10 @@ CALLOUTS = [
     "Motor side: belt, pulley, two idlers, motor on the mount. Unchanged.",
     "Chain side: empty today, clear along the run (John, 2026-11-16).",
     "Motor and pulley at belt height. The idlers sit behind and in front of the pulley (dashed).",
-    "Trough bracket: a printed plate on the web with two disc magnets, a shelf under the channel, and a leg down to the flange that carries the weight. Eight, about 0.4 m apart. No drilling.",
-    "Aluminum U-channel, 1-1/4 x 1-1/4 in., with both chain layers in it. Chain 10 x 10 mm inside, about 18 x 15 mm outside.",
-    "Carriage chain bracket (dashed): bolts to the wall's upper holes like the motor mount ear, rises past the wheels, reaches over the channel, and drops into it to hold the chain's moving end.",
-    "Wheels, well below the trough. The bracket's ear sits between the two wheels along the beam, as the motor mount ear does.",
+    "Cradle: a printed plate on the web with a disc magnet, a floor and walls that guide the chain, and a leg down to the flange that carries the weight. About 10, 0.3 m apart. No drilling.",
+    "The chain in two layers inside the cradle walls: 10 x 10 mm inside, about 14 x 17 mm outside. Between cradles it spans the gap on its own.",
+    "Carriage chain bracket (dashed): bolts to the wall's upper holes like the motor mount ear, rises past the wheels, reaches over the cradles, and holds the chain's moving end from above.",
+    "Wheels, well below the cradles. The bracket's ear sits between the two wheels along the beam, as the motor mount ear does.",
     "Deck: the lowest part of the carriage now that the battery tray is gone.",
     "GX16 socket on the bracket: the chain cable plugs in here, and a short lead goes to the motor.",
 ]
@@ -295,7 +299,7 @@ ul.plain{{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.93rem}}
 .dim{{font:600 13px var(--mono)}}
 .dimline{{stroke:var(--ink);stroke-width:1.2}}
 .arrow{{fill:var(--ink)}}
-.troughline{{stroke:var(--trough);stroke-width:4}}
+.troughline{{stroke:var(--brk);stroke-width:5;stroke-dasharray:6 22}}
 .feed{{fill:none;stroke:var(--feed);stroke-width:2}}
 .pole{{fill:var(--steel)}}
 .basebox{{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}}
@@ -317,18 +321,18 @@ ul.plain{{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.93rem}}
 
 <section>
 <h2>1. Looking along the beam</h2>
-<p>The motor and belt use one side of the web. The chain uses the other side, in a U-channel held on the web by magnet brackets, above the wheels.</p>
+<p>The motor and belt use one side of the web. The chain uses the other side, carried by printed cradles on the web, above the wheels.</p>
 <div class="fig">{end_view()}</div>
 <ol class="notes">{"".join(f"<li>{c}</li>" for c in CALLOUTS)}</ol>
 </section>
 
 <section>
-<h2>2. The trough and the wheel</h2>
-<p>Close-up of the chain side. The channel sits above the wheels. Only each bracket's leg comes down to the flange, between the web fillet and the wheels, 8.8 mm clear of them. The leg carries the weight; the magnets keep the bracket from tipping.</p>
+<h2>2. A cradle and the wheel</h2>
+<p>Close-up of the chain side. The cradle sits above the wheels, about {CLEAR:.0f} mm above the treads. Only its leg comes down to the flange, between the web fillet and the wheels, 8.8 mm clear of them. The leg carries the weight; the magnet keeps the cradle from tipping.</p>
 <div class="fig zoomwrap">{zoom_view()}</div>
 <ul class="plain">
-<li>Two 20 x 3 mm disc magnets sit in the bracket plate against the web. Paint between them costs some grip, but they only resist tipping, not the weight.</li>
-<li>The 1-1/4 in. channel is 25.4 mm wide inside, so the 18 mm chain has about 3.7 mm per side. The top layer stands about 2 mm above the channel walls, which is fine.</li>
+<li>One disc magnet sits in the plate, glued in a pocket a hair shallower than the magnet so it touches the web. It only resists tipping, not the weight.</li>
+<li>Between cradles nothing is under the chain: its links can't bend downward, so the lower layer spans the 0.3 m gap. That gets tested by hand before all the cradles are printed.</li>
 </ul>
 </section>
 
@@ -339,7 +343,7 @@ ul.plain{{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.93rem}}
 <ul class="plain">
 <li>Carriage near the pole: the chain is mostly folded over itself, with the fold about halfway down the beam.</li>
 <li>Carriage at the far end: the chain is stretched out flat, with the fold at the carriage.</li>
-<li>About 3 m of chain and 2.9 m of trough. The only fixed cable is the short run inside the beam from the base station to the chain's fixed end.</li>
+<li>About 3 m of chain on about 10 cradles. The only fixed cable is the short run inside the beam from the base station to the chain's fixed end.</li>
 </ul>
 </section>
 </div>

@@ -17,8 +17,8 @@ PROBES = {
     "clash_mount_beam": "motor bracket vs. beam",
     "clash_drive_carriage": "motor, pulley, idlers vs. carriage and beam",
     "clash_chainbr_carriage": "chain bracket vs. carriage and beam",
-    "clash_trough_carriage": "trough brackets, channel, chain (swept along the beam) vs. every moving part",
-    "clash_trough_beam": "trough bracket vs. beam (magnet face may touch the web: under 1 mm^3)",
+    "clash_trough_carriage": "cradles and chain (swept along the beam) vs. every moving part",
+    "clash_trough_beam": "cradle vs. beam (face and foot touch the steel: under 1 mm^3)",
 }
 TOL_MM3 = 1.0
 

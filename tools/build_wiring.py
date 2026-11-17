@@ -20,10 +20,8 @@ WIREVIZ = ROOT / ".venv/bin/wireviz"
 LABELS = {
     "psu": "Printer PSU P400W24V, 24 V 17 A (XT60 out)",
     "fuse": "Blade fuse 3 A",
-    "terminal": "Terminal block",
     "estop": "E-stop 22 mm, 1NC + 1NO (base station)",
-    "driver": "TMC2209 on carrier",
-    "vm_cap": "100 uF 35 V",
+    "driver": "TMC2209 on breakout board (standalone)",
     "uno": "Arduino Uno (USB to the Mac Mini)",
     "gx16_base": "GX16-9 socket, base station",
     "gx16_car": "GX16-9 socket, carriage",

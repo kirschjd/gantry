@@ -16,9 +16,8 @@ the pole, a cable chain anchored at the pole end in a raised, magnet-mounted tro
 Ethernet cable with GX16 connectors, and the Arduino Uno on USB to the Mini (replacing the
 ESP32 and Wi-Fi).
 
-- **Chain parts review.** Claude picked a 10 x 10 mm R28 chain in a 1-1/4 in. U-channel and
-  designed the brackets (mockups page). The channel is about $83 for two pieces; a local
-  metal supplier may be cheaper. OK to put on the shopping list?
+- **Magnets.** John may have spare magnets: their size and count set the cradle pockets.
+  About 12 are needed (one per cradle). Otherwise a 20-pack of 20 x 3 mm discs.
 
 ## Needs John (checks for Phase 2)
 
