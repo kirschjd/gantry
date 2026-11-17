@@ -170,14 +170,13 @@ system design is `docs/SYSTEM_DESIGN.md`; the mockups page is linked in `CLAUDE.
 - [ ] `[claude]` `blocks: printing` Design the chain parts: trough brackets with magnets, the
   carriage chain bracket (with the GX16 socket), the chain fixed-end bracket. Clash-check
   against the wheels. Add them to the mockups.
-- [ ] `[claude]` Design the base station: a printed electronics box (fuse, terminals, Uno,
-  driver, e-stop, XT60 in, GX16 socket, USB) and a pole mount for it and the PSU, with a
-  wiring layout. Needs the PSU's outside size and the pole type.
-- [ ] `[home]` `blocks: printing the motor mount` Last checks, about 10 min: wheel flange
-  diameter (calipers), which motors are 42HD4027-02 and their shaft lengths, the drive
-  motor's coil pairs, the PSU's outside size, the pole type, an XT60 mate. Answered
-  2026-11-16: Ethernet cable (stranded, 5 mm), idlers (#10 fits, toothed, 8.5 mm tall,
-  17.8 mm flange, 12 mm teeth), pulley (Zeelo listing), PSU, screws, USB cable.
+- [ ] `[claude]` `blocked by: PSU size, beam past the pole` Design the base station for the
+  beam pocket past the pole: magnet mounts for the PSU and a flat printed electronics box
+  (fuse, terminals, Uno, driver, e-stop, XT60 in, GX16 socket, USB), with a wiring layout.
+- [ ] `[home]` `blocks: base station design` Last checks: the 42HD4027-02's shaft length, the
+  PSU's outside size, the beam's length and clearance past the pole, and whether 1.9 m is
+  fine for the e-stop. Answered 2026-11-16: wheel flange 50 mm, one 42HD4027-02 (three
+  2037s), Ethernet cable, idlers, pulley, PSU, steel pole, XT60 mate, screws, USB cable.
 - [ ] `[claude]` `blocked by: measuring trip` Replace the GUESS values, rerun the checks and
   renders.
 - [ ] `[remote]` `blocks: printing the anchors` Approve printing the belt-channel test piece.
@@ -187,7 +186,8 @@ system design is `docs/SYSTEM_DESIGN.md`; the mockups page is linked in `CLAUDE.
 - [ ] `[claude]` Mini-side service: relays jog commands from John's phone to the Uno over
   USB, and is where Claude's control will plug in later.
 - [ ] `[home]` Bench test on the desk first (base station electronics and the motor through
-  the chain cable, no belt), with a written procedure.
+  the chain cable, no belt), with a written procedure. Includes finding the motor's coil
+  pairs.
 - [ ] `[home]` Install, with a written procedure: base station, trough and chain, belt anchors
   and belt, motor mount. Log any deviations.
 - [ ] `[home]` Demo: John jogs the carriage remotely along the full beam.

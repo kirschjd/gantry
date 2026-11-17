@@ -29,7 +29,7 @@ GUESS marks a value read from a photo, a listing, or a typical catalog value, no
 ```mermaid
 flowchart LR
   mini["Mac Mini, about 3 ft away"] -- "USB: serial commands and 5 V" --> uno
-  subgraph base["Base station, on the pole by the outlet"]
+  subgraph base["Base station, in the beam pocket past the pole"]
     psu["Printer PSU, 24 V 17 A"] -- "XT60" --> fuse["Fuse 3 A"] --> bus["Terminal block"]
     bus --> estop["E-stop NC"] --> drv["TMC2209"]
     uno["Arduino Uno"] -- "STEP, DIR, EN, UART" --> drv
@@ -56,7 +56,7 @@ that needs wiring, setting or resetting is in the base station at standing heigh
 | Trough brackets | Not designed yet | Printed, one about every 0.5 m, cup magnet on the web. Trough floor about 70 mm above the bottom flange. |
 | Chain bracket on the carriage | Not designed yet | Bolts to the non-motor wall's upper holes (mirror of the motor mount ear), reaches up into the trough, holds the chain's moving end and the carriage GX16 socket. |
 | Chain fixed-end bracket | Not designed yet | At the pole end of the trough. |
-| Base station | Not designed yet | On the pole by the outlet. The printer PSU (already enclosed) mounts beside a small electronics box, about 160 x 120 x 60 mm, that holds the fuse, terminals, Uno, driver, e-stop, XT60 power in, GX16 socket, and USB to the Mini. Printable. |
+| Base station | Not designed yet | In the I-beam's pocket on the far side of the pole, outside the travel, held with magnets. The printer PSU (already enclosed) and a small printed electronics box (fuse, terminals, Uno, driver, e-stop, XT60 in, GX16 socket, USB to the Mini). Each pocket is about 47 mm deep and 175 mm tall, so the box is laid out flat against the web. |
 | Battery tray | **Removed** 2026-11-16 | Not needed with a base station. Lowest point is the deck again, about 1.8 m above the floor. |
 
 **Cable chain layout** (see the cable chain page):
@@ -123,7 +123,7 @@ USB isolator.
 
 ## 4. Power (decided: wall power, 2026-11-16)
 
-- **Supply (decided 2026-11-16):** the printer's PSU, a Chenglian P400W24V: 24 V, 17 A max,
+- **Supply (decided 2026-11-16):** the printer's PSU, in the beam pocket past the pole, a Chenglian P400W24V: 24 V, 17 A max,
   in a closed metal case with a temperature-controlled fan. Mains comes in through its own
   IEC C14 inlet with a fuse and on/off switch (voltage switch set to 115 V), so it needs only
   a standard power cord from the pole-end outlet. Its 24 V comes out on an XT60 plug, which
@@ -205,7 +205,8 @@ order time. Nothing is ordered.
 | 14 AWG fine-stranded wire | Base station power wiring; a future heavy pair in the chain | John, 2026-11-16 |
 | 6 mm GT2 belt, 15 ft | Omega belt (3.2 m needed) | C6, C7 |
 | Zeelo GT2 kit: 4x 20T 5 mm bore pulleys, 4x idlers, 8 springs, 4 clamp blocks (belt 5 m) | Pulley, 2 idlers; spares | Listing (John, 2026-11-16); idler bore and pulley length still to measure |
-| 42HD4027-02 stepper (and a 42HD2037-04) | Drive motor | Photos 07, 11, 12 |
+| 42HD4027-02 stepper (only one) | Drive motor | Photos 11, 12; John, 2026-11-16 |
+| 3x 42HD2037-04 steppers | Not used (no data); possible spare after a resistance check | Photo 07; John, 2026-11-16 |
 | Fgruh #6/#8/#10 and 8-32 kits | All new fasteners | Photos 13, 14 |
 | Arduino Uno | Controller, in the base station | C10 |
 | Arduino Nanos | Spares; bench tests | C10 |
@@ -213,6 +214,7 @@ order time. Nothing is ordered.
 | M3 x 8 screws | Motor to mount | John, 2026-11-16 |
 | Printer PSU, Chenglian P400W24V (24 V, 17 A, IEC inlet, XT60 out) | The 24 V supply | John's photos, 2026-11-16 |
 | IEC power cord | PSU to the outlet | Assumed on hand (the printer's); confirm |
+| Female XT60 from the printer harness | PSU into the electronics box | John, 2026-11-16 |
 | Neptune printer mainboard | Fallback controller | C3 |
 | PETG | Printed parts | Workshop |
 
@@ -221,7 +223,6 @@ order time. Nothing is ordered.
 | Item | Qty | Approx. price | Why |
 |---|---|---|---|
 | TMC2209 StepStick + carrier with screw terminals | 1 | $15-23 | Motor driver |
-| XT60 female socket or pigtail | 1 | $2-5 | PSU into the box (skip if the printer harness has one) |
 | 22 mm e-stop, 1NC + 1NO | 1 | $10-18 | Hard stop at the base station |
 | Inline blade fuse holder + 3 A fuses | 1 | $2-5 | Wiring protection |
 | 100 µF 35 V capacitor, 1 k resistor, terminal block, Dupont leads | 1 set | about $6 | Driver VM, UART, base wiring |
@@ -229,7 +230,7 @@ order time. Nothing is ordered.
 | Cable chain, about 10 x 10 mm inside, 3 m | 1 | $20-35 (estimate) | Moving cable |
 | Aluminum U-channel, 1 x 1 in., 1/8 in. wall, 4 ft (Everbilt 800177) | 3 | $40-60 (estimate) | Trough |
 | Cup magnets with screw hole, about 10 kg pull | 6-8 | $8-15 (estimate) | Trough brackets to the web |
-| **Total** | | **about $120-184** | |
+| **Total** | | **about $118-179** | |
 
 Over the $30 flag: the U-channel set and possibly the chain, depending on the listing.
 Both are needed for the no-dangling-cable requirement. Every other item is under $30.

@@ -267,3 +267,19 @@ enclosed, so it needs only a standard power cord: no cover or mains wiring. It m
 the pole beside a small electronics box and plugs into it by its XT60. The box's 3 A fuse
 stays: the PSU can deliver 17 A, far more than the box wiring can carry.
 Replaces the sealed wall supply fallback.
+
+**2026-11-16: The base station sits in the I-beam's pocket, on the far side of the pole.**
+John's choice: not on the pole. The beam continues past the pole, outside the carriage's
+travel, and the space between its flanges there is unused. The printer PSU and the
+electronics box mount in that pocket with magnets (the beam is steel; no drilling), close to
+the chain's fixed end at the pole end, so the fixed cable is short. Limits: each side's
+pocket is only about 47 mm deep from the web to the flange tip and about 175 mm tall, so
+parts may stand a little proud of the flange tips; that's fine outside the travel. The
+e-stop on the box ends up about 1.9 m above the floor; reachable, to be confirmed.
+Replaces "on the pole" in the 2026-11-16 option B decision.
+
+**2026-11-16: The drive motor is the only 42HD4027-02.**
+John has one 42HD4027-02 and three 42HD2037-04. The 4027 has known ratings (1.5 A,
+0.4 N·m from listings) and drives the gantry. There is no identical spare; a 2037 could
+stand in only after its phase resistance is measured. Its coil pairs get checked at the
+bench test, not before.

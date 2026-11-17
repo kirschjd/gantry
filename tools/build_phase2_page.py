@@ -68,36 +68,35 @@ def pin_table():
 LAYOUT_SVG = """
 <svg viewBox="0 0 1000 300" role="img" aria-labelledby="lay-t" class="diagram">
 <title id="lay-t">Beam layout, side view</title>
-<!-- horizontal to scale: 1000 px = 3400 mm, x0 = 60 px at the first anchor -->
+<!-- schematic: travel to scale (about 0.29 px/mm); the beam past the pole is not -->
 <line x1="20" y1="70" x2="980" y2="70" class="beam"/>
-<text x="24" y="58" class="lab">S8 beam, bottom flange</text>
-<rect x="60" y="62" width="12" height="20" class="anchor"/>
+<text x="700" y="58" class="lab">S8 beam, bottom flange</text>
+<rect x="24" y="38" width="66" height="28" class="basebox"/>
+<text x="24" y="28" class="lab">base station, in the beam past the pole</text>
+<line x1="90" y1="62" x2="496" y2="62" class="chainl"/>
+<text x="300" y="54" class="lab chaint" text-anchor="middle">cable chain, inside the beam on the web</text>
+<rect x="104" y="62" width="12" height="20" class="anchor"/>
 <rect x="958" y="62" width="12" height="20" class="anchor"/>
-<text x="66" y="104" class="lab" text-anchor="middle">anchor</text>
+<text x="110" y="104" class="lab" text-anchor="middle">anchor</text>
 <text x="964" y="104" class="lab" text-anchor="middle">anchor</text>
-<line x1="72" y1="78" x2="958" y2="78" class="belt"/>
-<text x="515" y="94" class="lab" text-anchor="middle">6 mm GT2 belt, static, about 3050 mm between anchors</text>
+<line x1="116" y1="78" x2="958" y2="78" class="belt"/>
+<text x="540" y="94" class="lab" text-anchor="middle">6 mm GT2 belt, static, about 3050 mm between anchors</text>
 <rect x="470" y="70" width="53" height="22" class="carriage"/>
-<line x1="52" y1="64" x2="496" y2="64" class="chainl"/>
-<text x="270" y="56" class="lab chaint" text-anchor="middle">cable chain, inside the beam on the web, fixed end at the pole</text>
 <text x="496" y="116" class="lab" text-anchor="middle">carriage</text>
-<line x1="102" y1="150" x2="940" y2="150" class="dim"/>
-<line x1="102" y1="142" x2="102" y2="158" class="dim"/>
+<line x1="140" y1="150" x2="940" y2="150" class="dim"/>
+<line x1="140" y1="142" x2="140" y2="158" class="dim"/>
 <line x1="940" y1="142" x2="940" y2="158" class="dim"/>
-<text x="521" y="144" class="num" text-anchor="middle">2850 mm travel, carriage center (B1)</text>
+<text x="540" y="144" class="num" text-anchor="middle">2850 mm travel, carriage center (B1)</text>
 <line x1="20" y1="268" x2="980" y2="268" class="floor"/>
 <text x="24" y="288" class="lab">floor</text>
 <line x1="880" y1="70" x2="880" y2="268" class="dim"/>
 <text x="872" y="200" class="num" text-anchor="end">1830 mm to flange (B2)</text>
-<line x1="540" y1="92" x2="540" y2="268" class="dim2"/>
-<text x="548" y="200" class="num">about 1806 mm under the deck</text>
-<line x1="40" y1="20" x2="40" y2="268" class="pole"/>
-<text x="46" y="34" class="lab">pole end</text>
-<rect x="48" y="150" width="40" height="34" class="basebox"/>
-<text x="96" y="166" class="lab">base station: supply, Uno, driver, e-stop; USB to the Mini</text>
-<line x1="52" y1="64" x2="52" y2="150" class="chainl"/>
-<rect x="48" y="226" width="30" height="20" class="outlet"/>
-<text x="84" y="240" class="lab">outlet, 40 cm from the beam</text>
+<line x1="600" y1="92" x2="600" y2="268" class="dim2"/>
+<text x="608" y="230" class="num">about 1806 mm under the deck</text>
+<line x1="98" y1="74" x2="98" y2="268" class="pole"/>
+<text x="106" y="180" class="lab">pole</text>
+<rect x="108" y="226" width="30" height="20" class="outlet"/>
+<text x="144" y="240" class="lab">outlet, 40 cm from the beam</text>
 </svg>
 """
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cable chain concept drawings: build/chain_concept.html.
 
-Layout decided 2026-11-16: base station on the pole, cable chain anchored at the pole end,
+Layout decided 2026-11-16: base station in the beam pocket past the pole, cable chain anchored at the pole end,
 running in an aluminum U-channel held on the web by magnet brackets, non-motor side.
 
 1. End view (looking along the beam), to scale, from the same numbers as the SCAD.
@@ -169,15 +169,16 @@ def side_view():
     """Side view of the whole beam at three carriage positions, chain fixed at the pole end.
     Vertical is stretched so the two chain layers show."""
     T = 2850.0
-    W, row_h, left = 1000, 210, 70
-    s = (W - 2 * left) / (T + 300)
+    W, row_h, left = 1000, 210, 40
+    s = (W - 2 * left) / (T + 750)
 
     def X(mm):
-        return left + 150 * s + (mm + T / 2) * s
+        return left + 600 * s + (mm + T / 2) * s
 
     F = -T / 2 - 100                  # chain fixed end, just past the pole-end travel limit
     L = T + 160                       # chain length (fold radius aside)
-    xa, xb = X(-T / 2 - 150), X(T / 2 + 150)
+    xa, xb = X(-T / 2 - 600), X(T / 2 + 150)   # beam continues past the pole
+    xp = X(-T / 2 - 150)                        # pole
     o = [f'<svg viewBox="0 0 {W} {row_h * 3 + 90}" class="diagram wide" role="img" aria-labelledby="sv-t">',
          '<title id="sv-t">Side view of the beam: how the pole-anchored chain folds as the carriage moves</title>']
     states = [(-T / 2, "Carriage at the pole end"), (0.0, "Carriage at mid-beam"), (T / 2, "Carriage at the far end")]
@@ -192,10 +193,11 @@ def side_view():
         o.append(f'<rect x="{xa}" y="{y_tf}" width="{xb - xa}" height="{y_bf - y_tf}" class="webband"/>')
         o.append(f'<rect x="{xa}" y="{y_tf - 7}" width="{xb - xa}" height="7" class="flange"/>')
         o.append(f'<rect x="{xa}" y="{y_bf}" width="{xb - xa}" height="7" class="flange"/>')
-        o.append(f'<rect x="{xa}" y="{y_bf + 7}" width="12" height="{row_h - 150}" class="pole"/>')
-        o.append(f'<rect x="{xa + 16}" y="{y_bf + 20}" width="42" height="26" class="basebox"/>')
+        o.append(f'<rect x="{xp - 6}" y="{y_bf + 7}" width="12" height="{row_h - 150}" class="pole"/>')
+        bx0, bx1 = X(-T / 2 - 580), X(-T / 2 - 190)
+        o.append(f'<rect x="{bx0}" y="{y_tf + 22}" width="{bx1 - bx0}" height="{y_bf - y_tf - 30}" class="basebox"/>')
         o.append(f'<line x1="{X(-T / 2 - 120)}" y1="{y_floor}" x2="{xb}" y2="{y_floor}" class="troughline"/>')
-        o.append(f'<path d="M {xa + 37} {y_bf + 20} L {xa + 37} {y_floor - 6} L {X(F)} {y_floor - 6}" class="feed"/>')
+        o.append(f'<path d="M {bx1} {y_floor - 6} L {X(F)} {y_floor - 6}" class="feed"/>')
         o.append(f'<rect x="{X(F) - 5}" y="{y_floor - 14}" width="10" height="14" class="fixed"/>')
         bend = (L + F + c) / 2
         rr = (y_low - y_up) / 2
@@ -209,9 +211,10 @@ def side_view():
             o.append(f'<text x="{X(700)}" y="{y_tf + 18}" class="small" text-anchor="start">top flange</text>')
             o.append(f'<text x="{X(700)}" y="{y_floor - 32}" class="small" text-anchor="start">trough on the web, inside the beam</text>')
             o.append(f'<text x="{X(700)}" y="{y_bf + 20}" class="small" text-anchor="start">bottom flange: the wheels ride here</text>')
-            o.append(f'<text x="{xa + 64}" y="{y_bf + 38}" class="small" text-anchor="start">base station on the pole</text>')
+            o.append(f'<text x="{bx0 + 4}" y="{y_tf + 40}" class="small" text-anchor="start">base station</text>')
+            o.append(f'<text x="{xp + 10}" y="{y_bf + 40}" class="small" text-anchor="start">pole</text>')
     yl = 20 + 3 * row_h + 4
-    items = [("chainpath", "chain (in the trough)"), ("feed", "cable from the base station (fixed)"),
+    items = [("chainpath", "chain (in the trough)"), ("feed", "short fixed cable from the base station"),
              ("troughline", "trough (U-channel on magnet brackets)"), ("fixed", "chain fixed end, pole end")]
     for k, (cls, t) in enumerate(items):
         xx, yy = left + (k % 2) * 430, yl + (k // 2) * 22
@@ -329,12 +332,12 @@ ul.plain{{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.93rem}}
 
 <section>
 <h2>3. How the chain folds as the carriage moves</h2>
-<p>The chain's fixed end is at the pole end, where the cable comes up from the base station. Its other end rides with the carriage. It folds back on itself once, and the upper layer always lies on the lower layer, so the trough is plain all the way along and nothing hangs.</p>
+<p>The base station sits in the beam's pocket on the far side of the pole, outside the travel. The chain's fixed end is just inside the pole, a short cable run from the base station. Its other end rides with the carriage. It folds back on itself once, and the upper layer always lies on the lower layer, so the trough is plain all the way along and nothing hangs.</p>
 <div class="fig scroll">{side_view()}</div>
 <ul class="plain">
 <li>Carriage near the pole: the chain is mostly folded over itself, with the fold about halfway down the beam.</li>
 <li>Carriage at the far end: the chain is stretched out flat, with the fold at the carriage.</li>
-<li>About 3 m of chain and 2.9 m of trough. The only fixed cable is the short run from the base station up the pole to the chain's fixed end.</li>
+<li>About 3 m of chain and 2.9 m of trough. The only fixed cable is the short run inside the beam from the base station to the chain's fixed end.</li>
 </ul>
 </section>
 </div>

@@ -19,7 +19,7 @@
       "on_hand": 4,
       "note": "Measured values are single readings on one wheel. The small tread diameter sets the axle height.",
       "dimensions": {
-        "rim_d": { "value": 50, "source": "nominal", "note": "Vendor value." },
+        "rim_d": { "value": 50, "source": "measured", "date": "2026-11-16", "note": "Flange, outer end. Caliper reading by John; vendor listing also says 50." },
         "rim_w": { "value": 6, "source": "measured", "date": "2026-10-28", "note": "Vendor said 7" },
         "tread_d_big": { "value": 39, "source": "nominal", "note": "Vendor value." },
         "tread_d_sml": { "value": 34, "source": "measured", "date": "2026-10-28", "note": "Vendor said 32." },
