@@ -27,10 +27,12 @@ design; each must be confirmed before its part is printed or bought.
 
 - **Ethernet cable:** stranded (patch cord) or solid? Outside diameter 5 mm or less? Cut
   the end and look, or read the jacket. Solid core can't go in the chain.
-- **Pulley:** tooth count (20T assumed), fits the motor shaft (5 mm bore assumed), overall
-  length (16 mm), toothed band width (7 mm). Sets the pulley height on the shaft.
-- **Idlers:** does a #10-24 screw pass through the bore (5 mm assumed)? Overall height
-  (9 mm) and belt-contact diameter (12 mm). A 3 mm bore needs M3 posts, which aren't on hand.
+- **Pulley:** 20T, 5 mm bore confirmed by the Zeelo kit listing (2026-11-16). Still to
+  measure: overall length (16 mm assumed) and toothed band width (7 mm). Sets the pulley
+  height on the shaft.
+- **Idlers:** the listing says 4 idlers but not their type or bore. Does a #10-24 screw pass
+  through the bore (5 mm assumed)? Smooth or toothed? Overall height (9 mm) and
+  belt-contact diameter (12 mm). A 3 mm bore needs M3 posts, which aren't on hand.
 - **Wheel rim diameter** (`rim_d`, nominal 50 mm). The motor-mount ear is cut clear of the
   rims, so it now depends on this number. The outer ear holes keep 2.6 mm of material at
   50 mm.

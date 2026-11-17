@@ -61,8 +61,8 @@ belt_anchor,boss_in,derived,later,,,
 belt_anchor,boss_bot,derived,later,,,
 belt_anchor,demo,helper,stay,,,Demo switch.
 gantry_params,belt_tooth_h,input,later,parts.belt.tooth_h,nominal,GT2 tooth height.
-gantry_params,pulley_teeth,input,later,parts.pulley.teeth,nominal,"GUESS: unmeasured, from photos or typical catalog values."
-gantry_params,pulley_bore,input,later,parts.pulley.bore,nominal,"GUESS: unmeasured, from photos or typical catalog values."
+gantry_params,pulley_teeth,input,later,parts.pulley.teeth,datasheet,"Zeelo kit listing (John, 2026-11-16)."
+gantry_params,pulley_bore,input,later,parts.pulley.bore,datasheet,"Zeelo kit listing (John, 2026-11-16)."
 gantry_params,pulley_len,input,later,parts.pulley.length,nominal,"GUESS: unmeasured, from photos or typical catalog values."
 gantry_params,pulley_band,input,later,parts.pulley.band,nominal,"GUESS: unmeasured, from photos or typical catalog values."
 gantry_params,pulley_hub_len,input,later,parts.pulley.hub_len,nominal,"GUESS: unmeasured, from photos or typical catalog values."

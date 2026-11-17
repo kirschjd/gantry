@@ -196,7 +196,7 @@ order time. Nothing is ordered.
 | Stranded Ethernet cable | Chain cable (about 5.5 m) | John, 2026-11-16 (check: stranded, ≤ 5 mm) |
 | 14 AWG fine-stranded wire | Base station power wiring; a future heavy pair in the chain | John, 2026-11-16 |
 | 6 mm GT2 belt, 15 ft | Omega belt (3.2 m needed) | C6, C7 |
-| 2x 20T GT2 pulleys, bearing idlers, springs, belt clamps | Pulley, 2 idlers | Photos 01, 04 (sizes GUESS) |
+| Zeelo GT2 kit: 4x 20T 5 mm bore pulleys, 4x idlers, 8 springs, 4 clamp blocks (belt 5 m) | Pulley, 2 idlers; spares | Listing (John, 2026-11-16); idler bore and pulley length still to measure |
 | 42HD4027-02 stepper (and a 42HD2037-04) | Drive motor | Photos 07, 11, 12 |
 | Fgruh #6/#8/#10 and 8-32 kits | All new fasteners | Photos 13, 14 |
 | M3 x 8 screws | Motor to mount | Assumed from the printer; confirm |
