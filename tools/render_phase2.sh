@@ -32,5 +32,11 @@ part part_mount        mount        60,0,140
 "$OPENSCAD" -D 'view="mount_hw"' --imgsize=1000,800 --projection=ortho --colorscheme=Tomorrow \
   --camera=25,0,45,70,0,140,330 -o "$OUT/part_mount_hw.png" phase2_views.scad 2>/dev/null &
 part part_channel_test channel_test 50,0,30
+part part_trough       trough       60,0,140
+part part_chainbr      chainbr      60,0,140
+part part_endcap       endcap       60,0,140
+"$OPENSCAD" -D 'view="chain_hw"' --imgsize=1000,800 --projection=ortho --colorscheme=Tomorrow \
+  --camera=-25,0,90,70,0,215,420 -o "$OUT/part_chain_hw.png" phase2_views.scad 2>/dev/null &
+cam asm_chain  assembly 350,0,60,62,0,35,520
 wait
 ls "$OUT"

@@ -128,6 +128,21 @@ PARTS = [
       "2x 8-32 x 3/4\" clamp screws with captive and jam nuts. The retention pin is an 8-32 x 1-1/4\".",
       "Belt channel 2.35 mm for a meshed pair. The old 2.9 mm let the teeth unmesh, so it didn't lock.",
       "Slide the clamp along the flange to tension the belt, about 15 N."], ["channel fit (test piece)"]),
+    ("part_chain_hw", "Chain side: bracket, channel, chain", "New · chain parts on the beam",
+     ["Looking at the non-motor side. The channel (grey) sits on magnet brackets (gold) on the web; the chain (green) lies in it in two layers and folds back at the end.",
+      "The carriage's chain bracket (green) comes up from the wall, over the channel, and holds the chain's moving end. Its tab carries the GX16 socket.",
+      "Swept clash check: brackets, channel and chain against every moving part, over the whole travel. Clear."], []),
+    ("part_trough", "Trough bracket (x8)", "New · not printed",
+     ["A plate on the web with two 20 x 3 mm disc magnets, and a shelf under the channel with a lip outside it.",
+      "A leg down to the bottom flange carries the weight; the magnets only stop it tipping. The leg is 8.8 mm clear of the wheels.",
+      "30 mm long. About 0.4 m apart, one straddling the channel joint. Nothing drilled."], ["chain 18 x 15 mm outside (listing)"]),
+    ("part_chainbr", "Chain bracket (on the carriage)", "New · not printed",
+     ["Ear bolts to the non-motor wall's upper holes with 3x #10-24 x 3/4\", cut clear of the wheel rims like the motor mount ear.",
+      "Arm over the channel, 0.5 mm above the chain, with two #6 slots for the chain's moving-end bracket.",
+      "Tab with the GX16 socket. A short lead goes down the wall, under the deck and up to the motor on the other side."], []),
+    ("part_endcap", "Channel end cap (pole end)", "New · not printed",
+     ["Slides over the channel's pole end. The cable leaves through the slot in its end wall.",
+      "The chain's fixed-end bracket screws to the channel floor just inside it."], []),
     ("part_channel_test", "Belt channel test piece", "New · print first",
      ["Slots 2.15, 2.35, 2.55 mm. Notches mark them 1, 2, 3.",
       "The right slot takes a meshed belt pair by hand and won't let it pull apart sideways.",
@@ -139,7 +154,8 @@ ASM = [("asm_wide", "Carriage on a shortened beam (700 mm), both anchors"),
        ("asm_under", "From below: the deck is the lowest part"),
        ("asm_end", "Looking along the beam"),
        ("asm_side", "Motor side, square on"),
-       ("asm_anchor", "Belt anchor on the flange tip")]
+       ("asm_anchor", "Belt anchor on the flange tip"),
+       ("asm_chain", "Chain side: channel, brackets, chain and the carriage's chain bracket")]
 
 
 def main():
@@ -248,7 +264,7 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 
 <section aria-labelledby="asm">
 <h2 id="asm">Carriage on the beam</h2>
-<p class="sum">The built carriage (blue walls, coral deck, wheels) is unchanged. New: motor mount and motor in the pocket, anchors at the beam ends. Belt in red. The cable chain, its trough and brackets aren't modeled yet; see the cable chain page.</p>
+<p class="sum">The built carriage (blue walls, coral deck, wheels) is unchanged. New: motor mount and motor in the pocket, anchors at the beam ends, and on the other side of the web the cable chain in its channel on magnet brackets. Belt in red, chain in green.</p>
 <div class="gallery">{asm}</div>
 </section>
 
@@ -319,16 +335,15 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <div class="panel scroll"><table>
 <tr><th>Item</th><th class="r">Approx.</th></tr>
 <tr><td>TMC2209 StepStick + carrier</td><td class="r">$15-23</td></tr>
-<tr><td>XT60 socket for the box (if the printer harness has none)</td><td class="r">$2-5</td></tr>
 <tr><td>22 mm e-stop, 1NC + 1NO</td><td class="r">$10-18</td></tr>
 <tr><td>Fuse holder, fuses, cap, resistor, terminals, leads</td><td class="r">$8-11</td></tr>
 <tr><td>GX16 9-pin plug + socket, 2 pairs</td><td class="r">about $17</td></tr>
-<tr><td>Cable chain, 10 x 10 mm, 3 m</td><td class="r">$20-35 est.</td></tr>
-<tr><td>Aluminum U-channel 1 x 1 in., 3 x 4 ft (Everbilt 800177)</td><td class="r">$40-60 est.</td></tr>
-<tr><td>Cup magnets, 6-8</td><td class="r">$8-15 est.</td></tr>
-<tr><td><b>Total</b></td><td class="r"><b>$120-184</b></td></tr>
+<tr><td>Cable chain, 10 x 10 mm R28, 3 x 1 m (over $30)</td><td class="r">$30-40</td></tr>
+<tr><td>U-channel 1-1/4 x 1-1/4 x 1/8 in., 8 ft + 6 ft (Zoro; over $30)</td><td class="r">about $83</td></tr>
+<tr><td>Disc magnets 20 x 3 mm N52, 20-pack</td><td class="r">$10-20 est.</td></tr>
+<tr><td><b>Total</b></td><td class="r"><b>$172-212</b></td></tr>
 </table>
-<p class="sum">Listings found 2026-11-13 to 11-16, plus estimates. The channel set (and maybe the chain) is over the $30 flag. On hand: printer PSU, Arduino Uno, stranded Ethernet cable (5 mm), 14 AWG wire, belt, pulleys, idlers, motor, kit fasteners, Nanos, the printer board, PETG. Dropped: the M18 dock, disconnect board, divider, battery tray, ESP32 and 5 V buck.</p></div>
+<p class="sum">Listings found 2026-11-13 to 11-16, plus estimates. The channel (about $83) and chain are over the $30 flag; a local metal supplier may be cheaper for the channel. On hand: printer PSU, Arduino Uno, stranded Ethernet cable (5 mm), 14 AWG wire, belt, pulleys, idlers, motor, kit fasteners, Nanos, the printer board, PETG. Dropped: the M18 dock, disconnect board, divider, battery tray, ESP32 and 5 V buck.</p></div>
 </section>
 
 <section aria-labelledby="meas">
@@ -341,7 +356,7 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <div class="panel scroll"><table>
 <tr><th>Check</th><th>Result</th></tr>
 <tr><td>Built carriage unchanged (golden meshes identical)</td><td class="pass">PASS</td></tr>
-<tr><td>Clashes: mount, motor, pulley, idlers vs. carriage and beam (chain parts not modeled yet)</td><td class="pass">PASS</td></tr>
+<tr><td>Clashes: mount, motor, pulley, idlers, chain bracket vs. carriage and beam; brackets, channel and chain swept along the whole travel</td><td class="pass">PASS</td></tr>
 <tr><td>Normal driving within the 6 mm working tension</td><td class="pass">PASS</td></tr>
 <tr><td>Belt on hand long enough</td><td class="pass">PASS</td></tr>
 <tr><td>Fastener fits (anchor screws, pin, idler posts) in SCAD asserts</td><td class="pass">PASS</td></tr>

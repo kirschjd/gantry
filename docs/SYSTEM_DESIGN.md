@@ -51,27 +51,31 @@ that needs wiring, setting or resetting is in the base station at standing heigh
 | `motor_mount` | Redesigned, not printed | Pulley and idler heights follow `belt_h` (35). Ears bolt to the motor-side wall's upper holes with #10-24 x 3/4". Idler posts #10-24 x 1" (5 mm idler bore, GUESS). Ear cut clear of the deck end walls and the wheel rims. Motor screws stay M3. |
 | `belt_anchor` x2 | Redesigned, not printed | 8-32 x 3/4" clamp screws with captive and jam nuts; 8-32 x 1-1/4" retention pin. Channel `belt_pair` 2.35 (the old 2.9 didn't lock). |
 | Belt channel test piece | New | Slots 2.15 / 2.35 / 2.55 mm. Print before the anchors. |
-| Cable chain | To buy | About 10 x 10 mm inside, about 3 m, fixed end at the pole end. |
-| Chain trough | To buy | Aluminum U-channel about 1 x 1 in. (Everbilt 800177 is 1/8 in. wall, 4 ft lengths: 3 pieces), full travel. |
-| Trough brackets | Not designed yet | Printed, one about every 0.5 m, cup magnet on the web. Trough floor about 70 mm above the bottom flange. |
-| Chain bracket on the carriage | Not designed yet | Bolts to the non-motor wall's upper holes (mirror of the motor mount ear), reaches up into the trough, holds the chain's moving end and the carriage GX16 socket. |
-| Chain fixed-end bracket | Not designed yet | At the pole end of the trough. |
+| Cable chain | To buy | 10 x 10 mm inside, about 18 x 15 mm outside (listing, confirm in hand), bend radius 28 mm, 3 x 1 m joined. Fixed end at the pole end. |
+| Chain trough | To buy | 6063 aluminum U-channel, 1-1/4 x 1-1/4 x 1/8 in. (25.4 x 28.6 mm inside), 8 ft + 6 ft cut to about 2.94 m total, one joint. |
+| `trough_bracket` x8 | Designed, not printed | `scad/chain_parts.scad`. Plate on the web with two 20 x 3 mm magnets, shelf under the channel with an outer lip, leg down to the flange that carries the weight. 30 mm long, about 0.4 m apart, one straddling the channel joint. Channel underside 67 mm above the flange. |
+| `chain_bracket` | Designed, not printed | Ear on the non-motor wall's upper holes (3x #10-24 x 3/4"), cut clear of the wheel rims like the motor mount ear; arm over the channel, 0.5 mm above the chain top, with two slots for the chain's moving-end bracket (#6); tab with the carriage GX16 socket. |
+| `chain_end_cap` | Designed, not printed | Sleeves over the channel's pole end; cable slot through its end wall. The chain's fixed-end bracket screws to the channel floor there. |
 | Base station | Not designed yet | In the I-beam's pocket on the far side of the pole (about 4 ft of beam there), outside the travel, held with magnets. The printer PSU (255 x 115 x 50 mm) on one side of the web, standing about 3 mm past the flange edges; a flat printed electronics box (fuse, terminals, Uno, driver, e-stop, XT60 in, GX16 socket, USB to the Mini) on the other. Each pocket is about 47 mm deep and 175 mm tall. E-stop on the box, about 1.9 m up (John: fine). |
 | Battery tray | **Removed** 2026-11-16 | Not needed with a base station. Lowest point is the deck again, about 1.8 m above the floor. |
 
 **Cable chain layout** (see the cable chain page):
 - The chain lies on its side of the web, inside the beam, in the U-channel. The channel's
-  underside is about 67 mm above the bottom flange, so the bracket shelf under it clears the
-  wheel treads (tops about 45-46 mm there) by about 18 mm, with no drilling.
+  underside is 67 mm above the bottom flange; only the brackets' legs come down to the
+  flange, between the web fillet and the wheels, 8.8 mm clear of the wheels. Nothing drilled.
+- Clash check (`tools/check_clashes.py`): the brackets, channel and both chain runs are swept
+  along the beam and checked against every moving part of the carriage, including the
+  chain bracket. All clear.
 - Fixed end at the pole end. The chain folds back on itself once; the upper run always lies
-  on the lower run, so no shelf is needed. The fold stands roughly 50-55 mm tall and stays
+  on the lower run, so no shelf is needed. With R28 the fold reaches 141 mm above the flange,
   well under the top flange (about 189 mm).
 - Chain length about the full travel plus the fold, about 3 m. The 10 x 10 opening leaves
   room to add a heavier power pair later without replacing the chain.
 
-Fastener use vs. the kits on hand (photos 13, 14): #10-24 x 3/4" 3 of 7, x 1" 2 of 5,
-#10 nuts 5 of 12; 8-32 x 3/4" 4 of 25, x 1-1/4" 2 of 12, #8 nuts 10 of 56. The chain and
-trough brackets will add a few more.
+Fastener use vs. the kits on hand (photos 13, 14): #10-24 x 3/4" 6 of 7 (3 motor mount, 3
+chain bracket), x 1" 2 of 5, #10 nuts 8 of 12; 8-32 x 3/4" 4 of 25, x 1-1/4" 2 of 12, #8 nuts
+10 of 56; #6-32 x 1/2" 2 of 26 for the chain's moving end, plus whatever its fixed-end
+bracket needs.
 
 **Drive check** (`tools/check_drive.py`, July chose 9 mm for headroom):
 
@@ -227,13 +231,15 @@ order time. Nothing is ordered.
 | Inline blade fuse holder + 3 A fuses | 1 | $2-5 | Wiring protection |
 | 100 µF 35 V capacitor, 1 k resistor, terminal block, Dupont leads | 1 set | about $6 | Driver VM, UART, base wiring |
 | GX16 9-pin solder plug + panel socket | 2 pairs | about $17 for 2 pairs | Quick disconnects at both chain ends |
-| Cable chain, about 10 x 10 mm inside, 3 m | 1 | $20-35 (estimate) | Moving cable |
-| Aluminum U-channel, 1 x 1 in., 1/8 in. wall, 4 ft (Everbilt 800177) | 3 | $40-60 (estimate) | Trough |
-| Cup magnets with screw hole, about 10 kg pull | 6-8 | $8-15 (estimate) | Trough brackets to the web |
-| **Total** | | **about $118-179** | |
+| Cable chain, 10 x 10 mm, R28, 1 m lengths | 3 | $30-40 (listings about €11 each) | Moving cable |
+| 6063 U-channel 1-1/4 x 1-1/4 x 1/8 in., 8 ft and 6 ft (Zoro) | 2 | about $83 ($42.19 + $40.39) | Trough |
+| Disc magnets 20 x 3 mm, N52, about 4.9 kg pull | 16 (a 20-pack) | $10-20 (estimate) | Trough brackets to the web |
+| **Total** | | **about $172-212** | |
 
-Over the $30 flag: the U-channel set and possibly the chain, depending on the listing.
-Both are needed for the no-dangling-cable requirement. Every other item is under $30.
+Over the $30 flag: the U-channel (about $83 for two pieces) and the chain (about $30-40).
+Both serve the no-dangling-cable requirement. A local metal supplier may sell the channel
+for less, and a printed trough is possible but would mean about a dozen joined sections.
+Every other item is under $30.
 Dropped since 2026-11-13: the M18 dock, the disconnect board, the voltage divider, the
 battery tray, and (with the Uno) the ESP32 and the 5 V buck. The chain, channel and magnets still need exact parts picked (size check
 between chain and channel before buying).
@@ -247,6 +253,8 @@ See `OPEN_QUESTIONS.md`; the Phase 2 ones are listed there and on the mockups pa
 - 42HD4027 ratings: [Motorobit 42HD4027-02](https://www.motorobit.com/nema-17-stepper-motor-42hd4027-02), [CRCibernética 42HD4027-01-A](https://www.crcibernetica.com/nema-17-stepper-motor-42hd4027-01-a/)
 - 6 mm GT2 working tension and break strength: [Naylamp GT2 belt sheet](https://naylampmechatronics.com/img/cms/000117/000117%20gt2-belt-B.pdf)
 - GX16 9-pin: [Phipps GX16-9, 2 pairs](https://www.phippselectronics.com/product/gx16-9-9-pin-metal-male-female-aviation-plug-connector-pack-of-2/), [Handsontec GX16 datasheet](https://handsontec.com/dataspecs/connector/GX16%20Cable.pdf)
-- U-channel: [Everbilt 1 x 1 x 1/8 in. x 48 in. aluminum trim channel, model 800177](https://homedepot.com/p/Everbilt-1-in-x-1-in-x-1-8-in-x-48-in-Aluminum-Trim-Channel-800177/204604760), [McMaster-Carr aluminum channels](https://mcmaster.com/products/aluminum-alloy-channels)
+- U-channel: [Zoro 6063 U-channel 1-1/4 x 1-1/4 x 1/8 in., 8 ft](https://www.zoro.com/zoro-select-u-channel-6063al-1-14-leg-1-14-inx8-ft-63ch125x125x125-96/i/G4334075/), [Zoro, 6 ft](https://www.zoro.com/zoro-select-aluminum-channel-6063-6-ft-overall-l-7006720/i/G405402673/); the 1 x 1 in. [Everbilt 800177](https://homedepot.com/p/Everbilt-1-in-x-1-in-x-1-8-in-x-48-in-Aluminum-Trim-Channel-800177/204604760) is too narrow inside
+- Chain: [ATO 10 x 10 mm drag chain (18 x 15 mm outside)](https://ato.com/cable-drag-chain-10-20mm), [Funduinoshop R28 10 x 10 mm, 1 m](https://funduinoshop.com/en/3d-printing/mechanics/drag-chains/drag-chain/cable-guide/cable-duct-r28-10x10mm)
+- Magnets: [Yourmagnets 20 x 3 mm N52](https://yourmagnets.net/product/neodymium-magnet-round-20mm-diameter-3mm-height-disc-n52), [Supermagnete 20 x 2 mm N52](https://supermagnete.pt/disc-magnets-neodymium/disc-magnet-20mm-2mm_S-20-02-N52N)
 - Neptune 2 board: [All3DP Neptune comparison](https://all3dp.com/1/elegoo-neptune-3d-printer-comparison/?critical=1)
 - Prices: [DigiKey TMC2209 SilentStepStick](https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/TMC2209SILENTSTEPSTICK/10232488), [Rokland LM2596](https://store.rokland.com/collections/price-0-50/products/lm2596-buck-converter-4-40v-to-1-25-37v-dc-dc-power-supply-module), [Parts Express fuse holder](https://www.parts-express.com/In-line-Mini-Blade-ATM-16-AWG-Fuse-Holder-150mm-x-2-070-676), [Zoro e-stops](https://www.zoro.com/dayton-emergency-stop-push-button-22-mm-1no1nc-red-30g258/i/G4985592)

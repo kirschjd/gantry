@@ -283,3 +283,19 @@ John has one 42HD4027-02 and three 42HD2037-04. The 4027 has known ratings (1.5 
 0.4 N·m from listings) and drives the gantry. There is no identical spare; a 2037 could
 stand in only after its phase resistance is measured. Its coil pairs get checked at the
 bench test, not before.
+
+**2026-11-16: Chain is 10 x 10 mm, R28; channel is 1-1/4 x 1-1/4 x 1/8 in.**
+Claude's pick, for John's review. A 10 x 10 mm chain is about 18 x 15 mm outside (listing).
+The 1 x 1 in. channel considered earlier is only 19 mm wide inside, half a millimeter per
+side, too tight. The 1-1/4 in. 6063 U-channel is 25.4 mm wide and 28.6 mm deep inside,
+so the chain has about 3.7 mm per side and both layers nearly fit inside the walls. Bend
+radius 28 mm rather than 18, which is gentler on the stranded Ethernet cable; the fold
+stands about 74 mm and stays well under the top flange. Two channel pieces (8 ft and 6 ft
+cut to length), one joint.
+
+**2026-11-16: Trough brackets carry their weight on a leg, not on the magnets.**
+Each printed bracket has a leg down to the bottom flange, inside the strip between the web
+fillet and the wheels (8.8 mm clear of the wheels), so the flange carries the channel's
+weight. Two 20 x 3 mm disc magnets in the plate against the web only stop it tipping
+outward. Eight brackets about 0.4 m apart, one straddling the channel joint. A lip on the
+shelf keeps the channel from sliding outward; the plate keeps it off the web.

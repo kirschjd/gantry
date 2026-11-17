@@ -97,3 +97,50 @@ phase2_views,show_len,helper,stay,,,Mockup beam length.
 belt_anchor,boss_over,input,later,assembly.belt_anchor.boss_over,design,"Boss above the belt top, holds the 8-32 pin."
 belt_anchor,clamp_reach,derived,later,,,
 belt_anchor,pin_grip,derived,later,,,
+chain_parts,$fa,helper,stay,,,Mesh smoothness.
+chain_parts,$fs,helper,stay,,,Mesh smoothness.
+chain_parts,ch_w,input,later,parts.u_channel.width,datasheet,1-1/4 in. 6063 U-channel (Zoro listing).
+chain_parts,ch_h,input,later,parts.u_channel.height,datasheet,1-1/4 in.
+chain_parts,ch_t,input,later,parts.u_channel.wall,datasheet,1/8 in.
+chain_parts,chn_w,input,later,parts.chain.outer_w,nominal,"GUESS: 10x10 chain listing, 18 mm."
+chain_parts,chn_h,input,later,parts.chain.outer_h,nominal,"GUESS: 10x10 chain listing, 15 mm."
+chain_parts,chn_r,input,later,parts.chain.bend_r,design,"R28, gentler on the Ethernet cable than R18."
+chain_parts,mag_d,input,later,parts.magnet.d,nominal,20 x 3 mm disc magnets.
+chain_parts,mag_h,input,later,parts.magnet.h,nominal,
+chain_parts,demo_chain,helper,stay,,,Demo switch.
+chain_parts,tb_plate,input,later,assembly.chain.tb_plate,design,New 2026-11-16. Never printed.
+chain_parts,tb_len,input,later,assembly.chain.tb_len,design,New 2026-11-16. Never printed.
+chain_parts,tb_shelf,input,later,assembly.chain.tb_shelf,design,New 2026-11-16. Never printed.
+chain_parts,tb_lip,input,later,assembly.chain.tb_lip,design,New 2026-11-16. Never printed.
+chain_parts,tb_lip_h,input,later,assembly.chain.tb_lip_h,design,New 2026-11-16. Never printed.
+chain_parts,tb_leg_u0,input,later,assembly.chain.tb_leg_u0,design,New 2026-11-16. Never printed.
+chain_parts,tb_leg_u1,input,later,assembly.chain.tb_leg_u1,design,New 2026-11-16. Never printed.
+chain_parts,tb_plate_y0,input,later,assembly.chain.tb_plate_y0,design,New 2026-11-16. Never printed.
+chain_parts,mag_fit,input,later,assembly.chain.mag_fit,design,New 2026-11-16. Never printed.
+chain_parts,mag_y,input,later,assembly.chain.mag_y,design,New 2026-11-16. Never printed.
+chain_parts,ch_y0,input,later,assembly.chain.ch_y0,design,New 2026-11-16. Never printed.
+chain_parts,cb_ear_t,input,later,assembly.chain.cb_ear_t,design,New 2026-11-16. Never printed.
+chain_parts,cb_ear_hz,input,later,assembly.chain.cb_ear_hz,design,New 2026-11-16. Never printed.
+chain_parts,cb_ear_y0,input,later,assembly.chain.cb_ear_y0,design,New 2026-11-16. Never printed.
+chain_parts,cb_arm_t,input,later,assembly.chain.cb_arm_t,design,New 2026-11-16. Never printed.
+chain_parts,cb_arm_hz,input,later,assembly.chain.cb_arm_hz,design,New 2026-11-16. Never printed.
+chain_parts,cb_tab_u,input,later,assembly.chain.cb_tab_u,design,New 2026-11-16. Never printed.
+chain_parts,cb_tab_h,input,later,assembly.chain.cb_tab_h,design,New 2026-11-16. Never printed.
+chain_parts,gx16_hole,input,later,assembly.chain.gx16_hole,design,New 2026-11-16. Never printed.
+chain_parts,ec_len,input,later,assembly.chain.ec_len,design,New 2026-11-16. Never printed.
+chain_parts,ec_wall,input,later,assembly.chain.ec_wall,design,New 2026-11-16. Never printed.
+chain_parts,ec_fit,input,later,assembly.chain.ec_fit,design,New 2026-11-16. Never printed.
+chain_parts,ch_u0,derived,later,,,
+chain_parts,ch_u1,derived,later,,,
+chain_parts,ch_top,derived,later,,,
+chain_parts,chn_u0,derived,later,,,
+chain_parts,chn_low,derived,later,,,
+chain_parts,chn_up,derived,later,,,
+chain_parts,chn_top,derived,later,,,
+chain_parts,fold_top,derived,later,,,
+chain_parts,cb_thick_y,derived,later,,,
+chain_parts,cb_arm_y0,derived,later,,,
+chain_parts,cb_arm_u0,derived,later,,,
+chain_parts,cb_end_slot,derived,later,,,
+chain_parts,cb_rim_clear,derived,later,,,
+chain_parts,cb_x1,derived,later,,,

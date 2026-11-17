@@ -24,14 +24,14 @@ R_SML, R_BIG, R_RIM, R_HUB = 17, 19.5, 25, 11
 PLATE_X, WALL_T, WALL_TOP, WALL_BOT = 62.8, 10, 40, -23.5
 DECK_T, DECK_WALL = 6, 12
 # Raised trough, chain side (-X). Aluminum U-channel 1 x 1 in., 1/8 in. wall.
-CH_OUT, CH_T = 25.4, 3.175
-BR_T = 4.5                         # magnet bracket plate on the web (magnet set into it)
+CH_OUT, CH_T = 31.75, 3.175
+BR_T = 5.0                         # magnet bracket plate on the web (magnet set into it)
 TR_X0 = -(HW + BR_T)               # channel's web-side outer face
 TR_X1 = TR_X0 - CH_OUT             # channel's outer face
 TR_Y0 = 67.0                       # channel underside
 BR_SHELF = 4.0                     # bracket shelf under the channel
 # Chain placeholder: 10 x 10 mm inside, about 17 x 14 mm outside (GUESS until picked)
-CHAIN_W, CHAIN_H = 17.0, 14.0
+CHAIN_W, CHAIN_H = 18.0, 15.0
 
 
 def fs(x):  # bottom flange top surface
@@ -88,7 +88,9 @@ class View:
 
     def trough(self):
         """Magnet bracket, U-channel and both chain layers, chain side."""
-        o = [self.rect(-HW, TR_Y0 - BR_SHELF - 6, TR_X0, TR_Y0 + CH_OUT, "bracketp"),       # plate on the web
+        o = [self.rect(-HW, 22, TR_X0, TR_Y0 + CH_OUT, "bracketp"),                        # plate on the web
+             self.rect(-11, fs(11), -16, TR_Y0 - BR_SHELF, "bracketp"),                   # leg to the flange
+             self.rect(TR_X0, 22, -11, TR_Y0 - BR_SHELF, "bracketp"),                     # gusset
              self.rect(TR_X0, TR_Y0 - BR_SHELF, TR_X1 - 2, TR_Y0, "bracketp"),              # shelf under channel
              self.rect(-HW - 0.2, TR_Y0 + 4, -HW - 3.2, TR_Y0 + 18, "magnet"),              # cup magnet
              self.rect(TR_X0, TR_Y0, TR_X1, TR_Y0 + CH_T, "channel"),                       # channel floor
@@ -158,7 +160,7 @@ def zoom_view():
     o.append(v.text(TR_X0 - CH_T - 1 - CHAIN_W / 2, TR_Y0 + CH_T + 1.5 * CHAIN_H - 1, "upper run", "small"))
     o.append(v.text(-30, 30, "wheel", "small", "end"))
     o.append(v.text(-1, 102, "web", "small", "end"))
-    o.append(v.text(-6.5, TR_Y0 + 21, "magnet", "small", "start"))
+    o.append(v.text(-6.5, TR_Y0 + 21, "magnets", "small", "start"))
     o.append(v.text(-20, TR_Y0 - 10, "bracket", "small", "middle"))
     o.append(v.text(-40, TR_Y0 + CH_OUT + 3, "U-channel", "small", "start"))
     o.append('</g></svg>')
@@ -233,8 +235,8 @@ CALLOUTS = [
     "Motor side: belt, pulley, two idlers, motor on the mount. Unchanged.",
     "Chain side: empty today, clear along the run (John, 2026-11-16).",
     "Motor and pulley at belt height. The idlers sit behind and in front of the pulley (dashed).",
-    "Magnet bracket: a printed plate on the web with a cup magnet set into it, and a shelf under the channel. One about every 0.5 m. No drilling.",
-    "Aluminum U-channel, 1 x 1 in., with both chain layers inside. The chain shown is a placeholder size until one is picked.",
+    "Trough bracket: a printed plate on the web with two disc magnets, a shelf under the channel, and a leg down to the flange that carries the weight. Eight, about 0.4 m apart. No drilling.",
+    "Aluminum U-channel, 1-1/4 x 1-1/4 in., with both chain layers in it. Chain 10 x 10 mm inside, about 18 x 15 mm outside.",
     "Carriage chain bracket (dashed): bolts to the wall's upper holes like the motor mount ear, rises past the wheels, reaches over the channel, and drops into it to hold the chain's moving end.",
     "Wheels, well below the trough. The bracket's ear sits between the two wheels along the beam, as the motor mount ear does.",
     "Deck: the lowest part of the carriage now that the battery tray is gone.",
@@ -310,7 +312,7 @@ ul.plain{{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.93rem}}
 <header>
 <p class="eyebrow">Gantry · wall power · layout decided 2026-11-16</p>
 <h1>Gantry Cable Chain</h1>
-<p class="sum">Where the cable chain runs and how it folds. Drawn to scale from the model's numbers. The brackets are a sketch, not modeled or clash-checked yet, and the chain is a placeholder size until one is picked.</p>
+<p class="sum">Where the cable chain runs and how it folds. Drawn to scale from the model's numbers. The parts are modeled in <code>scad/chain_parts.scad</code> and clash-checked; renders are on the mockups page. The chain's size comes from a listing until one is in hand.</p>
 </header>
 
 <section>
@@ -322,11 +324,11 @@ ul.plain{{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.93rem}}
 
 <section>
 <h2>2. The trough and the wheel</h2>
-<p>Close-up of the chain side. The trough sits above the wheels, not beside them, with about {CLEAR:.0f} mm of clear space below its bracket. Nothing on the carriage passes under the trough except the wheel treads.</p>
+<p>Close-up of the chain side. The channel sits above the wheels. Only each bracket's leg comes down to the flange, between the web fillet and the wheels, 8.8 mm clear of them. The leg carries the weight; the magnets keep the bracket from tipping.</p>
 <div class="fig zoomwrap">{zoom_view()}</div>
 <ul class="plain">
-<li>The magnet sits in the bracket plate against the web. Paint between them costs some grip, but a 10 kg-class cup magnet holds far more than a bracket's share of channel and chain.</li>
-<li>Both chain layers lie inside the channel. With a 10 x 10 mm chain the top layer may stand a few millimeters above the channel walls, which is fine.</li>
+<li>Two 20 x 3 mm disc magnets sit in the bracket plate against the web. Paint between them costs some grip, but they only resist tipping, not the weight.</li>
+<li>The 1-1/4 in. channel is 25.4 mm wide inside, so the 18 mm chain has about 3.7 mm per side. The top layer stands about 2 mm above the channel walls, which is fine.</li>
 </ul>
 </section>
 

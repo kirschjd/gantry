@@ -28,6 +28,7 @@ PARTS = {
     "petg_assembly": ("petg_carriage", ['-Dpart="assembly"']),
     "belt_anchor": ("belt_anchor", []),
     "motor_mount": ("motor_mount", []),
+    "chain_parts": ("chain_parts", []),
     "s8_beam": ("s8_beam", []),
     "side_plate": ("side_plate", []),
     "wheel": ("wheel", []),

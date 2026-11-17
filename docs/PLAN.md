@@ -164,12 +164,13 @@ system design is `docs/SYSTEM_DESIGN.md`; the mockups page is linked in `CLAUDE.
   the 5 V buck.
 - [x] `[home]` Look at the printer PSU. Done 2026-11-16: a closed P400W24V, 24 V 17 A, IEC
   inlet, XT60 out. It's the supply, mounted beside a small electronics box.
-- [ ] `[claude]` `blocks: shopping list` Pick the cable chain and U-channel as a pair
-  (chain outside width vs. channel inside width), the cup magnets, and an XT60 mate if
-  the printer harness doesn't have one.
-- [ ] `[claude]` `blocks: printing` Design the chain parts: trough brackets with magnets, the
-  carriage chain bracket (with the GX16 socket), the chain fixed-end bracket. Clash-check
-  against the wheels. Add them to the mockups.
+- [x] `[claude]` Pick the chain and channel as a pair: 10 x 10 mm R28 chain in a 1-1/4 in.
+  U-channel (the 1 x 1 in. was too tight), 20 x 3 mm disc magnets.
+- [x] `[claude]` Design the chain parts (`scad/chain_parts.scad`): trough brackets with a leg
+  and magnets, the carriage chain bracket with the GX16 socket, the channel end cap.
+  Swept clash check against every moving part passes. Added to the mockups.
+- [ ] `[remote]` `blocks: shopping list` Review the chain parts and the chain and channel
+  pick on the mockups page.
 - [ ] `[claude]` Design the base station for the beam pocket past the pole (PSU 255 x 115 x
   50 mm, about 4 ft of beam): magnet mounts for the PSU and a flat printed electronics box
   (fuse, terminals, Uno, driver, e-stop, XT60 in, GX16 socket, USB), with a wiring layout.

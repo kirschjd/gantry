@@ -15,10 +15,11 @@ use <wheel.scad>
 use <petg_carriage.scad>
 use <motor_mount.scad>
 use <belt_anchor.scad>
+use <chain_parts.scad>
 
 $fa = 4; $fs = 0.4;
 
-view = "assembly";   // assembly | anchor | mount | mount_hw | channel_test | clash_*
+view = "assembly";   // assembly | anchor | mount | mount_hw | channel_test | trough | chainbr | endcap | chain_hw | clash_*
 show_len = 700;      // shortened beam for the mockup
 
 // Belt path in the belt plane (X across, Z along), extruded belt_w in Y.
@@ -53,6 +54,7 @@ module carriage_phase2() {
     carriage_built();
     color("SteelBlue") motor_bracket();
     drive_hardware_no_belt();
+    color("MediumSeaGreen") chain_bracket();
 }
 
 // drive_hardware() also draws a straight belt; this view draws the omega.
@@ -63,6 +65,8 @@ module drive_hardware_no_belt() {
 // Part views: beam Y (up) becomes world Z.
 module zup() rotate([90, 0, 0]) children();
 
+module s8_beam_short() translate([0, 0, -120]) s8_beam(length = 240);
+
 module beam_h() { multmatrix([[0,0,1,0],[1,0,0,0],[0,1,0,0]]) children(); }
 
 if (view == "assembly") {
@@ -72,6 +76,11 @@ if (view == "assembly") {
         color("DarkOrange") translate([0, 0, 10]) belt_anchor();
         color("DarkOrange") translate([0, 0, show_len - 10]) mirror([0, 0, 1]) belt_anchor();
         translate([0, 0, show_len/2]) omega_belt(len = show_len - 2*10 - 28, at = show_len/2 - 10 - 28);
+        // chain side: channel on magnet brackets, end cap at the pole end, chain to the carriage
+        channel_ghost(show_len - 30, 30);
+        for (z = [110, show_len/2, show_len - 80]) translate([0, 0, z]) color("Goldenrod") trough_bracket();
+        translate([0, 0, 30]) color("Tan") chain_end_cap();
+        chain_ghost(35, show_len/2 + 140, show_len/2);
     }
 } else if (view == "anchor") {
     zup() belt_anchor();
@@ -79,6 +88,15 @@ if (view == "assembly") {
     zup() motor_bracket();
 } else if (view == "mount_hw") {
     zup() { color("SteelBlue") motor_bracket(); drive_hardware_no_belt(); omega_belt(len = 120, at = 60); }
+} else if (view == "trough") {
+    zup() trough_bracket();
+} else if (view == "chainbr") {
+    zup() chain_bracket();
+} else if (view == "endcap") {
+    zup() chain_end_cap();
+} else if (view == "chain_hw") {
+    zup() { s8_beam_short(); channel_ghost(240, -120); color("Goldenrod") trough_bracket();
+            color("MediumSeaGreen") translate([0, 0, 0]) chain_bracket(); chain_ghost(-120, 90, 0); }
 } else if (view == "channel_test") {
     belt_channel_test();
 // ---- clash probes: each should be empty -----------------------
@@ -86,6 +104,16 @@ if (view == "assembly") {
     intersection() { motor_bracket(); carriage_built(); }
 } else if (view == "clash_drive_carriage") {
     intersection() { drive_hardware_no_belt(); union() { carriage_built(); translate([0, 0, -200]) s8_beam(length = 400); } }
+} else if (view == "clash_chainbr_carriage") {
+    intersection() { chain_bracket(); union() { carriage_built(); translate([0, 0, -200]) s8_beam(length = 400); } }
+} else if (view == "clash_trough_carriage") {
+    // trough brackets, channel and both chain runs swept along the beam vs. every moving part
+    intersection() {
+        union() { trough_sweep(-250, 500); chain_runs_sweep(-250, 500); channel_ghost(500, -250); }
+        union() { carriage_built(); motor_bracket(); drive_hardware_no_belt(); chain_bracket(); }
+    }
+} else if (view == "clash_trough_beam") {
+    intersection() { trough_sweep(-100, 200); translate([0, 0, -200]) s8_beam(length = 400); }
 } else if (view == "clash_mount_beam") {
     intersection() { motor_bracket(); translate([0, 0, -200]) s8_beam(length = 400); }
 }

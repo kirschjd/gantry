@@ -16,7 +16,9 @@ the pole, a cable chain anchored at the pole end in a raised, magnet-mounted tro
 Ethernet cable with GX16 connectors, and the Arduino Uno on USB to the Mini (replacing the
 ESP32 and Wi-Fi).
 
-Nothing is waiting on a decision right now. The 24 V supply is the printer PSU (2026-11-16).
+- **Chain parts review.** Claude picked a 10 x 10 mm R28 chain in a 1-1/4 in. U-channel and
+  designed the brackets (mockups page). The channel is about $83 for two pieces; a local
+  metal supplier may be cheaper. OK to put on the shopping list?
 
 ## Needs John (checks for Phase 2)
 
