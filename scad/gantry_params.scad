@@ -55,7 +55,7 @@ nema_body     = 42.3;   // NEMA17
 nema_holes    = 31;     // bolt square, M3
 nema_pilot    = 26;     // platform clearance for boss + pulley top
 nema_len      = 40;     // 42HD4027-02: 40 mm body (datasheet listings say 39.5-40)
-nema_shaft    = 24;     // GUESS: shaft length past the face, typical
+nema_shaft    = 20;     // measured on the 42HD4027-02 (John, 2026-11-16)
 
 // ---- Imperial fasteners on hand -----------------------------
 // Fgruh kits (photos 13, 14): #6-32, #8-32, #10-24 pan head, nuts, washers.

@@ -170,15 +170,15 @@ system design is `docs/SYSTEM_DESIGN.md`; the mockups page is linked in `CLAUDE.
 - [ ] `[claude]` `blocks: printing` Design the chain parts: trough brackets with magnets, the
   carriage chain bracket (with the GX16 socket), the chain fixed-end bracket. Clash-check
   against the wheels. Add them to the mockups.
-- [ ] `[claude]` `blocked by: PSU size, beam past the pole` Design the base station for the
-  beam pocket past the pole: magnet mounts for the PSU and a flat printed electronics box
+- [ ] `[claude]` Design the base station for the beam pocket past the pole (PSU 255 x 115 x
+  50 mm, about 4 ft of beam): magnet mounts for the PSU and a flat printed electronics box
   (fuse, terminals, Uno, driver, e-stop, XT60 in, GX16 socket, USB), with a wiring layout.
-- [ ] `[home]` `blocks: base station design` Last checks: the 42HD4027-02's shaft length, the
-  PSU's outside size, the beam's length and clearance past the pole, and whether 1.9 m is
-  fine for the e-stop. Answered 2026-11-16: wheel flange 50 mm, one 42HD4027-02 (three
-  2037s), Ethernet cable, idlers, pulley, PSU, steel pole, XT60 mate, screws, USB cable.
-- [ ] `[claude]` `blocked by: measuring trip` Replace the GUESS values, rerun the checks and
-  renders.
+- [x] `[home]` Last checks, all answered 2026-11-16: wheel flange 50 mm, one 42HD4027-02 with
+  a 20 mm shaft (three 2037s), Ethernet cable, idlers, pulley, PSU (255 x 115 x 50 mm),
+  about 4 ft of beam past the pole, e-stop on the box, steel pole, XT60 mate, screws, USB.
+- [x] `[claude]` Replace the GUESS values with the answers, rerun the checks and renders.
+  Only the pulley's toothed band width and hub length (7 mm each) are still guesses; neither
+  blocks, since the 20 mm shaft runs through the whole pulley.
 - [ ] `[remote]` `blocks: printing the anchors` Approve printing the belt-channel test piece.
 - [ ] `[remote]` Shopping list with costs, approved by John, then one order.
 - [ ] `[claude]` Firmware for the Uno: serial jog commands, speed and travel limits,

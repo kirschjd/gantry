@@ -26,15 +26,9 @@ design; each must be confirmed before its part is printed or bought.
 - **Pulley:** 20T, 5 mm bore, 16 mm long, 16 mm across (Zeelo listing, 2026-11-16). Only
   the toothed band width (7 mm) is still a guess; a 1 mm error there is absorbed by the
   band being wider than the 6 mm belt, so this doesn't block printing.
-- **Drive motor shaft:** how far the 42HD4027-02's shaft sticks out past its face (24 mm
-  assumed). It needs at least 16 mm so the whole pulley sits on it. Its coil pairs get
+- Nothing open. Answered 2026-11-16: drive motor shaft 20 mm, PSU 255 x 115 x 50 mm, about
+  4 ft of beam past the pole, e-stop on the box is fine. The drive motor's coil pairs are
   checked at the bench test.
-- **Printer PSU size:** length, width and height. It goes in the beam's pocket, which is
-  about 47 mm deep and 175 mm tall per side.
-- **The beam past the pole:** how long is it from the pole to that end, and is the pocket
-  clear there on both sides of the web? That's where the base station goes.
-- **E-stop height:** on the box in the beam pocket it ends up about 1.9 m above the floor.
-  Is that easy enough to hit, or should the e-stop sit lower, wired up to the box?
 
 ## Needs a decision (later)
 

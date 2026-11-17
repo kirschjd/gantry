@@ -56,7 +56,7 @@ that needs wiring, setting or resetting is in the base station at standing heigh
 | Trough brackets | Not designed yet | Printed, one about every 0.5 m, cup magnet on the web. Trough floor about 70 mm above the bottom flange. |
 | Chain bracket on the carriage | Not designed yet | Bolts to the non-motor wall's upper holes (mirror of the motor mount ear), reaches up into the trough, holds the chain's moving end and the carriage GX16 socket. |
 | Chain fixed-end bracket | Not designed yet | At the pole end of the trough. |
-| Base station | Not designed yet | In the I-beam's pocket on the far side of the pole, outside the travel, held with magnets. The printer PSU (already enclosed) and a small printed electronics box (fuse, terminals, Uno, driver, e-stop, XT60 in, GX16 socket, USB to the Mini). Each pocket is about 47 mm deep and 175 mm tall, so the box is laid out flat against the web. |
+| Base station | Not designed yet | In the I-beam's pocket on the far side of the pole (about 4 ft of beam there), outside the travel, held with magnets. The printer PSU (255 x 115 x 50 mm) on one side of the web, standing about 3 mm past the flange edges; a flat printed electronics box (fuse, terminals, Uno, driver, e-stop, XT60 in, GX16 socket, USB to the Mini) on the other. Each pocket is about 47 mm deep and 175 mm tall. E-stop on the box, about 1.9 m up (John: fine). |
 | Battery tray | **Removed** 2026-11-16 | Not needed with a base station. Lowest point is the deck again, about 1.8 m above the floor. |
 
 **Cable chain layout** (see the cable chain page):
@@ -205,14 +205,14 @@ order time. Nothing is ordered.
 | 14 AWG fine-stranded wire | Base station power wiring; a future heavy pair in the chain | John, 2026-11-16 |
 | 6 mm GT2 belt, 15 ft | Omega belt (3.2 m needed) | C6, C7 |
 | Zeelo GT2 kit: 4x 20T 5 mm bore pulleys, 4x idlers, 8 springs, 4 clamp blocks (belt 5 m) | Pulley, 2 idlers; spares | Listing (John, 2026-11-16); idler bore and pulley length still to measure |
-| 42HD4027-02 stepper (only one) | Drive motor | Photos 11, 12; John, 2026-11-16 |
+| 42HD4027-02 stepper (only one), 20 mm shaft | Drive motor | Photos 11, 12; John, 2026-11-16 |
 | 3x 42HD2037-04 steppers | Not used (no data); possible spare after a resistance check | Photo 07; John, 2026-11-16 |
 | Fgruh #6/#8/#10 and 8-32 kits | All new fasteners | Photos 13, 14 |
 | Arduino Uno | Controller, in the base station | C10 |
 | Arduino Nanos | Spares; bench tests | C10 |
 | USB cable, Uno to Mini | Commands and Uno power | John, 2026-11-16 |
 | M3 x 8 screws | Motor to mount | John, 2026-11-16 |
-| Printer PSU, Chenglian P400W24V (24 V, 17 A, IEC inlet, XT60 out) | The 24 V supply | John's photos, 2026-11-16 |
+| Printer PSU, Chenglian P400W24V (24 V, 17 A, IEC inlet, XT60 out), 255 x 115 x 50 mm | The 24 V supply | John's photos and size, 2026-11-16 |
 | IEC power cord | PSU to the outlet | Assumed on hand (the printer's); confirm |
 | Female XT60 from the printer harness | PSU into the electronics box | John, 2026-11-16 |
 | Neptune printer mainboard | Fallback controller | C3 |
