@@ -5,14 +5,14 @@
       "kind": "power",
       "from": {
         "item": "psu",
-        "pin": "+24V"
+        "pin": "XT60 +"
       },
       "to": {
         "item": "fuse",
         "pin": "in"
       },
       "wire": "18 AWG red",
-      "note": "Listed 24 V wall supply at the pole-end outlet, 2 A or more."
+      "note": "Printer PSU (Chenglian P400W24V) on the pole beside the box; its XT60 plugs into an XT60 socket on the box. The 3 A fuse protects the box wiring from a 17 A supply."
     },
     {
       "id": "fuse_bus",
@@ -33,7 +33,7 @@
       "kind": "power",
       "from": {
         "item": "psu",
-        "pin": "GND"
+        "pin": "XT60 -"
       },
       "to": {
         "item": "terminal",

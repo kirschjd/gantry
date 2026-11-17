@@ -272,7 +272,7 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <tr><td>Controller</td><td class="rec">Arduino Uno (on hand) · chosen</td><td>USB to the Mini, 3 ft away: commands and power over one cable, no Wi-Fi to set up. Safety rules are our own tested firmware.</td></tr>
 <tr><td>Driver</td><td class="rec">TMC2209 (buy) · approved</td><td>Run current set over UART (0.8 A), quiet, 4.75-29 V. In the base station.</td></tr>
 <tr><td>Motor</td><td>42HD4027-02 (on hand)</td><td>0.4 N·m, 1.5 A (seller listings). The 42HD2037-04 has no data; not used.</td></tr>
-<tr><td>Power</td><td>24 V in the base station: the printer PSU if it fits, else a wall supply</td><td>Nothing to charge. The Uno runs on the Mini's USB power.</td></tr>
+<tr><td>Power</td><td>Printer PSU, 24 V 17 A, closed case with IEC inlet (on hand)</td><td>Nothing to charge. The Uno runs on the Mini's USB power.</td></tr>
 <tr><td>E-stop</td><td>22 mm, 1NC + 1NO, on the base station</td><td>NC breaks motor power; NO tells the firmware. Logic stays up to report.</td></tr>
 </table></div>
 </section>
@@ -280,7 +280,7 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <section aria-labelledby="pow">
 <h2 id="pow">Power: 24 V from the wall</h2>
 <div class="panel"><ul class="plain">
-<li><b>Supply</b>: 24 V in the base station by the pole-end outlet. John is checking whether the printer PSU fits (covered mains terminals, cord, ground); else a sealed 24 V wall supply. Then a 3 A fuse and the terminal block.</li>
+<li><b>Supply</b>: the printer PSU (Chenglian P400W24V, 24 V, 17 A) on the pole beside a small electronics box. Its case is closed and mains comes in through its own IEC inlet with a fuse and switch, so it needs only a power cord. Its XT60 plugs into the box, where a 3 A fuse protects the wiring.</li>
 <li><b>Motor</b>: 24 V into the TMC2209; the motor current runs through the chain cable. <b>Logic</b>: the Uno runs on USB from the Mini; nothing on the logic side uses the 24 V.</li>
 <li><b>Motor cable</b>: about 5.5 m of Ethernet wire is <span class="num">{power['cable_loop_ohm']} Ω</span> per coil loop, losing about <span class="num">{power['cable_loss_moving_W']} W</span> while moving and dropping <span class="num">{power['motor_cable_drop_V']} V</span> at peak current. Fine at 24 V.</li>
 </ul></div>
@@ -320,20 +320,20 @@ Source: commit <code>{commit}</code>, <code>docs/SYSTEM_DESIGN.md</code>. GUESS 
 <div class="panel scroll"><table>
 <tr><th>Item</th><th class="r">Approx.</th></tr>
 <tr><td>TMC2209 StepStick + carrier</td><td class="r">$15-23</td></tr>
-<tr><td>24 V wall supply, only if the printer PSU doesn't fit (else cord and cover, $5-10)</td><td class="r">$15-20 est.</td></tr>
+<tr><td>XT60 socket for the box (if the printer harness has none)</td><td class="r">$2-5</td></tr>
 <tr><td>22 mm e-stop, 1NC + 1NO</td><td class="r">$10-18</td></tr>
 <tr><td>Fuse holder, fuses, cap, resistor, terminals, leads</td><td class="r">$8-11</td></tr>
 <tr><td>GX16 9-pin plug + socket, 2 pairs</td><td class="r">about $17</td></tr>
 <tr><td>Cable chain, 10 x 10 mm, 3 m</td><td class="r">$20-35 est.</td></tr>
 <tr><td>Aluminum U-channel 1 x 1 in., 3 x 4 ft (Everbilt 800177)</td><td class="r">$40-60 est.</td></tr>
 <tr><td>Cup magnets, 6-8</td><td class="r">$8-15 est.</td></tr>
-<tr><td><b>Total</b></td><td class="r"><b>$123-199</b></td></tr>
+<tr><td><b>Total</b></td><td class="r"><b>$120-184</b></td></tr>
 </table>
-<p class="sum">Listings found 2026-11-13 to 11-16, plus estimates. The channel set (and maybe the chain) is over the $30 flag. On hand: Arduino Uno, stranded Ethernet cable (check it), 14 AWG wire, belt, pulleys, idlers, motor, kit fasteners, Nanos, the printer board and PSU, PETG. Dropped: the M18 dock, disconnect board, divider, battery tray, ESP32 and 5 V buck.</p></div>
+<p class="sum">Listings found 2026-11-13 to 11-16, plus estimates. The channel set (and maybe the chain) is over the $30 flag. On hand: printer PSU, Arduino Uno, stranded Ethernet cable (5 mm), 14 AWG wire, belt, pulleys, idlers, motor, kit fasteners, Nanos, the printer board, PETG. Dropped: the M18 dock, disconnect board, divider, battery tray, ESP32 and 5 V buck.</p></div>
 </section>
 
 <section aria-labelledby="meas">
-<h2 id="meas">Checks for you (one trip, calipers and a meter)</h2>
+<h2 id="meas">Last checks for you</h2>
 <ol class="measure">{"".join(f"<li>{x}</li>" for x in measure)}</ol>
 </section>
 

@@ -162,20 +162,22 @@ system design is `docs/SYSTEM_DESIGN.md`; the mockups page is linked in `CLAUDE.
   power budget with the motor cable, drive check with chain drag, BOM, design docs.
 - [x] `[remote]` Controller: the Uno on USB to the Mini (2026-11-16), dropping the ESP32 and
   the 5 V buck.
-- [ ] `[home]` `blocks: base station layout, shopping list` Look at the printer PSU: label,
-  size, mains terminals, fan. Decide whether to fit it in the base station. Photos help.
+- [x] `[home]` Look at the printer PSU. Done 2026-11-16: a closed P400W24V, 24 V 17 A, IEC
+  inlet, XT60 out. It's the supply, mounted beside a small electronics box.
 - [ ] `[claude]` `blocks: shopping list` Pick the cable chain and U-channel as a pair
-  (chain outside width vs. channel inside width), the cup magnets, and the 24 V supply if
-  the printer PSU isn't used.
+  (chain outside width vs. channel inside width), the cup magnets, and an XT60 mate if
+  the printer harness doesn't have one.
 - [ ] `[claude]` `blocks: printing` Design the chain parts: trough brackets with magnets, the
   carriage chain bracket (with the GX16 socket), the chain fixed-end bracket. Clash-check
   against the wheels. Add them to the mockups.
-- [ ] `[claude]` `blocked by: printer PSU check` Design the base station box layout
-  (supply, fuse, terminals, Uno, driver, e-stop, GX16 socket, USB) with a wiring layout.
-- [ ] `[home]` `blocks: printing the motor mount and anchors, buying the cable` Measuring trip,
-  about 15 min, calipers and a meter: Ethernet cable (stranded? thickness), pulley, idlers,
-  wheel rim diameter, motor shaft and coil pairs, M3 screws, PSU labels (optional). List in
-  `OPEN_QUESTIONS.md`.
+- [ ] `[claude]` Design the base station: a printed electronics box (fuse, terminals, Uno,
+  driver, e-stop, XT60 in, GX16 socket, USB) and a pole mount for it and the PSU, with a
+  wiring layout. Needs the PSU's outside size and the pole type.
+- [ ] `[home]` `blocks: printing the motor mount` Last checks, about 10 min: wheel flange
+  diameter (calipers), which motors are 42HD4027-02 and their shaft lengths, the drive
+  motor's coil pairs, the PSU's outside size, the pole type, an XT60 mate. Answered
+  2026-11-16: Ethernet cable (stranded, 5 mm), idlers (#10 fits, toothed, 8.5 mm tall,
+  17.8 mm flange, 12 mm teeth), pulley (Zeelo listing), PSU, screws, USB cable.
 - [ ] `[claude]` `blocked by: measuring trip` Replace the GUESS values, rerun the checks and
   renders.
 - [ ] `[remote]` `blocks: printing the anchors` Approve printing the belt-channel test piece.

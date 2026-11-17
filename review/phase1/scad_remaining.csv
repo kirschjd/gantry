@@ -9,9 +9,9 @@ gantry_params,belt_h,input,later,assembly.drive.belt_h,design,Omega drive geomet
 gantry_params,idler_spacing,input,later,assembly.drive.idler_spacing,design,Omega drive geometry.
 gantry_params,deflection,input,later,assembly.drive.deflection,design,Omega drive geometry.
 gantry_params,pulley_pitch_d,derived,later,parts.pulley.pitch_d,,From pulley_teeth.
-gantry_params,idler_barrel_d,input,later,parts.idler.barrel_d,nominal,GUESS: unmeasured.
-gantry_params,idler_flange_d,input,later,parts.idler.flange_d,nominal,GUESS: unmeasured.
-gantry_params,idler_h,input,later,parts.idler.height,nominal,GUESS: overall height for a 6 mm belt.
+gantry_params,idler_barrel_d,input,later,parts.idler.barrel_d,measured,"Toothed idler, 12 mm across the teeth (John, 2026-11-16)."
+gantry_params,idler_flange_d,input,later,parts.idler.flange_d,measured,"17.8 mm (John, 2026-11-16)."
+gantry_params,idler_h,input,later,parts.idler.height,measured,"8.5 mm overall (John, 2026-11-16)."
 gantry_params,nema_body,input,later,parts.motor.body,nominal,
 gantry_params,nema_holes,input,later,parts.motor.hole_square,nominal,
 gantry_params,nema_pilot,input,later,parts.motor.pilot_clearance,design,
@@ -63,11 +63,11 @@ belt_anchor,demo,helper,stay,,,Demo switch.
 gantry_params,belt_tooth_h,input,later,parts.belt.tooth_h,nominal,GT2 tooth height.
 gantry_params,pulley_teeth,input,later,parts.pulley.teeth,datasheet,"Zeelo kit listing (John, 2026-11-16)."
 gantry_params,pulley_bore,input,later,parts.pulley.bore,datasheet,"Zeelo kit listing (John, 2026-11-16)."
-gantry_params,pulley_len,input,later,parts.pulley.length,nominal,"GUESS: unmeasured, from photos or typical catalog values."
+gantry_params,pulley_len,input,later,parts.pulley.length,datasheet,Zeelo listing image: 16 mm.
 gantry_params,pulley_band,input,later,parts.pulley.band,nominal,"GUESS: unmeasured, from photos or typical catalog values."
 gantry_params,pulley_hub_len,input,later,parts.pulley.hub_len,nominal,"GUESS: unmeasured, from photos or typical catalog values."
-gantry_params,pulley_flange_d,input,later,parts.pulley.flange_d,nominal,"GUESS: unmeasured, from photos or typical catalog values."
-gantry_params,idler_bore,input,later,parts.idler.bore,nominal,"GUESS: unmeasured, from photos or typical catalog values."
+gantry_params,pulley_flange_d,input,later,parts.pulley.flange_d,datasheet,Zeelo listing image: 16 mm.
+gantry_params,idler_bore,input,later,parts.idler.bore,measured,"A #10-24 screw passes (John, 2026-11-16)."
 gantry_params,nema_shaft,input,later,parts.motor.shaft_len,nominal,"GUESS: unmeasured, from photos or typical catalog values."
 gantry_params,no6_d,input,later,parts.fasteners.no6_d,nominal,#6 kit size (Fgruh kits on hand).
 gantry_params,no6_nut_af,input,later,parts.fasteners.no6_nut_af,nominal,#6 kit size (Fgruh kits on hand).

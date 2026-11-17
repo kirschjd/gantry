@@ -30,7 +30,7 @@ GUESS marks a value read from a photo, a listing, or a typical catalog value, no
 flowchart LR
   mini["Mac Mini, about 3 ft away"] -- "USB: serial commands and 5 V" --> uno
   subgraph base["Base station, on the pole by the outlet"]
-    psu["24 V supply"] --> fuse["Fuse 3 A"] --> bus["Terminal block"]
+    psu["Printer PSU, 24 V 17 A"] -- "XT60" --> fuse["Fuse 3 A"] --> bus["Terminal block"]
     bus --> estop["E-stop NC"] --> drv["TMC2209"]
     uno["Arduino Uno"] -- "STEP, DIR, EN, UART" --> drv
     estop -. "aux NO" .-> uno
@@ -56,7 +56,7 @@ that needs wiring, setting or resetting is in the base station at standing heigh
 | Trough brackets | Not designed yet | Printed, one about every 0.5 m, cup magnet on the web. Trough floor about 70 mm above the bottom flange. |
 | Chain bracket on the carriage | Not designed yet | Bolts to the non-motor wall's upper holes (mirror of the motor mount ear), reaches up into the trough, holds the chain's moving end and the carriage GX16 socket. |
 | Chain fixed-end bracket | Not designed yet | At the pole end of the trough. |
-| Base station box | Not designed yet | On the pole by the outlet. Holds the 24 V supply (with covered mains terminals if it's the printer PSU), fuse, terminals, Uno, driver, e-stop, GX16 socket, USB to the Mini. |
+| Base station | Not designed yet | On the pole by the outlet. The printer PSU (already enclosed) mounts beside a small electronics box, about 160 x 120 x 60 mm, that holds the fuse, terminals, Uno, driver, e-stop, XT60 power in, GX16 socket, and USB to the Mini. Printable. |
 | Battery tray | **Removed** 2026-11-16 | Not needed with a base station. Lowest point is the deck again, about 1.8 m above the floor. |
 
 **Cable chain layout** (see the cable chain page):
@@ -123,11 +123,14 @@ USB isolator.
 
 ## 4. Power (decided: wall power, 2026-11-16)
 
-- **Supply:** 24 V from the pole-end outlet, in the base station. John is checking whether the
-  printer's PSU fits the base station: it's open-frame mains, so it needs its 120 V terminals
-  covered, a cord with strain relief, and a ground connection. Fallback: a sealed 24 V wall
-  supply, 2 A or more (about $15-20).
-- **Fuse:** 3 A blade fuse on the 24 V output.
+- **Supply (decided 2026-11-16):** the printer's PSU, a Chenglian P400W24V: 24 V, 17 A max,
+  in a closed metal case with a temperature-controlled fan. Mains comes in through its own
+  IEC C14 inlet with a fuse and on/off switch (voltage switch set to 115 V), so it needs only
+  a standard power cord from the pole-end outlet. Its 24 V comes out on an XT60 plug, which
+  plugs into an XT60 socket on the electronics box. Its idle draw (probably a few watts) is
+  the main cost of leaving it on.
+- **Fuse:** 3 A blade fuse right after the XT60 in the box. The PSU can deliver 17 A, so this
+  fuse is what protects the box wiring and the Ethernet cable.
 - **Motor:** 24 V into the TMC2209 VM (rated 4.75-29 V), with 100 µF 35 V at VM. The driver
   regulates coil current, so the cable's resistance only costs a little voltage headroom.
 - **Logic:** the Uno runs on the Mini's USB 5 V, which also feeds the driver's VIO. Nothing
@@ -153,19 +156,19 @@ The Uno draws about 50 mA from the Mini's USB, not from the 24 V supply.
 Motor cable: about 5.5 m of 26 AWG (patch cords are often 26; 24 AWG is better) is about
 1.5 Ω per coil loop, out and back. At 0.8 A that loses about 1.9 W in the cable, spread over
 11 m of wire, and drops about 1.7 V at peak current, 7 % of 24 V. Both fine. A 2 A supply
-has more than 2x headroom over the roughly 0.3 A peak; so does any 24 V printer PSU.
+and the printer PSU's 17 A is far beyond the roughly 0.3 A peak.
 
 ## 5. Wiring
 
 Source of truth: `params/connections.json` (validated by `tools/check_params.py`).
 Diagram: `tools/build_wiring.py` → `build/wiring/wiring.svg`.
 
-Base station: supply → 3 A fuse → terminal block → e-stop NC contact → driver VM. The Uno
+Base station: printer PSU → XT60 → 3 A fuse → terminal block → e-stop NC contact → driver VM. The Uno
 connects to the Mini by USB and to the driver's STEP, DIR, EN and UART pins. The driver's motor outputs go to the base
 station's GX16-9 socket.
 
-**Chain cable:** John's Ethernet cable, conditions: stranded (patch cord), not solid; 5 mm
-or less across for the GX16 cable clamp. GX16 9-pin solder plugs on both ends, panel sockets
+**Chain cable:** John's Ethernet cable: stranded and 5 mm across (John, 2026-11-16), which
+fits the GX16 cable clamp. GX16 9-pin solder plugs on both ends, panel sockets
 on the base station and on the carriage's chain bracket.
 
 | GX16 pin | Ethernet conductor (T568B colors) | Use |
@@ -181,8 +184,13 @@ on the base station and on the carriage's chain bracket.
 | 9 | — | Unused (the cable is unshielded) |
 
 Each motor coil gets its own twisted pair, which keeps its noise down. On the carriage a
-short lead runs from the socket to the motor's own plug; confirm the coil pairs with a
-meter first.
+short lead runs from the socket to the motor's own plug.
+
+**Finding the coil pairs:** the motor has two separate coils, each with two of its four
+wires. The driver needs each coil's two wires on its own pair of outputs (A1/A2, B1/B2).
+With a meter on ohms, the two wires of one coil read about 2 Ω; wires from different coils
+read open. No meter: twist two wires together and turn the shaft by hand. If it suddenly
+gets harder to turn, those two wires are a coil.
 
 ## 6. Bill of materials
 
@@ -193,17 +201,18 @@ order time. Nothing is ordered.
 
 | Item | Use | Source |
 |---|---|---|
-| Stranded Ethernet cable | Chain cable (about 5.5 m) | John, 2026-11-16 (check: stranded, ≤ 5 mm) |
+| Stranded Ethernet cable, 5 mm | Chain cable (about 5.5 m) | John, 2026-11-16 |
 | 14 AWG fine-stranded wire | Base station power wiring; a future heavy pair in the chain | John, 2026-11-16 |
 | 6 mm GT2 belt, 15 ft | Omega belt (3.2 m needed) | C6, C7 |
 | Zeelo GT2 kit: 4x 20T 5 mm bore pulleys, 4x idlers, 8 springs, 4 clamp blocks (belt 5 m) | Pulley, 2 idlers; spares | Listing (John, 2026-11-16); idler bore and pulley length still to measure |
 | 42HD4027-02 stepper (and a 42HD2037-04) | Drive motor | Photos 07, 11, 12 |
 | Fgruh #6/#8/#10 and 8-32 kits | All new fasteners | Photos 13, 14 |
-| M3 x 8 screws | Motor to mount | Assumed from the printer; confirm |
 | Arduino Uno | Controller, in the base station | C10 |
 | Arduino Nanos | Spares; bench tests | C10 |
-| USB cable, Uno to Mini | Commands and Uno power | Assumed on hand; confirm |
-| Neptune printer PSU | The 24 V supply, if it fits the base station | C3, photo 08; John checking |
+| USB cable, Uno to Mini | Commands and Uno power | John, 2026-11-16 |
+| M3 x 8 screws | Motor to mount | John, 2026-11-16 |
+| Printer PSU, Chenglian P400W24V (24 V, 17 A, IEC inlet, XT60 out) | The 24 V supply | John's photos, 2026-11-16 |
+| IEC power cord | PSU to the outlet | Assumed on hand (the printer's); confirm |
 | Neptune printer mainboard | Fallback controller | C3 |
 | PETG | Printed parts | Workshop |
 
@@ -212,16 +221,15 @@ order time. Nothing is ordered.
 | Item | Qty | Approx. price | Why |
 |---|---|---|---|
 | TMC2209 StepStick + carrier with screw terminals | 1 | $15-23 | Motor driver |
-| 24 V wall supply, 2 A or more | 1 | $15-20 (estimate) | Only if the printer PSU doesn't fit |
+| XT60 female socket or pigtail | 1 | $2-5 | PSU into the box (skip if the printer harness has one) |
 | 22 mm e-stop, 1NC + 1NO | 1 | $10-18 | Hard stop at the base station |
 | Inline blade fuse holder + 3 A fuses | 1 | $2-5 | Wiring protection |
 | 100 µF 35 V capacitor, 1 k resistor, terminal block, Dupont leads | 1 set | about $6 | Driver VM, UART, base wiring |
-| Mains cord, strain relief, terminal cover (printed) | 1 | about $5-10 | Only if the printer PSU is used |
 | GX16 9-pin solder plug + panel socket | 2 pairs | about $17 for 2 pairs | Quick disconnects at both chain ends |
 | Cable chain, about 10 x 10 mm inside, 3 m | 1 | $20-35 (estimate) | Moving cable |
 | Aluminum U-channel, 1 x 1 in., 1/8 in. wall, 4 ft (Everbilt 800177) | 3 | $40-60 (estimate) | Trough |
 | Cup magnets with screw hole, about 10 kg pull | 6-8 | $8-15 (estimate) | Trough brackets to the web |
-| **Total** | | **about $123-189** (printer PSU) or **$133-199** (new supply) | |
+| **Total** | | **about $120-184** | |
 
 Over the $30 flag: the U-channel set and possibly the chain, depending on the listing.
 Both are needed for the no-dangling-cable requirement. Every other item is under $30.

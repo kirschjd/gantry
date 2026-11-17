@@ -254,7 +254,16 @@ from FastAccelStepper on Timer1 (pin 9); driver current is set over a software s
 Cost: the gantry is unreachable whenever the Mini is down, as it would be with Wi-Fi too.
 Reopen: if USB noise or resets from the stepper wiring cause trouble.
 
-**2026-11-16: 24 V supply pending John's look at the printer PSU.**
+**2026-11-16: 24 V supply pending John's look at the printer PSU.** (Resolved below.)
 John will check how much work it is to fit the printer's open-frame PSU in the base station
 (covered mains terminals, cord with strain relief, ground). A sealed 24 V wall supply is the
 fallback.
+
+**2026-11-16: 24 V supply is the printer's PSU.**
+Chenglian P400W24V (photos from John): 24 V, 17 A max, closed metal case with a
+temperature-controlled fan, an IEC C14 inlet with its own fuse and on/off switch, the
+115/230 V switch set to 115, and 24 V out on an XT60 plug. The mains side is fully
+enclosed, so it needs only a standard power cord: no cover or mains wiring. It mounts on
+the pole beside a small electronics box and plugs into it by its XT60. The box's 3 A fuse
+stays: the PSU can deliver 17 A, far more than the box wiring can carry.
+Replaces the sealed wall supply fallback.

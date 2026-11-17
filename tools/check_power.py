@@ -23,7 +23,7 @@ DRIVER_LOSS_W = 0.3               # GUESS: TMC2209 at 0.8 A
 MECH_W = 2.2 * 0.10               # tools/check_drive.py: 2.2 N at 0.1 m/s
 DRIVER_IDLE_W = 0.1               # GUESS: TMC2209 quiescent on VM
 # The Uno is powered from the Mac Mini over USB (about 50 mA at 5 V), not from the 24 V supply.
-SUPPLY = {"V": 24.0, "A": 2.0, "source": "the printer PSU if it fits the base station (John checking), else a listed 24 V wall supply, 2 A or more"}
+SUPPLY = {"V": 24.0, "A": 17.0, "source": "printer PSU, Chenglian P400W24V: 24 V, 17 A max (label photo, 2026-11-16)"}
 CABLE = {"length_m": 5.5, "awg": 26, "ohm_per_m": 0.134,
          "source": "stranded Ethernet patch cord, often 26 AWG (24 AWG is 0.084 ohm/m)"}
 

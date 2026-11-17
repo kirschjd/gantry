@@ -18,7 +18,7 @@ WIREVIZ = ROOT / ".venv/bin/wireviz"
 
 # Display names. The parts themselves are listed in docs/SYSTEM_DESIGN.md.
 LABELS = {
-    "psu": "24 V wall supply (pole end)",
+    "psu": "Printer PSU P400W24V, 24 V 17 A (XT60 out)",
     "fuse": "Blade fuse 3 A",
     "terminal": "Terminal block",
     "estop": "E-stop 22 mm, 1NC + 1NO (base station)",

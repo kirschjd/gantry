@@ -16,32 +16,28 @@ the pole, a cable chain anchored at the pole end in a raised, magnet-mounted tro
 Ethernet cable with GX16 connectors, and the Arduino Uno on USB to the Mini (replacing the
 ESP32 and Wi-Fi).
 
-- **24 V supply.** John is checking the printer PSU at home: is it 24 V (label), and how much
-  work is it to fit in the base station with its mains terminals covered, a cord with
-  strain relief, and a ground? If it's too much, a sealed 24 V wall supply, 2 A or more.
+Nothing is waiting on a decision right now. The 24 V supply is the printer PSU (2026-11-16).
 
 ## Needs John (checks for Phase 2)
 
 These are GUESS values in `scad/gantry_params.scad` or unchecked parts. None blocks the
 design; each must be confirmed before its part is printed or bought.
 
-- **Ethernet cable:** stranded (patch cord) or solid? Outside diameter 5 mm or less? Cut
-  the end and look, or read the jacket. Solid core can't go in the chain.
-- **Pulley:** 20T, 5 mm bore confirmed by the Zeelo kit listing (2026-11-16). Still to
-  measure: overall length (16 mm assumed) and toothed band width (7 mm). Sets the pulley
-  height on the shaft.
-- **Idlers:** the listing says 4 idlers but not their type or bore. Does a #10-24 screw pass
-  through the bore (5 mm assumed)? Smooth or toothed? Overall height (9 mm) and
-  belt-contact diameter (12 mm). A 3 mm bore needs M3 posts, which aren't on hand.
-- **Wheel rim diameter** (`rim_d`, nominal 50 mm). The motor-mount ear is cut clear of the
-  rims, so it now depends on this number. The outer ear holes keep 2.6 mm of material at
-  50 mm.
-- **Motor:** how many 42HD4027-02 there are, shaft length (24 mm assumed), and which wires
-  pair as coils (meter).
-- **M3 x 8 screws** for the motor: on hand from the printer?
-- **Printer PSU** (John checking): label voltage and current, size, mains terminal layout,
-  fan or not. Photos are enough for Claude to lay out the base station around it.
-- **USB cable** from the Uno to the Mini, about 3 ft: on hand?
+- **Pulley:** 20T, 5 mm bore, 16 mm long, 16 mm across (Zeelo listing, 2026-11-16). Only
+  the toothed band width (7 mm) is still a guess; a 1 mm error there is absorbed by the
+  band being wider than the 6 mm belt, so this doesn't block printing.
+- **Wheel rim diameter** (`rim_d`). The wheel listing gives 50 mm for the big flange at the
+  outer end, which matches the model. The listing was 1 mm off on two other wheel sizes, and
+  the motor-mount ear is cut to clear the rims with 1.5 mm to spare, so one caliper reading
+  across that flange is worth it before printing the mount.
+- **Motor:** John has 4 motors with different shaft lengths. Which are labeled 42HD4027-02,
+  and how long is each one's shaft past the face? The drive motor needs at least 16 mm, so
+  the whole pulley sits on the shaft. Then find its coil pairs (see `SYSTEM_DESIGN.md` 5).
+- **Printer PSU size:** length, width and height, for the pole mount. The case is closed
+  and the mains side is an IEC inlet, so nothing else is needed from it.
+- **XT60 mate:** is there a female XT60 on the printer's harness to reuse for the box?
+- **The pole:** steel, wood, or something else? Sets how the base station mounts (magnets,
+  straps or clamps; no drilling either way).
 
 ## Needs a decision (later)
 
