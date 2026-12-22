@@ -318,3 +318,19 @@ the board's trim pot (about 1.1 V for 0.8 A, to confirm against the board's manu
 bench test); step size on the board's switches (16 microsteps). No UART link from the Uno,
 so no terminal block, separate capacitor, or 1 k resistor, and no software current setting
 (not needed). Power: PSU XT60 -> 3 A fuse -> e-stop NC -> breakout board.
+
+**2026-12-22: How the Phase 2 firmware sets its travel limits and handles stops.**
+Claude's picks, for John's review with the firmware pull request.
+- *Position reference by hand.* Until Phase 3 adds a homing switch, the firmware can't know
+  where the carriage is. It refuses to jog until John pushes the carriage against the pole-end
+  stop and sends `zero`. Soft limits sit 25 mm inside each end of the 2850 mm travel.
+- *The reference is dropped whenever it might be wrong:* on power-up, a USB reconnect (it
+  resets the Uno), the e-stop, a fault, and `release`. Cost: after any of these, someone has to
+  be at the beam before it can be jogged again. Phase 3 homing removes that.
+- *The motor stays on (holding) while referenced,* so the carriage can't be pushed away from
+  its known position. Cost: about 1.4 W, where `SYSTEM_DESIGN.md` allowed for motor off at idle.
+- *Only `jog` keeps the motor moving.* Other commands don't count as the heartbeat, so a
+  dashboard polling `status` can't keep the carriage running after the phone has dropped off.
+- *Slow near the ends:* 25 mm/s within 100 mm of either soft limit, in both directions.
+- *The e-stop latches.* Releasing the button does nothing until `reset`, then `zero`.
+Reopen: at the bench test, or when homing replaces `zero`.

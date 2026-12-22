@@ -187,13 +187,15 @@ system design is `docs/SYSTEM_DESIGN.md`; the mockups page is linked in `CLAUDE.
   blocks, since the 20 mm shaft runs through the whole pulley.
 - [ ] `[remote]` `blocks: printing the anchors` Approve printing the belt-channel test piece.
 - [ ] `[remote]` Shopping list with costs, approved by John, then one order.
-- [ ] `[claude]` Firmware for the Uno: serial jog commands, speed and travel limits,
-  heartbeat timeout, e-stop. Tested against the one-axis Python model before any hardware.
+- [x] `[claude]` Firmware for the Uno: serial jog commands, speed and travel limits,
+  heartbeat timeout, e-stop. Done 2026-12-22 in simulation only: it compiles for the Uno, and
+  the compiled binary passes the limit and stop tests against the one-axis model (`sim/`).
+  Nothing has run on hardware. Commands and the values to confirm: `docs/SERIAL_PROTOCOL.md`.
 - [ ] `[claude]` Mini-side service: relays jog commands from John's phone to the Uno over
   USB, and is where Claude's control will plug in later.
 - [ ] `[home]` Bench test on the desk first (base station electronics and the motor through
   the chain cable, no belt), with a written procedure. Includes finding the motor's coil
-  pairs.
+  pairs, and the firmware assumptions listed in `docs/SERIAL_PROTOCOL.md`.
 - [ ] `[home]` Install, with a written procedure: base station, trough and chain, belt anchors
   and belt, motor mount. Log any deviations.
 - [ ] `[home]` Demo: John jogs the carriage remotely along the full beam.
