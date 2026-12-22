@@ -16,10 +16,11 @@ use <petg_carriage.scad>
 use <motor_mount.scad>
 use <belt_anchor.scad>
 use <chain_parts.scad>
+use <base_station.scad>
 
 $fa = 4; $fs = 0.4;
 
-view = "assembly";   // assembly | anchor | mount | mount_hw | channel_test | cradle | chainbr | endcradle | chain_hw | clash_*
+view = "assembly";   // assembly | anchor | mount | mount_hw | channel_test | cradle | chainbr | endcradle | chain_hw | base_* | clash_*
 show_len = 700;      // shortened beam for the mockup
 
 // Belt path in the belt plane (X across, Z along), extruded belt_w in Y.
@@ -98,6 +99,28 @@ if (view == "assembly") {
             color("MediumSeaGreen") chain_bracket(); chain_ghost(-120, 90, 0); }
 } else if (view == "channel_test") {
     belt_channel_test();
+// ---- base station, past the pole (its own frame: pole center at Z = 0) ----
+} else if (view == "base_assembly" || view == "base_open") {
+    beam_h() {
+        translate([0, 0, -800]) s8_beam(length = 860);
+        base_station(lid = view == "base_assembly");
+        // end cradle on the carriage side of the pole, and the pole itself
+        translate([0, 0, 0]) color("LightGray") rotate([90, 0, 0]) cylinder(d = 90, h = 120);
+    }
+} else if (view == "base_box") {
+    bs_box();
+} else if (view == "base_box_in") {
+    color("Goldenrod") bs_box(); color("SteelBlue") xt60_keeper(); bs_contents_open();
+} else if (view == "base_box_back") {
+    rotate([0, 180, 0]) bs_box();
+} else if (view == "base_lid") {
+    bs_lid();
+} else if (view == "base_keeper") {
+    rotate([180, 0, 0]) xt60_keeper();
+} else if (view == "base_xt60_test") {
+    xt60_test();
+} else if (view == "base_saddle") {
+    zup() psu_mount(1);
 // ---- clash probes: each should be empty -----------------------
 } else if (view == "clash_mount_wheels") {
     intersection() { motor_bracket(); carriage_built(); }
@@ -115,4 +138,14 @@ if (view == "assembly") {
     intersection() { cradle_sweep(-100, 200); translate([0, 0, -200]) s8_beam(length = 400); }
 } else if (view == "clash_mount_beam") {
     intersection() { motor_bracket(); translate([0, 0, -200]) s8_beam(length = 400); }
+} else if (view == "clash_base_beam") {
+    clash_base_beam();
+} else if (view == "clash_base_contents") {
+    clash_contents_box();
+} else if (view == "clash_base_parts") {
+    clash_contents_each();
+} else if (view == "clash_base_printed") {
+    clash_printed_each();
+} else if (view == "clash_base_psu") {
+    clash_psu_saddles();
 }

@@ -79,6 +79,11 @@ gantry_params,no10_d,input,later,parts.fasteners.no10_d,nominal,#10 kit size (Fg
 gantry_params,no10_nut_af,input,later,parts.fasteners.no10_nut_af,nominal,#10 kit size (Fgruh kits on hand).
 gantry_params,no10_nut_h,input,later,parts.fasteners.no10_nut_h,nominal,#10 kit size (Fgruh kits on hand).
 gantry_params,close_fit,input,later,assembly.fit.close_fit,design,Bolt-hole clearance over major diameter.
+gantry_params,mag_d,input,later,parts.magnet.d,measured,"20 x 3 mm discs (John, 2026-12-22)."
+gantry_params,mag_h,input,later,parts.magnet.h,measured,"20 x 3 mm discs (John, 2026-12-22)."
+gantry_params,mag_fit,input,later,assembly.chain.mag_fit,design,Shared by the cradles and the base station.
+gantry_params,gx16_hole,input,later,assembly.chain.gx16_hole,design,Shared by the chain bracket and the base station.
+gantry_params,mag_depth,derived,later,,,
 motor_mount,pulley_bot,derived,later,,,"Phase 2 rework, 2026-11-13."
 motor_mount,pulley_top,derived,later,,,"Phase 2 rework, 2026-11-13."
 motor_mount,idler_bot,derived,later,,,"Phase 2 rework, 2026-11-13."
@@ -103,8 +108,6 @@ chain_parts,demo_chain,helper,stay,,,Demo switch.
 chain_parts,chn_w,input,later,parts.chain.outer_w,nominal,"GUESS: Klanata listing, 17 mm."
 chain_parts,chn_h,input,later,parts.chain.outer_h,nominal,"GUESS: Klanata listing, 14 mm."
 chain_parts,chn_r,input,later,parts.chain.bend_r,design,"R28, gentler on the Ethernet cable."
-chain_parts,mag_d,input,later,parts.magnet.d,nominal,20 x 3 mm disc magnet.
-chain_parts,mag_h,input,later,parts.magnet.h,nominal,Resize to John's spares if used.
 chain_parts,cr_plate,input,later,assembly.chain.cr_plate,design,2026-11-17. Never printed.
 chain_parts,cr_len,input,later,assembly.chain.cr_len,design,2026-11-17. Never printed.
 chain_parts,cr_floor,input,later,assembly.chain.cr_floor,design,2026-11-17. Never printed.
@@ -117,7 +120,6 @@ chain_parts,cr_leg_u0,input,later,assembly.chain.cr_leg_u0,design,2026-11-17. Ne
 chain_parts,cr_leg_u1,input,later,assembly.chain.cr_leg_u1,design,2026-11-17. Never printed.
 chain_parts,cr_plate_y0,input,later,assembly.chain.cr_plate_y0,design,2026-11-17. Never printed.
 chain_parts,mag_y,input,later,assembly.chain.mag_y,design,2026-11-17. Never printed.
-chain_parts,mag_fit,input,later,assembly.chain.mag_fit,design,2026-11-17. Never printed.
 chain_parts,cb_ear_t,input,later,assembly.chain.cb_ear_t,design,2026-11-17. Never printed.
 chain_parts,cb_ear_hz,input,later,assembly.chain.cb_ear_hz,design,2026-11-17. Never printed.
 chain_parts,cb_ear_y0,input,later,assembly.chain.cb_ear_y0,design,2026-11-17. Never printed.
@@ -125,10 +127,8 @@ chain_parts,cb_arm_t,input,later,assembly.chain.cb_arm_t,design,2026-11-17. Neve
 chain_parts,cb_arm_hz,input,later,assembly.chain.cb_arm_hz,design,2026-11-17. Never printed.
 chain_parts,cb_tab_u,input,later,assembly.chain.cb_tab_u,design,2026-11-17. Never printed.
 chain_parts,cb_tab_h,input,later,assembly.chain.cb_tab_h,design,2026-11-17. Never printed.
-chain_parts,gx16_hole,input,later,assembly.chain.gx16_hole,design,2026-11-17. Never printed.
 chain_parts,ec_wall,input,later,assembly.chain.ec_wall,design,2026-11-17. Never printed.
 chain_parts,ec_slot,input,later,assembly.chain.ec_slot,design,2026-11-17. Never printed.
-chain_parts,mag_depth,derived,later,,,
 chain_parts,cr_u0,derived,later,,,
 chain_parts,chn_u0,derived,later,,,
 chain_parts,cr_u1,derived,later,,,
@@ -144,3 +144,82 @@ chain_parts,cb_arm_u0,derived,later,,,
 chain_parts,cb_end_slot,derived,later,,,
 chain_parts,cb_rim_clear,derived,later,,,
 chain_parts,cb_x1,derived,later,,,
+base_station,$fa,helper,stay,,,Mesh smoothness.
+base_station,$fs,helper,stay,,,Mesh smoothness.
+base_station,psu_l,input,later,parts.base_station.psu_l,measured,"John, 2026-11-16."
+base_station,psu_h,input,later,parts.base_station.psu_h,measured,"John, 2026-11-16."
+base_station,psu_t,input,later,parts.base_station.psu_t,measured,"John, 2026-11-16."
+base_station,est_depth,input,later,parts.base_station.est_depth,nominal,GUESS: check on the part before printing.
+base_station,est_body,input,later,parts.base_station.est_body,nominal,GUESS: check on the part before printing.
+base_station,est_hole,input,later,parts.base_station.est_hole,nominal,Published standard dimension.
+base_station,est_head_d,input,later,parts.base_station.est_head_d,nominal,GUESS: check on the part before printing.
+base_station,uno_w,input,later,parts.base_station.uno_w,nominal,Published standard dimension.
+base_station,uno_h,input,later,parts.base_station.uno_h,nominal,Published standard dimension.
+base_station,uno_holes,input,later,parts.base_station.uno_holes,nominal,Published standard dimension.
+base_station,uno_usb_b,input,later,parts.base_station.uno_usb_b,nominal,Published standard dimension.
+base_station,uno_usb_out,input,later,parts.base_station.uno_usb_out,nominal,Published standard dimension.
+base_station,drv_size,input,later,parts.base_station.drv_size,nominal,GUESS: check on the part before printing.
+base_station,drv_pitch,input,later,parts.base_station.drv_pitch,nominal,GUESS: check on the part before printing.
+base_station,xt_w,input,later,parts.base_station.xt_w,nominal,GUESS: check on the part before printing.
+base_station,xt_t,input,later,parts.base_station.xt_t,nominal,GUESS: check on the part before printing.
+base_station,xt_len,input,later,parts.base_station.xt_len,nominal,GUESS: check on the part before printing.
+base_station,xt_out,input,later,parts.base_station.xt_out,nominal,GUESS: check on the part before printing.
+base_station,fuse_size,input,later,parts.base_station.fuse_size,nominal,GUESS: check on the part before printing.
+base_station,gx16_nut_d,input,later,parts.base_station.gx16_nut_d,nominal,GUESS: check on the part before printing.
+base_station,gx16_in,input,later,parts.base_station.gx16_in,nominal,GUESS: check on the part before printing.
+base_station,bs_y0,input,later,assembly.base_station.bs_y0,design,2026-12-22. Never printed.
+base_station,bs_pole,input,later,assembly.base_station.bs_pole,design,2026-12-22. Never printed.
+base_station,bs_gap,input,later,assembly.base_station.bs_gap,design,2026-12-22. Never printed.
+base_station,bs_beam,input,later,assembly.base_station.bs_beam,design,2026-12-22. Never printed.
+base_station,bx_wall,input,later,assembly.base_station.bx_wall,design,2026-12-22. Never printed.
+base_station,bx_in,input,later,assembly.base_station.bx_in,design,2026-12-22. Never printed.
+base_station,bx_back,derived,later,,,
+base_station,bx_in_d,derived,later,,,
+base_station,bx_a,derived,later,,,
+base_station,bx_b,derived,later,,,
+base_station,bx_d,derived,later,,,
+base_station,bx_post,input,later,assembly.base_station.bx_post,design,2026-12-22. Never printed.
+base_station,bx_lid_t,input,later,assembly.base_station.bx_lid_t,design,2026-12-22. Never printed.
+base_station,bx_lip,input,later,assembly.base_station.bx_lip,design,2026-12-22. Never printed.
+base_station,bx_mag_n,input,later,assembly.base_station.bx_mag_n,design,2026-12-22. Never printed.
+base_station,bx_mag_in,input,later,assembly.base_station.bx_mag_in,design,2026-12-22. Never printed.
+base_station,bx_foot_w,input,later,assembly.base_station.bx_foot_w,design,2026-12-22. Never printed.
+base_station,bx_foot_d,input,later,assembly.base_station.bx_foot_d,design,2026-12-22. Never printed.
+base_station,no6_tap,input,later,assembly.base_station.no6_tap,design,2026-12-22. Never printed.
+base_station,m3_tap,input,later,assembly.base_station.m3_tap,design,2026-12-22. Never printed.
+base_station,uno_at,input,later,assembly.base_station.uno_at,design,2026-12-22. Never printed.
+base_station,drv_at,input,later,assembly.base_station.drv_at,design,2026-12-22. Never printed.
+base_station,est_at,input,later,assembly.base_station.est_at,design,2026-12-22. Never printed.
+base_station,gx_b,input,later,assembly.base_station.gx_b,design,2026-12-22. Never printed.
+base_station,gx_d,derived,later,,,
+base_station,xt_b,input,later,assembly.base_station.xt_b,design,2026-12-22. Never printed.
+base_station,xt_d,derived,later,,,
+base_station,fuse_at,input,later,assembly.base_station.fuse_at,design,2026-12-22. Never printed.
+base_station,post_h,input,later,assembly.base_station.post_h,design,2026-12-22. Never printed.
+base_station,xk_a0,derived,later,,,
+base_station,xk_a1,derived,later,,,
+base_station,xk_hb,input,later,assembly.base_station.xk_hb,design,2026-12-22. Never printed.
+base_station,xk_t,input,later,assembly.base_station.xk_t,design,2026-12-22. Never printed.
+base_station,xk_scr,input,later,assembly.base_station.xk_scr,design,2026-12-22. Never printed.
+base_station,ps_len,input,later,assembly.base_station.ps_len,design,2026-12-22. Never printed.
+base_station,ps_back,derived,later,,,
+base_station,ps_floor,input,later,assembly.base_station.ps_floor,design,2026-12-22. Never printed.
+base_station,ps_clr,input,later,assembly.base_station.ps_clr,design,2026-12-22. Never printed.
+base_station,ps_lip_t,input,later,assembly.base_station.ps_lip_t,design,2026-12-22. Never printed.
+base_station,ps_lip_h,input,later,assembly.base_station.ps_lip_h,design,2026-12-22. Never printed.
+base_station,ps_stop,input,later,assembly.base_station.ps_stop,design,2026-12-22. Never printed.
+base_station,ps_stop_t,input,later,assembly.base_station.ps_stop_t,design,2026-12-22. Never printed.
+base_station,ps_mag_n,input,later,assembly.base_station.ps_mag_n,design,2026-12-22. Never printed.
+base_station,ps_mag_in,input,later,assembly.base_station.ps_mag_in,design,2026-12-22. Never printed.
+base_station,ps_pd1,derived,later,,,
+base_station,ps_b1,derived,later,,,
+base_station,ps_h,derived,later,,,
+base_station,bs_box_z,derived,later,,,
+base_station,bs_psu_z,derived,later,,,
+base_station,bs_used,derived,later,,,
+base_station,foot_d0,derived,later,,,
+base_station,bx_mag_a,derived,later,,,
+base_station,bx_mag_b,derived,later,,,
+base_station,ps_mag_b,derived,later,,,
+base_station,pocket_top,derived,later,,,
+base_station,demo_base,helper,stay,,,Demo switch.

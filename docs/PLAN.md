@@ -175,10 +175,18 @@ system design is `docs/SYSTEM_DESIGN.md`; the mockups page is linked in `CLAUDE.
   bracket. Swept clash check passes.
 - [ ] `[home]` `blocks: printing the cradles` Sag test when the chain arrives: lay it across
   two blocks 0.3 m apart and push the fold along by hand. Watch for sag or snagging.
-- [ ] `[remote]` `blocks: shopping list` Find the spare magnets: size and count.
-- [ ] `[claude]` Design the base station for the beam pocket past the pole (PSU 255 x 115 x
-  50 mm, about 4 ft of beam): magnet mounts for the PSU and a flat printed electronics box
-  (fuse, terminals, Uno, driver, e-stop, XT60 in, GX16 socket, USB), with a wiring layout.
+- [x] `[remote]` Magnets: John bought more, 20 x 3 mm discs (2026-12-22). The design needs 8 for the
+  base station and about 11 for the cradles, 19 in all.
+- [x] `[claude]` Design the base station for the beam pocket past the pole
+  (`scad/base_station.scad`): two magnet saddles for the PSU, a flat electronics box and lid,
+  and a wiring layout with cut lengths (`tools/draw_base_layout.py`). Clash checks pass.
+  Renders are in `review/phase2-base-station/`.
+- [ ] `[remote]` `blocks: printing the base station` Review the base station design.
+- [ ] `[home]` `blocks: printing the base station` Check five sizes on the parts in hand, one
+  trip, a ruler is enough (all are GUESS values in `scad/base_station.scad`):
+  e-stop depth behind the panel (48 mm); driver board size and hole spacing (42 mm, 35.6 mm);
+  XT60 housing (16 x 8.1 x 24 mm); fuse holder (42 x 24 x 18 mm); and which PSU faces have the
+  fan, vents and cable, so the saddles don't cover them.
 - [x] `[home]` Last checks, all answered 2026-11-16: wheel flange 50 mm, one 42HD4027-02 with
   a 20 mm shaft (three 2037s), Ethernet cable, idlers, pulley, PSU (255 x 115 x 50 mm),
   about 4 ft of beam past the pole, e-stop on the box, steel pole, XT60 mate, screws, USB.

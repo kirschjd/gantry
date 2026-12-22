@@ -1,6 +1,6 @@
 # System design: Phase 2 (omega drive, remote jog)
 
-Status: **design for review, updated 2026-11-16.** Nothing is ordered, sliced or printed.
+Status: **design for review, updated 2026-12-22 (base station).** Nothing is ordered, sliced or printed.
 Decisions behind it are in `DECISIONS.md`: omega drive, B1/B2 in cm, design to hardware on
 hand, no order before a full system design, mockups before any print, a TMC2209 driver,
 outlet at the pole end, and (2026-11-16) wall power, a base station on the pole, a cable
@@ -19,6 +19,7 @@ Numbers come from the checks, which regenerate them:
 | Clashes | `tools/check_clashes.py` | pass/fail |
 | Wiring diagram | `tools/build_wiring.py` | `build/wiring/wiring.svg` |
 | Renders | `tools/render_phase2.sh` | `build/phase2/` |
+| Base station renders, wiring layout | `tools/render_base_station.sh` | `review/phase2-base-station/` |
 
 GUESS marks a value read from a photo, a listing, or a typical catalog value, not measured.
 
@@ -54,7 +55,8 @@ that needs wiring, setting or resetting is in the base station at standing heigh
 | `cradle` x about 10 | Designed, not printed | `scad/chain_parts.scad`. Plate on the web with one 20 x 3 mm magnet, a cradle (floor and two walls) that guides both chain runs, flared ends, and a leg down to the flange that carries the weight. 60 mm long, about 0.3 m apart. No channel: the chain spans the gaps (decided 2026-11-17, test first). |
 | `end_cradle` | Designed, not printed | The cradle at the pole end, with an end wall and cable slot; the chain's fixed-end bracket screws to its floor (#6). |
 | `chain_bracket` | Designed, not printed | Ear on the non-motor wall's upper holes (3x #10-24 x 3/4"), cut clear of the wheel rims like the motor mount ear; arm over the cradles, 0.5 mm above the chain top, with two slots for the chain's moving-end bracket (#6); tab with the carriage GX16 socket. |
-| Base station | Not designed yet | In the I-beam's pocket on the far side of the pole (about 4 ft of beam there), outside the travel, held with magnets. The printer PSU (255 x 115 x 50 mm) on one side of the web, standing about 3 mm past the flange edges; a flat printed electronics box (fuse, terminals, Uno, driver, e-stop, XT60 in, GX16 socket, USB to the Mini) on the other. Each pocket is about 47 mm deep and 175 mm tall. E-stop on the box, about 1.9 m up (John: fine). |
+| `bs_box`, `bs_lid`, `xt60_keeper` | Designed, not printed | `scad/base_station.scad`. Flat electronics box, 166 x 126 x 58 mm, in the pocket past the pole on the chain side. Four magnets in the back, two feet on the flange. E-stop on the lid. See section 2a. |
+| `psu_mount` x2 | Designed, not printed | C-shaped saddles, one on each end of the PSU, two magnets each. |
 | Battery tray | **Removed** 2026-11-16 | Not needed with a base station. Lowest point is the deck again, about 1.8 m above the floor. |
 
 **Cable chain layout** (see the cable chain page):
@@ -92,6 +94,53 @@ Normal driving uses about 63 % of the 6 mm belt's working rating. Only a stall l
 working tension, and that stays under a tenth of break strength; firmware limits handle
 stalls (run current, soft limits, slow approach near the ends). Belt length: 3202 mm needed
 of 4572 mm on hand. Sag at mid-span with 15 N pretension: 6.1 mm.
+
+## 2a. Base station (designed 2026-12-22, not printed)
+
+![Base station on the beam](../review/phase2-base-station/asm_iso.png)
+
+Seen from the front, right to left: the pole, 150 mm clear for the bolts on the flange, the
+box (166 mm), 90 mm for plugs, then the PSU (255 mm). That uses 661 mm of the roughly 1219 mm.
+
+- **One side of the web.** The 2026-11-16 sketch had the PSU on the other side. In line on the
+  chain side, no wire has to cross the web or pass under the flange.
+- **Weight on the flange, magnets for tipping,** the same rule as the cradles. The PSU's center
+  is about 30 mm from the web and the feet reach 42 mm, so it stands without the magnets.
+- **Depth.** The front is about 11 mm past the flange tip (saddle lips 12 mm). The e-stop sets
+  this: it needs about 48 mm behind the panel. It's all beyond the carriage's travel.
+- **PSU saddles.** Put one on each end of the PSU on the bench, then lift the assembly onto the
+  flange. Each covers 28 mm of the case, and the back stays 5 mm off the web for air. Turn the
+  fan side outward.
+- **Box.** Uno and XT60 on the left (USB and 24 V in), GX16 on the right (chain), e-stop on the
+  lid, fuse on zip-tie anchors. The driver board's screw slots take about 2 mm of error in hole
+  spacing. No terminal block: the 2026-11-17 standalone driver decision removed the need for
+  one. Two spare zip-tie anchors sit where a connector for the spare 24 V pair would go.
+- **Fasteners, all on hand:** 4x #6-32 x 1/2" for the lid, up to 10x M3 x 8 (Uno 4, driver 4, XT60
+  keeper 2). They cut their own threads in the PETG.
+- **Print the XT60 test piece first** (`base_xt60_test` view, about 10 g), since that is the one
+  tight fit.
+
+Wires inside the box, from `tools/draw_base_layout.py`
+([drawing](../review/phase2-base-station/wiring_layout.svg)). Terminal order on the driver board
+is assumed; follow the labels on the real board.
+
+| Wire | From | To | Type | Cut length |
+|---|---|---|---|---|
+| `psu_pos` | psu XT60 + | fuse in | 18 AWG red | 70 mm |
+| `fuse_estop` | fuse out | estop NC1 | 18 AWG red | 200 mm |
+| `psu_neg` | psu XT60 - | driver GND | 18 AWG black | 200 mm |
+| `estop_vm` | estop NC2 | driver VM | 18 AWG red | 200 mm |
+| `logic_vio` | uno 5V | driver VIO | Dupont | 130 mm |
+| `logic_gnd` | uno GND | driver GND_IO | Dupont | 120 mm |
+| `step` | uno D9 | driver STEP | Dupont | 170 mm |
+| `dir` | uno D8 | driver DIR | Dupont | 170 mm |
+| `enable` | uno D7 | driver EN | Dupont | 160 mm |
+| `estop_sense` | estop NO1 | uno D2 | 22 AWG | 240 mm |
+| `estop_sense_gnd` | estop NO2 | uno GND | 22 AWG | 380 mm |
+| `drv_a1` | driver A1 | gx16_base 1 | 22 AWG | 100 mm |
+| `drv_a2` | driver A2 | gx16_base 2 | 22 AWG | 100 mm |
+| `drv_b1` | driver B1 | gx16_base 3 | 22 AWG | 100 mm |
+| `drv_b2` | driver B2 | gx16_base 4 | 22 AWG | 110 mm |
 
 ## 3. Controller and driver (decided: Arduino Uno + TMC2209, in the base station)
 
@@ -231,7 +280,7 @@ order time. Nothing is ordered.
 | Inline blade fuse holder + 3 A fuses | 1 | $2-5 | Wiring protection |
 | GX16 9-pin solder plug + panel socket | 2 pairs | about $17 for 2 pairs | Quick disconnects at both chain ends |
 | Cable chain, 10 x 10 mm, R28, 1 m lengths | 3 | $25-40 (estimate) | Moving cable |
-| Disc magnets 20 x 3 mm, N52 | about 12 (or John's spares) | $10-15 (estimate) | Cradles to the web |
+| Disc magnets 20 x 3 mm, N52 | about 19 (John has them, 2026-12-22) | $10-15 (estimate) | 11 cradles, 8 base station |
 | **Total** | | **see `docs/SHOPPING_LIST.md`, about $80-135** | |
 
 Over the $30 flag: possibly the chain, depending on the listing. The aluminum channel is

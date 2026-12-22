@@ -16,8 +16,8 @@ the pole, a cable chain anchored at the pole end in a raised, magnet-mounted tro
 Ethernet cable with GX16 connectors, and the Arduino Uno on USB to the Mini (replacing the
 ESP32 and Wi-Fi).
 
-- **Magnets.** John may have spare magnets: their size and count set the cradle pockets.
-  About 12 are needed (one per cradle). Otherwise a 20-pack of 20 x 3 mm discs.
+- **Base station layout.** Box and PSU both on the chain side, in line, instead of one on each
+  side of the web. Claude's pick (2026-12-22), for John's review.
 
 ## Needs John (checks for Phase 2)
 
@@ -27,7 +27,9 @@ design; each must be confirmed before its part is printed or bought.
 - **Pulley:** 20T, 5 mm bore, 16 mm long, 16 mm across (Zeelo listing, 2026-11-16). Only
   the toothed band width (7 mm) is still a guess; a 1 mm error there is absorbed by the
   band being wider than the 6 mm belt, so this doesn't block printing.
-- Nothing open. Answered 2026-11-16: drive motor shaft 20 mm, PSU 255 x 115 x 50 mm, about
+- **Base station parts:** e-stop depth, driver board size, XT60 and fuse holder sizes, and where
+  the PSU's fan and vents are. Listed in `docs/PLAN.md`; they block printing the box only.
+- Answered 2026-11-16: drive motor shaft 20 mm, PSU 255 x 115 x 50 mm, about
   4 ft of beam past the pole, e-stop on the box is fine. The drive motor's coil pairs are
   checked at the bench test.
 
