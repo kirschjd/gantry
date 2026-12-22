@@ -144,3 +144,12 @@ chain_parts,cb_arm_u0,derived,later,,,
 chain_parts,cb_end_slot,derived,later,,,
 chain_parts,cb_rim_clear,derived,later,,,
 chain_parts,cb_x1,derived,later,,,
+as_built_views,part,helper,stay,,,Turns off petg_carriage output.
+as_built_views,view_beam_len,helper,stay,,,Review render beam length.
+as_built_views,washer_od,helper,stay,,,M12 washer display size from photos. Render only.
+as_built_views,lock_od,helper,stay,,,Lock washer display size from photos. Render only.
+as_built_views,lock_t,helper,stay,,,Lock washer display size from photos. Render only.
+as_built_views,nut_af,helper,stay,,,M12 nut display size from photos. Render only.
+as_built_views,screw_head_d,helper,stay,,,Deck screw head display size from photos. Render only.
+as_built_views,screw_head_h,helper,stay,,,Deck screw head display size from photos. Render only.
+as_built_views,screw_z,helper,stay,,,End holes of the lower row. Render only.

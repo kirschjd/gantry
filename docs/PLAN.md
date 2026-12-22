@@ -70,13 +70,21 @@ at home. Defined in `~/.claude/CLAUDE.md`.
   the SCAD files `include` it. Migrate one file at a time.
 - [x] `[claude]` Equivalence check against the golden STLs: same bounding box and volume
   within 0.01 mm and 0.1%, and every vertex within 0.01 mm. (`tools/check_equivalence.py`)
-- [ ] `[claude]` Record the existing carriage as-built in `assembly.json`, including any
-  differences between the SCAD design and what was printed. Nothing was drilled or
-  reamed (A3), and nothing else was changed to make it fit (A4), so the walls carry no
-  field change. The old "walls reamed to 6.4 mm" entry was wrong and is removed.
-- [ ] `[claude]` Look up the motor specs from the labels (42HD2037-04, 42HD4027-02).
-- [ ] `[claude]` First assembly render: the existing carriage on the beam.
-- [ ] `[remote]` `blocked by: assembly render` Sign off Phase 1. Look at the render and
+- [x] `[claude]` Record the existing carriage as-built in `assembly.json`, including any
+  differences between the SCAD design and what was printed. Done 2026-12-22, three entries:
+  the walls' accessory holes are 5.6 mm (printed that way, not drilled or reamed), and the
+  photos show two deck screws instead of five and ordinary washers instead of fender washers
+  on the one wall they show. The deck matches its design exactly.
+- [x] `[claude]` Look up the motor specs from the labels (42HD2037-04, 42HD4027-02). Done
+  2026-12-22, in `parts_library.json`. No maker datasheet was found for either. The 4027-02
+  has one seller listing for the exact model; the 2037-04 values are for the -01 and are
+  marked unconfirmed.
+- [x] `[claude]` First assembly render: the existing carriage on the beam. Done 2026-12-22,
+  in `review/phase1/as_built/`, with three photos matched to the same camera position. It
+  assumes the wall the photos don't show has the same screws and washers.
+- [ ] `[remote]` Confirm two things the photos can't settle: the deck screw size, and
+  whether the other wall also has only its two end screws.
+- [ ] `[remote]` Sign off Phase 1. Look at the render and
   agree it matches the real carriage.
 
 Exit: John looks at the render and agrees it matches the real carriage. No dimension
@@ -120,9 +128,8 @@ V1 (photos 09, 10).
   use the kit sizes; the built carriage keeps its M6 deck bolts.
 - ~~15 ft of belt vs. motor placement.~~ Closed 2026-11-13: omega drive for v1.
 - The HV boost board is probably for the electrostatic sleeve, not the gantry.
-- The printed walls reportedly have 5.6 mm holes (source comment), the source models
-  6.7 mm, and no holes were drilled. With the reaming entry removed, renders show 6.7 mm.
-  Whether the wall holes need their own as-built entry is unconfirmed.
+- ~~Whether the wall holes need their own as-built entry.~~ Closed 2026-12-22: they do. The
+  printed mesh has 5.6 mm holes, and a wall rendered at 5.6 mm matches it within 0.001 mm.
 
 ---
 
