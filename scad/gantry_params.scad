@@ -67,6 +67,15 @@ no10_d = 4.83;  no10_nut_af = 9.53;  no10_nut_h = 3.18;   // 3/8 AF, 1/8
 close_fit = 0.3;        // added to the major diameter for a bolt hole
 function bolt_hole(d) = d + close_fit + hole_comp;
 
+// ---- Magnets on hand ----------------------------------------
+// Used by the chain cradles and the base station. Change the size here and
+// every pocket follows.
+mag_d = 20; mag_h = 3;     // disc magnets, 20 x 3 mm (John, 2026-12-22)
+mag_depth = mag_h - 0.1;   // pocket 0.1 mm shallower: the magnet touches the web
+mag_fit = 0.3;             // diameter clearance; glue it in
+
+gx16_hole = 16.3;          // GX16 panel thread, chain bracket and base station
+
 // omega geometry: pulley on the tooth (+X) side, idlers on the back
 pulley_x = belt_x + deflection - pulley_pitch_d/2;   // ~27.6
 idler_x  = belt_x - belt_thick/2 - idler_barrel_d/2; // ~14.3

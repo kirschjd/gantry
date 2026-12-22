@@ -184,7 +184,9 @@ base station on the pole and the carriage carries only the motor (`docs/DECISION
 `tools/render_phase2.sh`, `tools/check_drive.py`, `tools/check_power.py`,
 `tools/build_wiring.py`, then `tools/build_phase2_page.py`, and publish
 `build/phase2_page.html` to that URL. `tools/check_clashes.py` checks the new parts
-against the carriage (about 3 minutes). GUESS values in `scad/gantry_params.scad` must be
+against the carriage and the base station (about 2 minutes; add `clash_base` to run only the
+base station's). `tools/render_base_station.sh` renders the base station and draws its wiring
+layout (`docs/SYSTEM_DESIGN.md`, section 2a). GUESS values in `scad/gantry_params.scad` must be
 measured before their part is printed.
 
 ## Progress tracker

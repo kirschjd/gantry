@@ -12,7 +12,7 @@
         "pin": "in"
       },
       "wire": "18 AWG red",
-      "note": "Printer PSU (Chenglian P400W24V) on the pole beside the box; its XT60 plugs into an XT60 socket on the box. The 3 A fuse protects the box wiring from a 17 A supply."
+      "note": "Printer PSU (Chenglian P400W24V) beside the box in the beam pocket; its XT60 plugs into the XT60 clamped in the box's left wall. The 3 A fuse protects the box wiring from a 17 A supply."
     },
     {
       "id": "fuse_estop",
@@ -148,7 +148,8 @@
         "item": "uno",
         "pin": "GND"
       },
-      "wire": "22 AWG"
+      "wire": "22 AWG",
+      "note": "Use the Uno's second GND pin; the first goes to the driver."
     },
     {
       "id": "drv_a1",

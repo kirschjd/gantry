@@ -50,10 +50,7 @@ cr_wall_top = 6;       // walls stop this far below the chain top, under the car
 cr_leg_u0 = 11;        // leg, clear of the web fillet (it ends near u = 10.3)
 cr_leg_u1 = 16;        // and clear of the wheels (they start at u = 24.8)
 cr_plate_y0 = 22;      // plate bottom, above the fillet
-mag_d = 20; mag_h = 3; // disc magnet
 mag_y = 52;            // magnet center height
-mag_depth = mag_h - 0.1;   // pocket 0.1 mm shallower: the magnet touches the web
-mag_fit = 0.3;         // diameter clearance; glue it in
 
 cr_u0   = half_tw + cr_plate;          // inner face of the cradle (plate face)
 chn_u0  = cr_u0 + cr_gap;              // chain inner face
@@ -76,7 +73,6 @@ cb_arm_y0 = chn_top + 0.5;
 cb_arm_u0 = chn_u0 - 1;
 cb_tab_u  = [40, 62];  // GX16 tab, beside the chain
 cb_tab_h  = 32;
-gx16_hole = 16.3;      // GX16 panel thread
 cb_end_slot = [chn_u0 + chn_w/2, 20];  // chain end bracket screw slots: u center, spread
 cb_rim_clear = rim_d/2 + 1.5;
 cb_x1 = plate_x - 0.05;                // ear outer face (against the wall), as u

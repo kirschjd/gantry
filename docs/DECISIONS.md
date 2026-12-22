@@ -318,3 +318,16 @@ the board's trim pot (about 1.1 V for 0.8 A, to confirm against the board's manu
 bench test); step size on the board's switches (16 microsteps). No UART link from the Uno,
 so no terminal block, separate capacitor, or 1 k resistor, and no software current setting
 (not needed). Power: PSU XT60 -> 3 A fuse -> e-stop NC -> breakout board.
+
+**2026-12-22: Magnets are 20 x 3 mm discs.**
+John bought more and confirmed the size. One setting (`mag_d`, `mag_h` in `gantry_params.scad`)
+sizes the pockets in the cradles and the base station. The design uses 8 in the base station and
+about 11 in the cradles.
+
+**2026-12-22: Base station box and PSU sit in line on the chain side of the web.**
+Claude's pick, for John's review; it isn't settled until the base station pull request is
+merged. The 2026-11-16 sketch put them on opposite sides. In line, no wire crosses the web, and
+they use 661 mm of about 1219 mm. The front stands about 11 mm past the flange tip because
+the e-stop needs about 48 mm behind the panel. The first 150 mm past the pole stays clear for
+the bolts on the flange (field photos 15, 16).
+Reopen: if something blocks that side of the beam past the pole.
