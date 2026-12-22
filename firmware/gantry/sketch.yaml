@@ -1,0 +1,10 @@
+# For arduino-cli: pins the board and library versions.
+#   arduino-cli compile --profile uno firmware/gantry
+profiles:
+  uno:
+    fqbn: arduino:avr:uno
+    platforms:
+      - platform: arduino:avr (1.8.6)
+    libraries:
+      - FastAccelStepper (2.0.2)
+default_profile: uno

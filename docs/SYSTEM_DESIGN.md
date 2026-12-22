@@ -114,7 +114,8 @@ needs at 16 microsteps, which the simpler AccelStepper can't on an Uno). The dri
 standalone (decided 2026-11-17): current set once on its trim pot, step size on the breakout
 board's switches, no UART.
 Line-based serial commands (`jog`, `stop`, `status`), a 500 ms heartbeat timeout, travel and
-speed limits, the e-stop input. A Mini-side service relays phone and Claude commands.
+speed limits, the e-stop input. Written 2026-12-22, tested in simulation only: code in
+`firmware/gantry/`, commands in `docs/SERIAL_PROTOCOL.md`, tests in `sim/`. A Mini-side service relays phone and Claude commands.
 
 Pin map (`params/connections.json`): STEP D9, DIR D8, EN D7 (active low), e-stop sense D2
 (interrupt, pull-up). D3 is kept for the

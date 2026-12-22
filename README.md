@@ -9,9 +9,9 @@ Start with `CLAUDE.md`. Plans and decisions are in `docs/`.
 |---|---|
 | `params/` | JSON source of truth: parts library, assembly, connections, and schemas |
 | `scad/` | OpenSCAD files for printed parts |
-| `firmware/` | Controller code |
+| `firmware/` | Uno firmware; serial commands are in `docs/SERIAL_PROTOCOL.md` |
 | `tools/` | Python scripts: generate, render, check |
-| `sim/` | One-axis controller model now; MuJoCo later |
+| `sim/` | One-axis model and the firmware tests; MuJoCo later |
 | `review/` | Review packs and golden reference files |
 | `prints/` | Record of every job sent to the printer |
 | `build/` | Generated output (not committed) |
