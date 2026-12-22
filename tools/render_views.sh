@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Render the carriage from the fixed review-pack cameras, so revisions compare directly.
 # Usage: tools/render_views.sh [output_dir]    default: build/views
-# Shows the as-built state: field changes in params/assembly.json are applied.
+# Shows the as-built state (scad/as_built_views.scad): field changes in params/assembly.json
+# are applied, and the nuts and screws are where the 2026-11-12 photos show them.
 # The cameras are fixed on purpose. Don't use --viewall, which reframes per model.
 set -euo pipefail
 
@@ -18,8 +19,8 @@ CENTER=200,0,55
 DIST=1050
 render() {
   # shellcheck disable=SC2086
-  "$OPENSCAD" $FLAGS -D 'part="assembly"' --imgsize=1200,800 --projection=ortho \
-    --colorscheme=Tomorrow --camera="$CENTER,$2,$DIST" -o "$OUT/$1.png" petg_carriage.scad 2>/dev/null
+  "$OPENSCAD" $FLAGS --imgsize=1200,800 --projection=ortho \
+    --colorscheme=Tomorrow --camera="$CENTER,$2,$DIST" -o "$OUT/$1.png" as_built_views.scad 2>/dev/null
 }
 render iso   62,0,35
 render under 118,0,35   # from below, so the deck shows

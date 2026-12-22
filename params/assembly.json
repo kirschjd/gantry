@@ -21,7 +21,14 @@
     "wheels": {
       "part": "wheel",
       "design": { "parent": "carriage", "placed_by": "wheel.scad:wheel_on_beam" },
-      "as_built": []
+      "as_built": [
+        {
+          "date": "2026-11-12",
+          "change": "On the visible wall, each stud has an ordinary washer (about 24 mm across), what looks like a split lock washer, and a plain M12 nut. The design comments call for a wide fender washer and a nut.",
+          "reason": "Seen in photos 15, 18 and 19. John has not said why, and the other wall's nuts are not in any photo.",
+          "disposition": "permanent"
+        }
+      ]
     },
     "walls": {
       "scad": "petg_carriage.scad:plate",
@@ -44,7 +51,17 @@
           "hex_depth": { "value": 2, "source": "design" }
         }
       },
-      "as_built": []
+      "as_built": [
+        {
+          "date": "2026-10-28",
+          "change": "All eight accessory holes in each printed wall are 5.6 mm. The current design has 6.7 mm.",
+          "reason": "The walls were printed with M5 clearance (5.3 mm plus 0.3 mm print compensation) before the design changed to M6. Not drilled or reamed (John, 2026-11-12). Everything else in the printed mesh matches the current design.",
+          "disposition": "permanent",
+          "overrides": {
+            "wall_hole_d": { "value": 5.6, "source": "nominal", "date": "2026-10-28", "note": "From the printed mesh, prints/2026-10-28-walls. Photo 19, scaled to the hole spacing, agrees at 5.5 to 5.9." }
+          }
+        }
+      ]
     },
     "deck": {
       "scad": "petg_carriage.scad:deck",
@@ -65,7 +82,14 @@
           "hang_z": { "value": [-60, -40, -20, 0, 20, 40, 60], "source": "design", "note": "M6 hang-point grid." }
         }
       },
-      "as_built": []
+      "as_built": [
+        {
+          "date": "2026-11-12",
+          "change": "On the visible wall, only the two end holes of the lower row (z = -60 and +60) have screws. The three middle holes are empty. The design comments call for five M6 x 25 screws a side.",
+          "reason": "Seen in photos 15, 16, 18 and 19. The screw heads measure about 8.4 mm across in the photos, and a standard M6 socket head is 10 mm, so the screws may not be M6. Screw size and the other wall are unconfirmed by John.",
+          "disposition": "permanent"
+        }
+      ]
     }
   }
 }

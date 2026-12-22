@@ -46,6 +46,37 @@
         "nut_h": { "value": 5, "source": "nominal" },
         "hole_clearance": { "value": 6.4, "source": "design", "note": "Before printed-hole compensation" }
       }
+    },
+    "stepper_42hd4027_02": {
+      "name": "42HD4027-02 NEMA 17 stepper (drive motor)",
+      "on_hand": 1,
+      "note": "No maker datasheet found, 2026-12-22. Ratings are from one seller's listing for this exact model: https://www.motorobit.com/nema-17-stepper-motor-42hd4027-02. Listings for the 42HD4027-01-A give the same current, voltage and torque: https://www.pixelelectric.com/3d-printer-cnc-parts/electronics-parts/stepper-motor-accessories/42hd4027-01-a-torque-0-4n-m-stepper-motor/. Label: photos 11 and 12, lot 22/05/10. Coil pairs and phase resistance get checked at the bench test.",
+      "dimensions": {
+        "rated_current": { "value": 1.5, "source": "nominal", "unit": "A", "note": "Per phase. Seller listing." },
+        "rated_voltage": { "value": 3.3, "source": "nominal", "unit": "V", "note": "Seller listing. Matches 1.5 A x 2.2 ohm." },
+        "phase_resistance": { "value": 2.2, "source": "nominal", "unit": "ohm", "note": "+/-10%. Seller listing." },
+        "phase_inductance": { "value": 3.8, "source": "nominal", "unit": "mH", "note": "+/-20%. Seller listing." },
+        "holding_torque": { "value": 0.4, "source": "nominal", "unit": "N*m", "note": "Seller listing." },
+        "step_angle": { "value": 1.8, "source": "nominal", "unit": "deg", "note": "Seller listing. 200 full steps per turn." },
+        "mass": { "value": 273, "source": "nominal", "unit": "g", "note": "Seller listing." },
+        "body_len": { "value": 39, "source": "nominal", "note": "Seller listing. The motor mount design allows 40." },
+        "shaft_len": { "value": 20, "source": "measured", "date": "2026-11-16", "note": "Measured by John." }
+      }
+    },
+    "stepper_42hd2037_04": {
+      "name": "42HD2037-04 NEMA 17 stepper (spare, not used)",
+      "on_hand": 3,
+      "note": "UNCONFIRMED. No listing or datasheet found for the -04, 2026-12-22. Every value here is for the 42HD2037-01, and what the suffix changes is unknown: https://www.canadarobotix.com/products/2684, https://robodo.in/products/nema17-42hd2037-01-2-8kg-cm-stepper-motor, https://www.ebay.com/itm/326601774633. Measure phase resistance before using one. Label: photo 07, lot 22/04/22.",
+      "dimensions": {
+        "rated_current": { "value": 1.5, "source": "nominal", "unit": "A", "note": "Unconfirmed, -01 listings. Per phase." },
+        "rated_voltage": { "value": 3.0, "source": "nominal", "unit": "V", "note": "Unconfirmed, -01 listings." },
+        "phase_resistance": { "value": 2.0, "source": "nominal", "unit": "ohm", "note": "Unconfirmed, -01 listings. +/-10%." },
+        "phase_inductance": { "value": 3.4, "source": "nominal", "unit": "mH", "note": "Unconfirmed, -01 listings. +/-20%." },
+        "holding_torque": { "value": 0.28, "source": "nominal", "unit": "N*m", "note": "Unconfirmed. Two -01 listings say 0.28, one says 0.22." },
+        "step_angle": { "value": 1.8, "source": "nominal", "unit": "deg", "note": "Unconfirmed, -01 listings." },
+        "mass": { "value": 210, "source": "nominal", "unit": "g", "note": "Unconfirmed, -01 listings." },
+        "body_len": { "value": 33, "source": "nominal", "note": "Unconfirmed, one -01 listing." }
+      }
     }
   }
 }

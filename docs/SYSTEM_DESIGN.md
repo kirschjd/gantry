@@ -147,7 +147,8 @@ USB isolator.
 ### Power budget (`tools/check_power.py`)
 
 Motor 42HD4027-02 (seller listings: 1.5 A, 3.3 V, 0.4 N·m, so about 2.2 Ω per phase). The
-42HD2037-04 has no datasheet and isn't used.
+42HD2037-04 has no datasheet and isn't used. Both motors' listed specs and sources are in
+`params/parts_library.json`.
 
 | State | Power | Supply current (24 V) |
 |---|---|---|

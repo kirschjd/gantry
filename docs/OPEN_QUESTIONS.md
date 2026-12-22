@@ -21,6 +21,12 @@ ESP32 and Wi-Fi).
 
 ## Needs John (checks for Phase 2)
 
+- **Deck screws (asked 2026-12-22).** What size are the screws holding the deck to the walls,
+  and does the other wall also have only its two end screws? `DECISIONS.md` says M6 deck
+  bolts, but the walls were printed with 5.6 mm holes and the heads look about 8.4 mm across
+  in the photos (a standard M6 socket head is 10 mm). Nothing in Phase 2 is blocked: new
+  parts use #10 screws, which pass the 5.6 mm holes.
+
 These are GUESS values in `scad/gantry_params.scad` or unchecked parts. None blocks the
 design; each must be confirmed before its part is printed or bought.
 
