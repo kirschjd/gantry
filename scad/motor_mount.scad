@@ -39,9 +39,9 @@ plat_x0 = 9;            // platform inner edge (web side)
 plat_y0 = 42;           // platform underside height
 plat_t  = 6;
 plat_hz = 34;           // platform half-extent along the beam
-ear_t   = 4;            // mounting flange thickness
+ear_t   = 8;            // mounting flange thickness
 ear_hz  = 38;           // flange half-extent along the beam
-ear_y0  = -2.5;         // flange bottom, 0.5 mm above the deck end walls (-3)
+ear_y0  = 12;         // flange bottom, 0.5 mm above the deck end walls (-3)
 ear_y1  = plat_y0 + plat_t;
 ear_x1  = plate_x - 0.05;   // outer face, biased off the plate
 
@@ -103,7 +103,7 @@ module motor_bracket() {
         for (i = [-1, 1], j = [-1, 1])
             translate([pulley_x + i*nema_holes/2, plat_y0 - 1, j*nema_holes/2])
                 rotate([-90, 0, 0])
-                    cylinder(d = 3.2, h = plat_t + 2);
+                    { cylinder(d = 3.2, h = plat_t + 2); cylinder(d = 6.4, h = 3); }
         // idler post bolts through platform and boss
         for (s = [-1, 1])
             translate([idler_x, idler_top - 1, s*idler_spacing/2])
@@ -113,7 +113,8 @@ module motor_bracket() {
         for (z = up_row_z)
             translate([ear_x1 - ear_t - 1, up_row_y, z])
                 rotate([0, 90, 0])
-                    cylinder(d = ear_hole, h = ear_t + 2);
+                    { cylinder(d = ear_hole, h = ear_t + 2);
+                      cylinder(d = (no10_nut_af + 0.4)/cos(30), h = 1 + 4, $fn = 6); }
     }
 }
 

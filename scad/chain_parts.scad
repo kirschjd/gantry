@@ -66,9 +66,9 @@ cr_top  = chn_top - cr_wall_top;
 fold_top = chn_low + 2 * chn_r + chn_h;
 
 // ---- Carriage chain bracket -----------------------------------------
-cb_ear_t  = 4;         // in the 4 mm gap between rim back face and wall
+cb_ear_t  = 8;         // in the 4 mm gap between rim back face and wall
 cb_ear_hz = 38;        // half-extent along the beam
-cb_ear_y0 = -2.5;      // clear of the deck end walls (-3)
+cb_ear_y0 = 12;      // clear of the deck end walls (-3)
 cb_thick_y = rim_d/2 + axle_y + 3;     // above the rims the ear thickens inward
 cb_arm_t  = 6;
 cb_arm_hz = 12;
@@ -160,8 +160,8 @@ module chain_bracket() {
             translate([cb_x1 - cb_ear_t, cb_ear_y0, -cb_ear_hz])
                 cube([cb_ear_t, cb_arm_y0 + cb_arm_t - cb_ear_y0, 2 * cb_ear_hz]);
             // thicker above the wheel rims
-            translate([cb_x1 - 2 * cb_ear_t, cb_thick_y, -cb_arm_hz])
-                cube([2 * cb_ear_t, cb_arm_y0 + cb_arm_t - cb_thick_y, 2 * cb_arm_hz]);
+            translate([cb_x1 - cb_ear_t, cb_thick_y, -cb_arm_hz])
+                cube([cb_ear_t, cb_arm_y0 + cb_arm_t - cb_thick_y, 2 * cb_arm_hz]);
             // arm over the cradles
             translate([cb_arm_u0, cb_arm_y0, -cb_arm_hz])
                 cube([cb_x1 - cb_arm_u0, cb_arm_t, 2 * cb_arm_hz]);
@@ -171,12 +171,13 @@ module chain_bracket() {
         }
         // wheel rim clearance, both wheels
         for (dz = [-wheelbase/2, wheelbase/2])
-            translate([cb_x1 - 2 * cb_ear_t - 1, axle_y, dz])
-                rotate([0, 90, 0]) cylinder(r = cb_rim_clear, h = 2 * cb_ear_t + 2);
+            translate([cb_x1 - cb_ear_t - 1, axle_y, dz])
+                rotate([0, 90, 0]) cylinder(r = cb_rim_clear, h = cb_ear_t + 2);
         // #10 bolts to the wall's upper hole row
         for (z = up_row_z)
             translate([cb_x1 - cb_ear_t - 1, up_row_y, z])
-                rotate([0, 90, 0]) cylinder(d = bolt_hole(no10_d), h = cb_ear_t + 2);
+                rotate([0, 90, 0]) { cylinder(d = bolt_hole(no10_d), h = cb_ear_t + 2);
+                    cylinder(d = (no10_nut_af + 0.4)/cos(30), h = 1 + 4, $fn = 6); }
         // GX16 socket hole
         translate([(cb_tab_u[0] + cb_tab_u[1]) / 2, cb_arm_y0 + cb_arm_t + cb_tab_h / 2, cb_arm_hz - 5])
             cylinder(d = gx16_hole, h = 6);

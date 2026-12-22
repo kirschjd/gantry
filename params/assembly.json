@@ -13,7 +13,7 @@
         "params": {
           "rim_clr": { "value": 2, "source": "design", "note": "Rim inner face to flange tip." },
           "plate_clr": { "value": 0, "source": "design", "note": "Wall seats directly on the hex. Add washer thickness here if used." },
-          "wheelbase": { "value": 110, "source": "design" }
+          "wheelbase": { "value": 140, "source": "design" }
         }
       },
       "as_built": []
@@ -33,10 +33,10 @@
           "t": { "value": 10, "source": "design", "note": "Thicker than the 1/4 in aluminum, to cut flex." },
           "height": { "value": 63.5, "source": "design", "note": "Matches the 2.5 in aluminum bar width." },
           "top": { "value": 40, "source": "design", "note": "Top edge above the flange bottom." },
-          "length": { "value": 180, "source": "design" },
+          "length": { "value": 190, "source": "design" },
           "corner_r": { "value": 6, "source": "design" },
           "low_row_y": { "value": -15, "source": "design" },
-          "up_row_y": { "value": 8, "source": "design" },
+          "up_row_y": { "value": 24, "source": "design" },
           "low_row_z": { "value": [-60, -30, 0, 30, 60], "source": "design" },
           "up_row_z": { "value": [-30, 0, 30], "source": "design" },
           "hole_comp": { "value": 0.3, "source": "design", "note": "Printed holes shrink. Added to clearance diameters." },

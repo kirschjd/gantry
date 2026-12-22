@@ -57,14 +57,14 @@ boss_over  = 8;                  // boss above the belt top; holds the pin
 
 top_out = fsurf(half_bf - gd) + clr + uj;   // ~18.5, flat body top
 boss_top = belt_h + belt_w/2 + boss_over;   // 46
-boss_in  = belt_x - belt_pair/2 - 4;        // boss inner face (toward web)
+boss_in  = 11.5;        // boss inner face (toward web)
 boss_bot = fsurf(boss_in) + 1.5;            // clear the sloped flange face
 
 echo(str("Anchor body top: ", top_out, " mm; boss top: ", boss_top, " mm"));
 // Fastener fit, in mm. Clamp screw: head must stay clear of the top face
 // with the tip on the flange. Pin: through the boss plus a nut.
 clamp_reach = top_out - fsurf(half_bf - 14);
-pin_grip    = (half_bf - gd + 10) - boss_in;
+pin_grip    = 30 - boss_in;
 echo(str("Clamp screw: top face to flange ", clamp_reach, " mm; 3/4 in screw leaves ",
          19.05 - clamp_reach, " mm under the head for a jam nut and travel"));
 echo(str("Pin: boss ", pin_grip, " + nut ", no8_nut_h, " = ", pin_grip + no8_nut_h,
@@ -102,7 +102,7 @@ module belt_anchor() {
             // riser + belt boss, bridging from body toward the web;
             // bottom follows from the flange slope at the inner face
             translate([boss_in, boss_bot, 0])
-                cube([ (half_bf - gd + 10) - boss_in,
+                cube([ 30 - boss_in,
                        boss_top - boss_bot,
                        body_len ]);
         }
@@ -112,10 +112,12 @@ module belt_anchor() {
         translate([belt_x - belt_pair/2, belt_h - belt_w/2 - 0.5, -1])
             cube([belt_pair, boss_top + 2, chan_len + 1]);
 
-        // 8-32 retention pin across the channel, above the belt
-        translate([belt_x - belt_pair/2 - 20, belt_h + belt_w/2 + 2.5, chan_len/2])
-            rotate([0, 90, 0])
-                cylinder(d = pin_hole, h = 60, $fn = 24);
+        // loop pocket: the belt folds around a vertical 8-32 screw
+        translate([belt_x, belt_h - belt_w/2 - 0.5, chan_len - 5]) rotate([-90, 0, 0])
+            cylinder(d = 11, h = 40, $fn = 48);
+        translate([belt_x, 0, chan_len - 5]) rotate([-90, 0, 0]) {
+            cylinder(d = pin_hole, h = 60, $fn = 24);
+            cylinder(d = nut_af / cos(30), h = boss_bot + nut_h, $fn = 6); }
 
         // two 8-32 clamp screws pressing the sloped flange face
         for (z = [10, body_len - 10])
